@@ -59,8 +59,7 @@ def first_sentence(text: str, limit: int) -> str:
 
 
 def build(mod, proto) -> dict[str, str]:
-    fp = protocol_fingerprint()
-    footer = (f"\n---\nGenerated from `references/protocol/` (fingerprint `{fp}`). "
+    footer = ("\n---\nGenerated from `references/protocol/`. "
               "Do not edit this index: protocol changes regenerate it. "
               "For exact fields and a minimal example, query a name as shown in the Skill entrypoint; "
               "the whole catalog need not enter the model context.\n")
@@ -105,7 +104,10 @@ def build(mod, proto) -> dict[str, str]:
     tok = ["# Token index", "",
            "`colorToken` and `IconName` use protocol enums. Prefer a registered full ID for `sizeToken`; "
            "other strings depend on host compatibility or fallback. Follow each field's Schema for container colors. "
-           "Use a given Token for one meaning within a card.", ""]
+           "Use each token only for its documented purpose and state, and keep its meaning consistent within a card. "
+           "Choose text, background and border tokens by their intended role, not merely by their name or apparent color. "
+           "For example, `common_level1_base_color` through `common_level4_base_color` are text/icon colors, "
+           "not container backgrounds; `common_fg_z1_color` is an area background, not a text color.", ""]
     for kind, title in (("ColorToken", "Colors"), ("SizeToken", "Font sizes"), ("IconName", "Icons")):
         r = mod.explain(proto, kind)
         tok += [f"## {title}: `{kind}` ({r['count']} items)", ""]

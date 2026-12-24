@@ -53,7 +53,7 @@ class SetupTests(unittest.TestCase):
 
     def test_changed_requirements_install_in_same_environment(self):
         self.cached('旧摘要')
-        def install(command, env, log, *args):
+        def install(command, env, *args):
             self.assertEqual(str(setup.env_python(self.target)), command[0])
             self.assertIn('--require-virtualenv', command)
             self.assertEqual(str(setup.REQUIREMENTS), command[-1])
@@ -167,13 +167,11 @@ class SetupTests(unittest.TestCase):
         self.assertIsNone(reason)
         self.assertEqual('中文 ⚠ 路径', data['executable'])
         self.assertTrue(setup.self_check(sys.executable, env))
-        log = self.work / '编码日志.txt'
         command = [sys.executable, '-I', '-X', 'utf8', '-B', '-c',
                    'import sys; print("中文 ⚠"); sys.stderr.buffer.write(bytes([255]))']
-        with contextlib.redirect_stderr(io.StringIO()):
-            setup.run_step(command, env, log, 'setup.install_failed', '编码测试', 10)
-        self.assertIn('中文 ⚠', log.read_text(encoding='utf-8'))
-        self.assertIn(r'\xff', log.read_text(encoding='utf-8'))
+        with contextlib.redirect_stderr(io.StringIO()) as progress:
+            setup.run_step(command, env, 'setup.install_failed', '编码测试', 10)
+        self.assertEqual('编码测试\n', progress.getvalue())
 
     def test_self_check_uses_bundled_protocol_despite_external_overrides(self):
         env = dict(self.env, AICARD_PROTOCOL_DIR=str(self.work / '外部协议'),
@@ -192,18 +190,54 @@ class SetupTests(unittest.TestCase):
 
     def test_run_step_preserves_arguments_and_reports_failures(self):
         output = self.work / "中文 ' $() 文件.txt"
-        log = self.work / '安装日志.txt'
         command = [sys.executable, '-B', '-c',
                    'from pathlib import Path; import sys; Path(sys.argv[1]).write_text(sys.argv[2], encoding="utf-8")',
                    str(output), '引号"与换行\n原样保留']
         with contextlib.redirect_stderr(io.StringIO()):
-            setup.run_step(command, self.env, log, 'setup.install_failed', '测试命令', 10)
+            setup.run_step(command, self.env, 'setup.install_failed', '测试命令', 10)
         self.assertEqual(command[-1], output.read_text(encoding='utf-8'))
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(setup.SetupError) as error:
             setup.run_step([sys.executable, '-B', '-c', 'import sys; print("失败原因"); sys.exit(9)'],
-                           self.env, log, 'setup.install_failed', '失败命令', 10)
+                           self.env, 'setup.install_failed', '失败命令', 10)
         self.assertEqual('setup.install_failed', error.exception.code)
-        self.assertIn('失败原因', log.read_text(encoding='utf-8'))
+        self.assertEqual({'exitCode': 9}, error.exception.details)
+        self.assertNotIn('失败原因', str(error.exception))
+
+    def test_setup_does_not_save_or_echo_child_output(self):
+        base = {'executable': sys.executable, 'version': list(sys.version_info[:3])}
+        success = subprocess.CompletedProcess([], 0, 'private-stdout', 'private-stderr')
+        failure = subprocess.CompletedProcess([], 9, 'private-stdout', 'private-stderr')
+        for stage, steps in [('venv', [failure]), ('install', [success, failure]), ('success', [success, success])]:
+            with self.subTest(stage=stage):
+                target = self.work / stage
+                with patch.object(setup, 'choose_python', return_value=(base, [])), \
+                        patch.object(setup, 'self_check', return_value=True), \
+                        patch.object(setup.subprocess, 'run', side_effect=steps) as run, \
+                        contextlib.redirect_stdout(io.StringIO()) as out, \
+                        contextlib.redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(0 if stage == 'success' else 2, setup.main(['--venv', str(target)]))
+                self.assertEqual(len(steps), run.call_count)
+                for call in run.call_args_list:
+                    self.assertEqual(subprocess.DEVNULL, call.kwargs['stdout'])
+                    self.assertEqual(subprocess.DEVNULL, call.kwargs['stderr'])
+                report = json.loads(out.getvalue())
+                self.assertEqual(stage == 'success', report['ready'])
+                if not report['ready']:
+                    self.assertEqual(f'setup.{stage}_failed', report['error']['code'])
+                    self.assertEqual(9, report['error']['exitCode'])
+                self.assertNotIn('private-', out.getvalue() + err.getvalue())
+                self.assertNotIn('logPath', out.getvalue())
+                self.assertFalse(list(self.work.glob('*.setup.log')))
+
+    def test_setup_step_reports_only_failure_type(self):
+        for failure in (OSError('private-path'), subprocess.TimeoutExpired('private-path', 1)):
+            with self.subTest(failure=type(failure).__name__), \
+                    patch.object(setup.subprocess, 'run', side_effect=failure), \
+                    contextlib.redirect_stderr(io.StringIO()), \
+                    self.assertRaises(setup.SetupError) as error:
+                setup.run_step([], self.env, 'setup.install_failed', 'Install', 1)
+            self.assertEqual({'errorType': type(failure).__name__}, error.exception.details)
+            self.assertNotIn('private-path', str(error.exception))
 
     def test_rebuilding_never_uses_python_inside_target(self):
         with patch.object(setup, 'candidates', return_value=[str(setup.env_python(self.target))]), \

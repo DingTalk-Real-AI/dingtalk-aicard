@@ -1,0 +1,86 @@
+{
+  "identity": {
+    "businessId": "demo-weekly-work-report-20261006"
+  },
+  "report": {
+    "reportId": "demo-report-20261006-20261010",
+    "title": "🗓️ 工作周报",
+    "period": "日期：10.06 – 10.10",
+    "summary": "本周重点推进了**搜索体验优化项目**和**商业化变现方案**的落地。搜索侧完成了 v2.3 版本的灰度发布，覆盖 15% 流量。",
+    "completedTitle": "本周完成",
+    "plannedTitle": "下周计划",
+    "risksTitle": "风险/需协调",
+    "completed": [
+      {
+        "marker": "1.",
+        "content": "「示例助手」v1.2 完成灰度全量。",
+        "details": []
+      },
+      {
+        "marker": "2.",
+        "content": "@示例助手 总结会议快捷指令上线。",
+        "details": []
+      },
+      {
+        "marker": "3.",
+        "content": "虚拟办公室工位面板交互 v2 通过技术评审：",
+        "details": [
+          {
+            "marker": "a.",
+            "content": "周三和设计师对齐设计细节"
+          },
+          {
+            "marker": "b.",
+            "content": "设计稿已交付前端"
+          },
+          {
+            "marker": "c.",
+            "content": "排期 9/22 进开发"
+          }
+        ]
+      }
+    ],
+    "planned": [
+      {
+        "marker": "1.",
+        "content": "推进示例助手 v1.2 全量上线评审,准备「灰度数据复盘 + 异常 case list」两份材料。",
+        "details": []
+      },
+      {
+        "marker": "2.",
+        "content": "启动虚拟办公室工位面板 v2 开发评审,跟前端敲定首版交互细节。",
+        "details": []
+      },
+      {
+        "marker": "3.",
+        "content": "虚拟办公室工位面板交互 v2 通过技术评审：",
+        "details": [
+          {
+            "marker": "a.",
+            "content": "周三和设计师对齐设计细节"
+          },
+          {
+            "marker": "b.",
+            "content": "设计稿已交付前端"
+          },
+          {
+            "marker": "c.",
+            "content": "排期 9/22 进开发"
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "marker": "1.",
+        "content": "启动虚拟办公室工位面板 v2 开发评审,跟前端敲定首版交互细节。",
+        "details": []
+      },
+      {
+        "marker": "2.",
+        "content": "1014要封板的功能需完成验收。",
+        "details": []
+      }
+    ]
+  }
+}

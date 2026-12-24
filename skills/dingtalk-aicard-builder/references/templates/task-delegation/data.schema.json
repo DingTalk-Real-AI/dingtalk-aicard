@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "businessId": {
+          "type": "string"
+        }
+      }
+    },
+    "delegation": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "coordinationTitle": {
+          "type": "string"
+        },
+        "communicationTitle": {
+          "type": "string"
+        },
+        "preparationTitle": {
+          "type": "string"
+        },
+        "tasks": {
+          "type": "object",
+          "properties": {
+            "coordination": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "communication1": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "communication2": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "communication3": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "communication4": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "communication5": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "preparation1": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "preparation2": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "properties": {
+        "coordination": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "communication1": {
+          "type": "array",
+          "items": {}
+        },
+        "communication2": {
+          "type": "array",
+          "items": {}
+        },
+        "communication3": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "communication4": {
+          "type": "array",
+          "items": {}
+        },
+        "communication5": {
+          "type": "array",
+          "items": {}
+        },
+        "preparation1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "preparation2": {
+          "type": "array",
+          "items": {}
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "canOperate": {
+          "type": "boolean"
+        },
+        "taskRow": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    }
+  }
+}

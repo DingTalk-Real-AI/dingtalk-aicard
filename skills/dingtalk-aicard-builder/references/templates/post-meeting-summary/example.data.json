@@ -1,0 +1,85 @@
+{
+  "identity": {
+    "businessId": "demo-book-exchange-20261105"
+  },
+  "summary": {
+    "meetingId": "demo-meeting-book-exchange",
+    "title": "📝 会后总结",
+    "meeting": "会议：社区旧书交换活动筹备会",
+    "conclusionsTitle": "关键议题与结论",
+    "todoTitle": "待办事项",
+    "relatedTitle": "与我相关",
+    "conclusions": [
+      {
+        "marker": "1.",
+        "content": "活动安排：计划于11月14日在社区活动室举行旧书交换，设置图书登记、分类陈列和自由交换三个区域。",
+        "details": []
+      },
+      {
+        "marker": "2.",
+        "content": "物资准备：使用可重复利用的桌牌与纸箱，活动前核对数量并检查场地通道。",
+        "details": []
+      },
+      {
+        "marker": "3.",
+        "content": "现场分工：由志愿者分组负责接待、图书整理与秩序维护，活动结束后共同清理场地。",
+        "details": [
+          {
+            "marker": "a.",
+            "content": "11月10日前完成志愿者分组。"
+          },
+          {
+            "marker": "b.",
+            "content": "11月12日前确认图书分类标识。"
+          },
+          {
+            "marker": "c.",
+            "content": "11月13日进行场地布置与流程演练。"
+          }
+        ]
+      }
+    ],
+    "todos": [
+      {
+        "marker": "1.",
+        "content": "整理旧书接收标准，制作活动说明与图书分类清单。（11月10日截止）",
+        "details": []
+      },
+      {
+        "marker": "2.",
+        "content": "核对桌椅、纸箱和指示牌数量，补齐缺少的物资。（11月11日截止）",
+        "details": []
+      },
+      {
+        "marker": "3.",
+        "content": "确认志愿者值班表，并发送集合时间与活动流程。（11月12日截止）",
+        "details": []
+      }
+    ],
+    "related": {
+      "review": {
+        "taskId": "demo-task-book-layout",
+        "title": "确认图书交换区域布局",
+        "deadline": "11月12日",
+        "description": "查看虚构活动的场地布局草图，确认登记区、交换区和休息区的位置。",
+        "hint": "提醒：建议提前预留30分钟核对桌椅摆放与通道宽度，并将需要调整的位置记录在清单中，方便布置当天逐项确认。",
+        "status": "pending",
+        "message": ""
+      },
+      "closure": {
+        "taskId": "demo-task-volunteer-roster",
+        "title": "完成志愿者值班安排",
+        "deadline": "11月12日前",
+        "description": "根据示例报名名单安排接待、整理和秩序维护岗位，确认每个时段都有志愿者负责。",
+        "hint": "",
+        "status": "pending",
+        "message": ""
+      }
+    },
+    "overview": ""
+  },
+  "ui": {
+    "reviewCanOperate": true,
+    "closureCanOperate": true
+  }
+}

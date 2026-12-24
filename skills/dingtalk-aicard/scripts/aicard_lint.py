@@ -5,12 +5,13 @@
 """Offline A2UI card validator for the standalone Skill.
 
 Checks JSON and bundled A2UI protocol structure: fields, required properties,
-types, and enums of messages, components, and functions. It does not execute
-functions, merge runtime state, or judge layout, initial values, or delivery.
+types, and enums of messages, components, and functions. Explicit new-card
+preflight checks final Chart bindings and known series shapes. It does not
+execute functions, judge layout or delivery, or validate arbitrary bindings.
 
 Uses jsonschema Draft 2020-12 without network access, sending, or DWS.
 The Go implementation must agree on shared/fixtures.
-Replace python3 below with the prepared interpreter; see setup_env.py.
+Use an existing interpreter with the dependencies listed in requirements.txt.
 
     python3 aicard_lint.py a2ui.json           # Human-readable
     python3 aicard_lint.py a2ui.json --format json
@@ -115,11 +116,11 @@ class SchemaEngine:
         except ModuleNotFoundError as error:
             raise DependencyError(
                 f"Python {sys.executable} lacks validation dependency {error.name}; "
-                f"run {os.path.join(HERE, 'setup_env.py')} and use its pythonExecutable") from error
+                "Use an existing working environment. Do not install dependencies without an explicit user request.") from error
         except ImportError as error:
             raise PythonEnvironmentError(
                 f"Python {sys.executable} cannot import a validation dependency: {error}; "
-                f"run {os.path.join(HERE, 'setup_env.py')} to select a healthy interpreter") from error
+                "Use an existing working environment. Do not install dependencies without an explicit user request.") from error
         self.docs = docs
         regex = ProtocolRegex()
         self.regex = regex
@@ -508,6 +509,18 @@ class Protocol:
         except (OSError, ValueError) as error:
             raise ProtocolError(f"Supplementary validation rules unavailable: {self.rules_file}: {error}") from error
         self.schema_engine = SchemaEngine(apply_validation_rules(self.docs, self.validation_rules))
+        chart = self.docs['catalog-components-specialized.json'].get('components', {}).get('Chart', {})
+        chart = chart.get('then', chart) if isinstance(chart, dict) else {}
+        chart_data = chart.get('properties', {}).get('data', {}) if isinstance(chart, dict) else {}
+        chart_options = chart_data.get('anyOf', [])
+        self.chart_option_spec = next(
+            (branch for branch in chart_options
+             if isinstance(branch, dict) and branch.get('x-aicard-variant') == 'pure-series'),
+            None)
+        self.chart_legacy_spec = next(
+            (branch for branch in chart_options
+             if isinstance(branch, dict) and {'type', 'data'} <= set(branch.get('required', []))),
+            None)
 
     def _load_envelope(self) -> dict[str, dict]:
         """Derive operation fields and requirements from agent-to-renderer.json."""
@@ -702,6 +715,10 @@ class Protocol:
         self._fn_cache[call] = spec
         return spec
 
+    def is_action_function(self, call):
+        """Return the allowed call site independently of host authorization."""
+        return call in self.host_actions or self.function_spec(call)["returnType"] == "void"
+
     def slot_kinds(self, spec, current, depth=0) -> set:
         """Allowed slot forms: literal, binding, or function; catches bindings with extra keys."""
         kinds: set = set()
@@ -795,7 +812,7 @@ NOTES: dict[str, list[str]] = {
     "ChoicePicker": ["options[] is inline; both single- and multi-select value bindings hold string arrays.",
                      "variant selects the mode. Only the default dropdown fires action on confirmation; checkbox and chips update local state."],
     "Table": ["data is a structured object containing meta and data; pagination is local, so provide all rows at once."],
-    "Chart": ["data.type selects chart shape; data.data is an array of {x,y} points, not component IDs."],
+    "Chart": ["Use type and data points for a standard chart, or series for a pure-series chart. Include fallbackMarkdown for renderer compatibility."],
     "ImageUpload": ["value binds an array of image URLs; upload and deletion update local state, which submit context can read.",
                     "action fires only after successful upload, not failure or cancellation, and supports only the event branch."],
     "CheckableImageList": ["images accepts strings or {url} objects; value is an array of selected image indexes."],
@@ -1070,6 +1087,17 @@ def _explain_function(protocol: Protocol, call):
     for prop, (aspec, ashard) in spec["args_props"].items():
         if prop in spec["args_required"]:
             example["args"][prop] = _placeholder(protocol, None, prop, aspec, ashard)
+    notes = list(NOTES.get(call, []))
+    if not spec["args_props"]:
+        raw_args = schema.get("properties", {}).get("args")
+        if isinstance(raw_args, dict):
+            resolved_args, _ = protocol.deref(raw_args["$ref"], shard) if isinstance(raw_args.get("$ref"), str) else (raw_args, shard)
+            if isinstance(resolved_args, dict) and isinstance(resolved_args.get("additionalProperties"), dict) and resolved_args.get("minProperties", 0) >= 1:
+                example["args"] = {"/REPLACE_PATH": "REPLACE_VALUE"}
+                min_p = resolved_args.get("minProperties", 1)
+                max_p = resolved_args.get("maxProperties")
+                bounds = f"{min_p}–{max_p}" if max_p is not None else f"at least {min_p}"
+                notes.append(f"args is an object mapping {bounds} JSON Pointer (or template-relative) paths to literal values or value expressions.")
     if call in protocol.host_actions:
         example["catalogId"] = HOST_CATALOG_ID
     description, marker, result_block = schema.get("description", "").partition("\n\nResult schema:\n")
@@ -1082,11 +1110,11 @@ def _explain_function(protocol: Protocol, call):
     tier = SHARD_LABELS.get(shard, "System function")
     return {"kind": "function", "name": call, "tier": tier, "shard": shard,
             "returnType": spec["returnType"], "allowedCallers": schema.get("allowedCallers"),
-            "usage": "action.functionCall" if call in protocol.host_actions or spec["returnType"] == "void" else "value expression",
+            "usage": "action.functionCall" if protocol.is_action_function(call) else "value expression",
             "hostAction": call in protocol.host_actions, "resultSchema": result_schema,
             "description": description,
             "args": args, "argsClosed": spec["args_closed"], "example": example,
-            "notes": NOTES.get(call, [])}
+            "notes": notes}
 
 
 def _explain_token(protocol: Protocol, kind):
@@ -1369,12 +1397,8 @@ def _check_static_ownership(nodes, edges, surface_id):
     return diagnostics
 
 
-def _component_reference_diagnostics(nodes, protocol, surface_pointer, surface_id):
-    """Check final-snapshot reference closure, ownership, and template source deletion."""
-    if 'root' not in nodes:
-        return [Diagnostic('reference.missing_root', 'error', surface_pointer,
-                            f'Surface {surface_id} is missing the root component in its final snapshot')]
-
+def _component_edges(component, pointer, protocol):
+    """Yield child ID, source pointer and template status for all graph consumers."""
     def slots(node, path, pointer):
         if not path:
             yield node, pointer
@@ -1384,18 +1408,30 @@ def _component_reference_diagnostics(nodes, protocol, surface_pointer, surface_i
         elif isinstance(node, dict) and path[0] in node:
             yield from slots(node[path[0]], path[1:], pointer + '/' + escape_pointer(path[0]))
 
-    edges = {}
-    for cid, (component, pointer) in nodes.items():
-        edges[cid] = []
-        for path, kind in protocol.ref_paths(component.get('component')):
-            for value, location in slots(component, path, pointer):
-                if kind == 'id' and isinstance(value, str):
-                    edges[cid].append((value, location, False))
-                elif kind == 'list' and isinstance(value, list):
-                    edges[cid].extend((child, location + '/' + str(i), False)
-                                      for i, child in enumerate(value) if isinstance(child, str))
-                elif kind == 'list' and isinstance(value, dict) and isinstance(value.get('componentId'), str):
-                    edges[cid].append((value['componentId'], location + '/componentId', True))
+    for path, kind in protocol.ref_paths(component.get('component')):
+        for value, location in slots(component, path, pointer):
+            if kind == 'id' and isinstance(value, str):
+                yield value, location, False
+            elif kind == 'list' and isinstance(value, list):
+                for i, child in enumerate(value):
+                    if isinstance(child, str):
+                        yield child, location + '/' + str(i), False
+            elif kind == 'list' and isinstance(value, dict) and isinstance(value.get('componentId'), str):
+                yield value['componentId'], location + '/componentId', True
+
+    hover = component.get('hover')
+    if isinstance(hover, dict) and isinstance(hover.get('content'), str):
+        yield hover['content'], pointer + '/hover/content', False
+
+
+def _component_reference_diagnostics(nodes, protocol, surface_pointer, surface_id):
+    """Check final-snapshot reference closure, ownership, and template source deletion."""
+    if 'root' not in nodes:
+        return [Diagnostic('reference.missing_root', 'error', surface_pointer,
+                            f'Surface {surface_id} is missing the root component in its final snapshot')]
+
+    edges = {cid: list(_component_edges(component, pointer, protocol))
+             for cid, (component, pointer) in nodes.items()}
 
     diagnostics, reachable, pending = [], set(), ['root']
     while pending:
@@ -1438,6 +1474,83 @@ def _component_reference_diagnostics(nodes, protocol, surface_pointer, surface_i
     for cid in sorted(set(nodes) - reachable):
         diagnostics.append(Diagnostic('reference.unreachable_component', 'warning', nodes[cid][1] + '/id',
                                        f'Component {cid} is unreachable from root or its templates; retain it if needed for a later update'))
+
+    def valid_modal_trigger(tid):
+        pending, seen = [tid], set()
+        while pending:
+            current = pending.pop()
+            if not isinstance(current, str) or current not in nodes or current in seen:
+                return False
+            seen.add(current)
+            entry = nodes[current][0]
+            if 'action' in entry or 'onLinkClick' in entry:
+                return False
+            kind = entry.get('component')
+            if kind in ('Text', 'Icon', 'Image'):
+                continue
+            children = entry.get('children')
+            if kind not in ('Row', 'Column') or not isinstance(children, list) or not children:
+                return False
+            pending.extend(children)
+        return True
+
+    # Report each nested component once per overlay kind, just as in DWS.
+    seen_hover, seen_content = set(), set()
+    for cid in sorted(reachable):
+        comp, comp_ptr = nodes[cid]
+        hover = comp.get('hover')
+        if isinstance(hover, dict) and isinstance(hover.get('content'), str) and hover['content'] in nodes:
+            stack = [hover['content']]
+            while stack:
+                cur = stack.pop()
+                if cur in seen_hover or cur not in nodes:
+                    continue
+                seen_hover.add(cur)
+                cur_comp, cur_ptr = nodes[cur]
+                if cur_comp.get('component') == 'Modal':
+                    diagnostics.append(Diagnostic('modal.nested_modal', 'error', cur_ptr + '/component',
+                                                   f'Surface {surface_id} hover overlay on {cid} cannot nest Modal {cur}',
+                                                   'Move nested modal content inline or open it from the main card instead.'))
+                cur_hover = cur_comp.get('hover')
+                if isinstance(cur_hover, dict) and isinstance(cur_hover.get('content'), str):
+                    diagnostics.append(Diagnostic('hover.nested_overlay', 'error', cur_ptr + '/hover/content',
+                                                   f'Surface {surface_id} hover overlay on {cid} cannot nest hover.content on {cur}',
+                                                   'Remove nested hover.content inside an overlay; use inline content or plain hover text instead.'))
+                for target, _, _ in edges.get(cur, ()):
+                    if target not in seen_hover:
+                        stack.append(target)
+        if comp.get('component') != 'Modal':
+            continue
+        if isinstance(hover, dict) and isinstance(hover.get('content'), str):
+            diagnostics.append(Diagnostic('hover.nested_overlay', 'error', comp_ptr + '/hover/content',
+                                           f'Surface {surface_id} Modal {cid} cannot declare hover.content on itself',
+                                           'Attach hover to a component inside Modal.trigger instead of the Modal container.'))
+        trigger = comp.get('trigger')
+        if isinstance(trigger, str) and trigger in nodes and not valid_modal_trigger(trigger):
+            diagnostics.append(Diagnostic('modal.invalid_trigger', 'error', comp_ptr + '/trigger',
+                                           f'Surface {surface_id} Modal {cid} trigger {trigger} must be a non-interactive Text, Icon, Image, or Row/Column of those',
+                                           'Remove action/onLinkClick and use only Text, Icon, Image, Row, or Column inside Modal.trigger.'))
+        content = comp.get('content')
+        if isinstance(content, str) and content in nodes:
+            stack = [content]
+            while stack:
+                cur = stack.pop()
+                if cur in seen_content or cur not in nodes:
+                    continue
+                seen_content.add(cur)
+                cur_comp, cur_ptr = nodes[cur]
+                if cur_comp.get('component') == 'Modal':
+                    diagnostics.append(Diagnostic('modal.nested_modal', 'error', cur_ptr + '/component',
+                                                   f'Surface {surface_id} Modal {cid} cannot nest Modal {cur} inside its content',
+                                                   'Move nested modal content inline or open it from the main card instead.'))
+                cur_hover = cur_comp.get('hover')
+                if isinstance(cur_hover, dict) and isinstance(cur_hover.get('content'), str):
+                    diagnostics.append(Diagnostic('hover.nested_overlay', 'error', cur_ptr + '/hover/content',
+                                                   f'Surface {surface_id} Modal {cid} cannot nest hover.content on {cur} inside its content',
+                                                   'Remove nested hover.content inside Modal.content; use inline content or plain hover text instead.'))
+                for target, _, _ in edges.get(cur, ()):
+                    if target not in seen_content:
+                        stack.append(target)
     return diagnostics
 
 
@@ -1447,6 +1560,517 @@ def _resource_has_inline_data(value):
     while index < len(value) and (value[index] <= ' ' or value[index].isspace()):
         index += 1
     return value[index:].lower().startswith('data:')
+
+
+def _chart_tokens(path):
+    if path == '/':
+        return []
+    if not isinstance(path, str) or not path.startswith('/'):
+        return None
+    parts = path[1:].split('/')
+    if any(re.search(r'~(?![01])', part) for part in parts):
+        return None
+    return [part.replace('~1', '/').replace('~0', '~') for part in parts]
+
+
+def _chart_array_index(token):
+    if not token or not token.isascii() or not token.isdecimal() or len(token) > 1 and token.startswith('0'):
+        return None
+    try:
+        return int(token)
+    except ValueError:
+        return None
+
+
+def _chart_get(model, path):
+    parts = _chart_tokens(path)
+    if parts is None:
+        return False, None
+    value = model
+    for part in parts:
+        if isinstance(value, dict) and part in value:
+            value = value[part]
+        elif isinstance(value, list) and (index := _chart_array_index(part)) is not None and index < len(value):
+            value = value[index]
+        else:
+            return False, None
+    return True, value
+
+
+def _chart_set_value(current, parts, value):
+    if not parts:
+        return value, True
+    node = current
+    for index, key in enumerate(parts):
+        if isinstance(node, list):
+            leaf = index == len(parts) - 1
+            array_index = _chart_array_index(key)
+            if leaf and value is not None and (key == '-' or array_index == len(node)):
+                node.append(value)
+                return current, True
+            if array_index is None:
+                return current, False
+            key = array_index
+            if key >= len(node):
+                return current, leaf and value is None
+        elif not isinstance(node, dict):
+            return current, False
+        if index == len(parts) - 1:
+            if value is None:
+                if isinstance(node, list):
+                    node.pop(key)
+                else:
+                    node.pop(key, None)
+            else:
+                node[key] = value
+        else:
+            if isinstance(node, dict) and key not in node:
+                node[key] = {}
+            node = node[key]
+    return current, True
+
+
+# Keep replay depth aligned with the DWS validator.
+MAX_CHART_UPDATE_PATH_DEPTH = 2048
+
+
+def _chart_set(model, path, value):
+    if isinstance(path, str) and path.count('/') > MAX_CHART_UPDATE_PATH_DEPTH:
+        return model, False
+    parts = _chart_tokens(path)
+    if parts is None:
+        return model, False
+    if not parts:
+        return (value, True) if isinstance(value, dict) else (model, False)
+    if not isinstance(model, dict):
+        model = {}
+    updated, valid = _chart_set_value(model, parts, value)
+    return (updated, True) if valid and isinstance(updated, dict) else (model, False)
+
+
+def _chart_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value) and abs(value) <= 9007199254740991
+    except OverflowError:
+        return False
+
+
+def _chart_numbers(values):
+    return isinstance(values, list) and 1 <= len(values) <= 2000 and all(_chart_number(v) for v in values)
+
+
+def _chart_axis(option, key, kind):
+    axis = option.get(key)
+    if not isinstance(axis, dict) or axis.get('type') != kind:
+        return None
+    if kind == 'category':
+        values = axis.get('data')
+        return values if isinstance(values, list) and all(isinstance(v, str) for v in values) else None
+    return []
+
+
+def _chart_local_error(option):
+    """Nest local renderer safety; presentation fields are not a sample schema."""
+    if any(key in option for key in ('config', 'dataset', 'encode')):
+        return 'chart.local_coordinates', 'Unsupported or mixed chart data protocol'
+    def bad_reference(item):
+        return any(name + 'Id' in item or name + 'Index' in item and (not _chart_number(item[name + 'Index']) or item[name + 'Index'] != 0)
+                   for name in ('xAxis', 'yAxis', 'radar', 'grid', 'dataset', 'polar', 'geo', 'calendar', 'parallel'))
+    if option.get('grid') is not None and not isinstance(option['grid'], dict):
+        return 'chart.local_coordinates', 'Grid must be an object'
+    for name in ('xAxis', 'yAxis', 'radar'):
+        axis = option.get(name)
+        if not isinstance(axis, dict):
+            continue
+        if bad_reference(axis):
+            return 'chart.local_coordinates', 'Unsupported coordinate reference'
+        if 'splitNumber' in axis:
+            value = axis['splitNumber']
+            if not _chart_number(value) or not 1 <= value <= 100 or int(value) != value:
+                return 'chart.local_coordinates', 'Invalid axis splitNumber'
+    for row in option.get('series', []) if isinstance(option.get('series'), list) else []:
+        if not isinstance(row, dict):
+            continue
+        if 'encode' in row or bad_reference(row):
+            return 'chart.local_coordinates', 'Unsupported coordinate reference'
+        kind = row.get('type')
+        coordinate = 'cartesian2d' if kind in ('bar', 'line', 'scatter', 'effectScatter', 'heatmap', 'candlestick') else 'radar' if kind == 'radar' else 'none'
+        if (isinstance(kind, str) and kind in _CHART_KNOWN_TYPES
+                and 'coordinateSystem' in row and row['coordinateSystem'] != coordinate):
+            return 'chart.local_coordinates', 'Unsupported coordinate system'
+    color = re.compile(r'^(#[0-9a-fA-F]{3}|#[0-9a-fA-F]{4}|#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|[a-zA-Z]{1,32}|(?i:rgb|rgba|hsl|hsla)\([0-9.,% +\-]*\))$')
+    text_keys = {'name', 'text', 'subtext', 'formatter', 'source', 'target'}
+    containers = {'xAxis', 'yAxis', 'radiusAxis', 'angleAxis', 'singleAxis', 'legend'}
+    style_keys = {'fontSize', 'lineHeight', 'width', 'height', 'borderWidth', 'borderRadius', 'shadowBlur', 'shadowOffsetX', 'shadowOffsetY', 'symbolSize'}
+    stack, nodes = [(option, 'token', False, 0)], 0
+    while stack:
+        value, kind, labels, depth = stack.pop()
+        nodes += 1
+        unsafe = depth > 32 or nodes > 50000
+        if isinstance(value, str):
+            unsafe |= (len(value.encode('utf-8', errors='replace')) > 64 or not color.fullmatch(value)) if kind == 'color' else (kind != 'text' and any(c in value for c in '\"\'<>'))
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                unsafe |= key.startswith('_chart')
+                if key in style_keys and isinstance(child, (int, float)) and not isinstance(child, bool):
+                    unsafe |= abs(child) > 16384
+                child_kind = 'color' if key == 'color' or len(key) > 5 and key.endswith('Color') else 'text' if key in text_keys or labels and key == 'data' else 'token'
+                stack.append((child, child_kind, key in containers, depth + 1))
+        elif isinstance(value, list):
+            stack.extend((child, kind, labels, depth + 1) for child in value)
+        if unsafe:
+            return 'chart.local_values', 'Chart exceeds local structure/style limits or contains unsafe colors, reserved fields, or markup in tokens'
+    for name in ('legend', 'tooltip'):
+        if name not in option:
+            continue
+        fields = option[name]
+        if not isinstance(fields, dict):
+            return 'chart.local_options', 'Legend and tooltip must be objects'
+        for key, value in fields.items():
+            if key == 'show' and isinstance(value, bool):
+                continue
+            if name == 'legend' and key == 'selectedMode' and (isinstance(value, bool) or isinstance(value, str) and value in ('single', 'multiple')):
+                continue
+            if name == 'legend' and key == 'selected' and isinstance(value, dict) and all(isinstance(v, bool) for v in value.values()):
+                continue
+            return 'chart.local_options', 'Unsupported local legend or tooltip option'
+    if isinstance(option.get('legend'), dict) and option['legend'].get('show', True):
+        names = set()
+        for row in option.get('series', []) if isinstance(option.get('series'), list) else []:
+            if not isinstance(row, dict):
+                continue
+            items = row.get('data', []) if row.get('type') in ('pie', 'funnel', 'radar') else [row]
+            for item in items if isinstance(items, list) else []:
+                if isinstance(item, dict) and isinstance(item.get('name'), str) and item['name']:
+                    names.add(item['name'])
+        if len(names) > 256:
+            return 'chart.local_options', 'Local chart legend limit exceeded'
+
+
+_CHART_KNOWN_TYPES = frozenset(('bar', 'line', 'pie', 'funnel', 'scatter', 'effectScatter', 'heatmap', 'candlestick', 'radar', 'gauge', 'sankey'))
+
+
+def _chart_has_unknown_type(option):
+    rows = option.get('series')
+    return any(isinstance(row, dict) and (not isinstance(row.get('type'), str) or row['type'] not in _CHART_KNOWN_TYPES)
+               for row in (rows if isinstance(rows, list) else []))
+
+
+def _chart_option_error(option):
+    local_error = _chart_local_error(option)
+    if local_error:
+        return local_error
+    if len(json.dumps(option, ensure_ascii=False, separators=(',', ':')).encode('utf-8', errors='replace')) > 256 * 1024:
+        return 'chart.option_size', 'Chart option exceeds 256 KiB'
+    series = option.get('series')
+    if not isinstance(series, list) or not 1 <= len(series) <= 32:
+        return 'chart.series_count', 'Chart requires 1–32 series'
+    unknown = _chart_has_unknown_type(option)
+    types, total = set(), 0
+    for item in series:
+        item = item if isinstance(item, dict) else {}
+        kind = item.get('type')
+        if not isinstance(kind, str) or not re.fullmatch(r'[A-Za-z0-9_]{1,32}', kind):
+            return 'chart.series_type_unknown', 'Invalid Chart series type name'
+        types.add(kind)
+        points = item.get('data')
+        if not isinstance(points, list) or not 1 <= len(points) <= 2000:
+            return 'chart.series_data_invalid', 'Every series requires 1–2000 points'
+        total += len(points)
+        if unknown and isinstance(item.get('links'), list):
+            total += len(item['links'])
+        if total > 2000:
+            return 'chart.series_data_invalid', 'Chart exceeds 2000 points'
+        if unknown:
+            continue  # A registered template owns the shape; never certify it here.
+        if kind in ('bar', 'line'):
+            x_category = _chart_axis(option, 'xAxis', 'category')
+            y_category = _chart_axis(option, 'yAxis', 'category')
+            if x_category is not None and y_category is None and _chart_axis(option, 'yAxis', 'value') is not None:
+                axis = x_category
+            elif y_category is not None and x_category is None and _chart_axis(option, 'xAxis', 'value') is not None:
+                axis = y_category
+            else:
+                return 'chart.axis_missing', 'Bar and line need one category axis and one value axis'
+            if not 1 <= len(axis) <= 80:
+                return 'chart.axis_missing', 'Category axis requires 1–80 labels'
+            if len(axis) != len(points):
+                return 'chart.series_length', 'Series length must match category axis'
+            if not _chart_numbers(points):
+                return 'chart.value_invalid', 'Bar and line values must be finite numbers'
+        elif kind in ('scatter', 'effectScatter'):
+            x, y = option.get('xAxis'), option.get('yAxis')
+            if not isinstance(x, dict) or not isinstance(y, dict):
+                return 'chart.axis_missing', 'Scatter needs single xAxis and yAxis objects'
+            xt, yt = x.get('type', 'category'), y.get('type', 'value')
+            if kind == 'effectScatter':
+                for dimension, axis, axis_type in ((0, x, xt), (1, y, yt)):
+                    if axis_type != 'value':
+                        continue
+                    if any(key in axis and not _chart_number(axis[key]) for key in ('min', 'max')):
+                        return 'chart.range_invalid', 'Invalid effectScatter axis range'
+                    if 'min' in axis and 'max' in axis and axis['min'] >= axis['max']:
+                        return 'chart.range_invalid', 'Invalid effectScatter axis range'
+                    for point in points:
+                        value = point[dimension] if isinstance(point, list) and len(point) > dimension else point
+                        if not _chart_number(value) or 'min' in axis and value < axis['min'] or 'max' in axis and value > axis['max']:
+                            return 'chart.range_invalid', 'EffectScatter axis excludes data'
+            if xt == yt == 'value':
+                if any(not isinstance(point, list) or len(point) < 2 or not _chart_numbers(point) for point in points):
+                    return 'chart.value_invalid', 'Scatter points require at least two numeric coordinates'
+            else:
+                axis = x if xt == 'category' and yt == 'value' else y if yt == 'category' and xt == 'value' else None
+                labels = axis.get('data') if axis is not None else None
+                if not isinstance(labels, list) or not 1 <= len(labels) <= 80 or not all(isinstance(v, str) for v in labels) or len(labels) != len(points):
+                    return 'chart.axis_missing', 'Scatter category axis must match its values'
+                if not _chart_numbers(points):
+                    return 'chart.value_invalid', 'Scatter category values must be finite numbers'
+        elif kind in ('pie', 'funnel'):
+            if kind == 'funnel':
+                lo, hi = item.get('min', 0), item.get('max', 100)
+                if not _chart_number(lo) or not _chart_number(hi) or lo < 0 or 'max' in item and (hi <= lo or hi <= 0):
+                    return 'chart.range_invalid', 'Invalid funnel range'
+            if len(points) > (24 if kind == 'pie' else 12):
+                return 'chart.series_data_invalid', 'Pie and funnel item limit exceeded'
+            positive, names, previous = False, set(), float('inf')
+            for point in points:
+                name = point.get('name') if isinstance(point, dict) else None
+                if not isinstance(name, str) or not name or name in names or not _chart_number(point.get('value')) or point['value'] < 0:
+                    return 'chart.value_invalid', 'Named values require a name and nonnegative finite number'
+                if kind == 'funnel' and point['value'] > previous:
+                    return 'chart.series_order', 'Funnel stages must be in descending order'
+                if kind == 'funnel' and (point['value'] < lo or 'max' in item and point['value'] > hi):
+                    return 'chart.range_invalid', 'Funnel value is outside min/max'
+                names.add(name)
+                previous = point['value']
+                positive |= point['value'] > 0
+            if not positive:
+                return 'chart.value_invalid', 'At least one named value must be positive'
+        elif kind == 'heatmap':
+            x, y = _chart_axis(option, 'xAxis', 'category'), _chart_axis(option, 'yAxis', 'category')
+            if x is None or y is None:
+                return 'chart.axis_missing', 'Heatmap needs two category axes'
+            if not 1 <= len(x) <= 80 or not 1 <= len(y) <= 80:
+                return 'chart.axis_missing', 'Heatmap axes require 1–80 labels'
+            for point in points:
+                if not isinstance(point, list) or len(point) != 3:
+                    return 'chart.value_invalid', 'Heatmap points must have x, y, value'
+                a, b, c = point
+                if any(not _chart_number(v) for v in point) or a < 0 or b < 0 or int(a) != a or int(b) != b or a >= len(x) or b >= len(y):
+                    return 'chart.range_invalid', 'Heatmap coordinate is outside the axes'
+        elif kind == 'candlestick':
+            x = _chart_axis(option, 'xAxis', 'category')
+            y = option.get('yAxis')
+            if x is None or not isinstance(y, dict) or y.get('type', 'value') != 'value':
+                return 'chart.axis_missing', 'Candlestick needs a category xAxis and a value yAxis'
+            if not 1 <= len(x) <= 80:
+                return 'chart.axis_missing', 'Candlestick axis requires 1–80 labels'
+            if len(x) != len(points):
+                return 'chart.series_length', 'Candle count must match categories'
+            for point in points:
+                if not isinstance(point, list) or len(point) != 4 or not _chart_numbers(point):
+                    return 'chart.value_invalid', 'Candle requires [open,close,low,high]'
+                o, c, lo, hi = point
+                if lo > min(o, c) or hi < max(o, c):
+                    return 'chart.range_invalid', 'Candle high/low is inconsistent'
+        elif kind == 'radar':
+            radar = option.get('radar') or {}
+            indicators = radar.get('indicator') if isinstance(radar, dict) else None
+            if not isinstance(indicators, list) or not 3 <= len(indicators) <= 12:
+                return 'chart.axis_missing', 'Radar needs at least three indicators'
+            for group in points:
+                values = group.get('value') if isinstance(group, dict) else None
+                if not isinstance(values, list) or len(values) != len(indicators) or not _chart_numbers(values):
+                    return 'chart.series_length', 'Radar values must match indicators'
+                total += len(values)
+                if total > 2000:
+                    return 'chart.series_data_invalid', 'Chart exceeds 2000 points'
+                for value, indicator in zip(values, indicators):
+                    if not isinstance(indicator, dict) or not isinstance(indicator.get('name'), str):
+                        return 'chart.value_invalid', 'Radar indicator requires a name'
+                    max_value = indicator.get('max') if isinstance(indicator, dict) else None
+                    if not _chart_number(max_value) or max_value <= 0 or value < 0 or value > max_value:
+                        return 'chart.range_invalid', 'Radar value exceeds indicator bounds'
+        elif kind == 'gauge':
+            lo, hi = item.get('min', 0), item.get('max', 100)
+            if not _chart_number(lo) or not _chart_number(hi) or lo != 0 or hi <= 0:
+                return 'chart.range_invalid', 'Gauge requires min=0 and positive max'
+            if len(points) > 5:
+                return 'chart.series_count', 'Gauge supports at most five measures'
+            split = item.get('splitNumber', 10)
+            if not _chart_number(split) or not 1 <= split <= 100 or int(split) != split:
+                return 'chart.range_invalid', 'Invalid gauge splitNumber'
+            for point in points:
+                value = point.get('value') if isinstance(point, dict) else None
+                if not _chart_number(value) or value < lo or value > hi or 'name' in point and not isinstance(point['name'], str):
+                    return 'chart.range_invalid', 'Gauge value is outside min/max or has an invalid name'
+        elif kind == 'sankey':
+            if item.get('orient', 'horizontal') not in ('horizontal', 'vertical'):
+                return 'chart.range_invalid', 'Invalid sankey orientation'
+            if len(points) > 64:
+                return 'chart.series_data_invalid', 'Sankey supports at most 64 nodes'
+            names = [point.get('name') if isinstance(point, dict) else None for point in points]
+            if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != len(names):
+                return 'chart.value_invalid', 'Sankey nodes need unique names'
+            links = item.get('links')
+            if not isinstance(links, list) or not 1 <= len(links) <= 256:
+                return 'chart.series_data_invalid', 'Sankey requires 1–256 links'
+            adjacency, indegree, degree = {}, {name: 0 for name in names}, {name: 0 for name in names}
+            min_weight, max_weight = float('inf'), 0
+            for edge in links:
+                if not isinstance(edge, dict) or edge.get('source') not in names or edge.get('target') not in names or edge.get('source') == edge.get('target') or not _chart_number(edge.get('value')) or edge['value'] <= 0:
+                    return 'chart.endpoint_invalid', 'Sankey link has an unknown endpoint or invalid value'
+                source, target, weight = edge['source'], edge['target'], edge['value']
+                adjacency.setdefault(source, []).append(target)
+                indegree[target] += 1
+                degree[source] += 1
+                degree[target] += 1
+                min_weight, max_weight = min(min_weight, weight), max(max_weight, weight)
+            if min_weight / max_weight < 1e-12:
+                return 'chart.range_invalid', 'Sankey link weights span more than 12 orders of magnitude'
+            if any(degree[name] == 0 for name in names):
+                return 'chart.endpoint_invalid', 'Sankey has an isolated node'
+            queue = [name for name in names if indegree[name] == 0]
+            index = 0
+            while index < len(queue):
+                for target in adjacency.get(queue[index], []):
+                    indegree[target] -= 1
+                    if indegree[target] == 0:
+                        queue.append(target)
+                index += 1
+            if len(queue) != len(names):
+                return 'chart.endpoint_invalid', 'Sankey contains a directed cycle'
+    if unknown:
+        return None
+    if len(types) > 1 and types != {'bar', 'line'}:
+        return 'chart.series_type_unknown', 'Only bar+line mixed series are supported'
+    if len(types) == 1 and len(series) != 1 and next(iter(types)) in {
+            'pie', 'funnel', 'heatmap', 'candlestick', 'radar', 'gauge', 'sankey'}:
+        return 'chart.series_count', f'{next(iter(types))} charts require exactly one series'
+    return None
+
+
+def _chart_instance_contexts(nodes, protocol):
+    """Track static root placement separately from unexpanded template sources."""
+    contexts, pending = {}, [('root', False)]
+    while pending:
+        cid, template = pending.pop()
+        if cid not in nodes or (cid, template) in contexts:
+            continue
+        contexts[cid, template] = True
+        component, pointer = nodes[cid]
+        for child, _, is_template in _component_edges(component, pointer, protocol):
+            pending.append((child, template or is_template))
+    return contexts
+
+
+def _check_chart_bindings(messages, protocol):
+    # Only final Chart surfaces participate; unrelated cards keep their existing
+    # binding semantics, including components replaced later in the batch.
+    nodes = {}
+    for message in messages:
+        for op in ('createSurface', 'updateComponents'):
+            if op not in message:
+                continue
+            body = message[op]
+            sid = body.get('surfaceId')
+            if op == 'createSurface':
+                nodes[sid] = {}
+            if sid in nodes:
+                for component in body.get('components', []):
+                    nodes[sid][component['id']] = component.get('component')
+    chart_surfaces = {sid for sid, components in nodes.items() if 'Chart' in components.values()}
+    states, diagnostics = {}, []
+    for index, message in enumerate(messages):
+        for op in ('createSurface', 'updateDataModel', 'updateComponents'):
+            if op not in message:
+                continue
+            body = message[op]
+            sid = body.get('surfaceId')
+            if sid not in chart_surfaces:
+                continue
+            if op == 'createSurface':
+                states[sid] = {'model': copy.deepcopy(body.get('dataModel')), 'nodes': {}}
+            state = states.get(sid)
+            if state is None:
+                continue
+            if op == 'updateDataModel':
+                state['model'], updated = _chart_set(state['model'], body.get('path'), copy.deepcopy(body.get('value')))
+                if not updated:
+                    diagnostics.append(Diagnostic(
+                        'chart.data_model_update_unsupported', 'error', f'/{index}/updateDataModel/path',
+                        'Chart validation cannot apply this Data Model update path to the current container'))
+            if op in ('createSurface', 'updateComponents'):
+                for j, component in enumerate(body.get('components', [])):
+                    state['nodes'][component['id']] = (component, f'/{index}/{op}/components/{j}')
+    checked, unverified = 0, 0
+    for sid, state in sorted(states.items()):
+        contexts = _chart_instance_contexts(state['nodes'], protocol)
+        for cid, (component, location) in sorted(state['nodes'].items()):
+            if component.get('component') != 'Chart':
+                continue
+            if (cid, False) not in contexts or (cid, True) in contexts:
+                unverified += 1
+                continue
+            pointer = location + '/data'
+            data = component.get('data')
+            if isinstance(data, dict) and len(data) == 1 and isinstance(data.get('path'), str):
+                if not data['path'].startswith('/'):
+                    unverified += 1
+                    continue
+                pointer += '/path'
+                found, data = _chart_get(state['model'], data['path'])
+                if not found:
+                    diagnostics.append(Diagnostic('chart.binding_missing', 'error', pointer,
+                                                  'Chart binding has no value in the final Surface Data Model'))
+                    continue
+            if not isinstance(data, dict):
+                diagnostics.append(Diagnostic('chart.binding_type', 'error', pointer, 'Chart data must resolve to an object'))
+                continue
+            if 'type' in data or 'data' in data:
+                # A complete legacy payload may carry extra presentation fields, including
+                # series. Any legacy discriminator must satisfy the full legacy branch,
+                # even when the value arrived through a DataBinding without series.
+                if protocol.chart_legacy_spec is None:
+                    diagnostics.append(Diagnostic(
+                        'chart.legacy_structure_unavailable', 'error', pointer,
+                        'The bundled protocol does not identify the legacy Chart schema',
+                        'Use a protocol bundle whose legacy Chart branch requires type and data'))
+                    continue
+                legacy_diagnostics = protocol.schema_engine.check(
+                    data, 'catalog-components-specialized.json',
+                    spec=protocol.chart_legacy_spec, pointer=pointer)
+                if legacy_diagnostics:
+                    diagnostics.extend(legacy_diagnostics)
+                else:
+                    unverified += 1
+                continue
+            if 'series' not in data:
+                unverified += 1  # Preserve unknown bound Chart data as Schema-only.
+                continue
+            checked += 1
+            if protocol.chart_option_spec is None:
+                unverified += 1
+                diagnostics.append(Diagnostic(
+                    'chart.option_structure_unavailable', 'warning', pointer,
+                    'The bundled protocol lacks the pure-series Chart marker; offline Chart checks still run',
+                    'Use a protocol bundle with the x-aicard-variant pure-series marker'))
+            problem = _chart_option_error(data)
+            if problem:
+                diagnostics.append(Diagnostic(problem[0], 'error', pointer, problem[1]))
+            elif _chart_has_unknown_type(data):
+                diagnostics.append(Diagnostic(
+                    'chart.series_type_unverified', 'warning', pointer,
+                    'Chart contains an unknown series type and needs a client-registered template',
+                    'Check the series type spelling or verify the registered template on the client'))
+                checked -= 1
+                unverified += 1
+    valid = not any(d['severity'] == 'error' for d in diagnostics)
+    status = ('invalid' if not valid else 'unverified' if unverified else 'valid' if checked else 'not_applicable')
+    return diagnostics, {'valid': valid,
+                         'checked': checked, 'unverified': unverified, 'status': status}
 
 
 def preflight(messages, protocol, mode='new-card'):
@@ -1476,7 +2100,7 @@ def preflight(messages, protocol, mode='new-card'):
             if sid in states:
                 error('delivery.surface_duplicated', pointer, 'A new-card snapshot cannot create the same Surface twice')
             if body.get('catalogId') != protocol.docs['catalog-components-common.json']['catalogId']:
-                error('delivery.catalog_id', pointer + '/catalogId', 'A new card must explicitly use the bundled catalogId')
+                error('delivery.catalog_id', pointer + '/catalogId', 'A new card must explicitly use catalogId https://dingtalk.com/card/a2ui/catalogs/public/catalog.json')
             states[sid] = {'data': isinstance(body.get('dataModel'), dict),
                            'components': isinstance(body.get('components'), list),
                            'nodes': {}, 'pointer': pointer + '/surfaceId'}
@@ -1505,6 +2129,10 @@ def preflight(messages, protocol, mode='new-card'):
                 error('delivery.components_missing', '', f'Surface {sid} is missing updateComponents')
             else:
                 diagnostics.extend(_component_reference_diagnostics(state['nodes'], protocol, state['pointer'], sid))
+    chart_validation = {'valid': None, 'checked': 0, 'unverified': 0, 'status': 'unverified'}
+    if mode == 'new-card':
+        chart_diagnostics, chart_validation = _check_chart_bindings(messages, protocol)
+        diagnostics.extend(chart_diagnostics)
     # Scan component resource fields only; ordinary text containing data: is not a resource.
     resource_keys = {'url', 'darkUrl', 'imageUrl', 'posterUrl', 'coverUrl', 'images', 'icon', 'darkIcon'}
     def resource(node, pointer, field=''):
@@ -1533,9 +2161,10 @@ def preflight(messages, protocol, mode='new-card'):
         for operation in ('createSurface', 'updateComponents'):
             for j, component in enumerate(message.get(operation, {}).get('components', [])):
                 resource(component, f'/{i}/{operation}/components/{j}')
-    unverified = (['template expansion and binding evaluation', 'intermediate-frame references and runtime state'] if mode == 'new-card'
+    unverified = (['template expansion and other binding evaluation', 'intermediate-frame references and runtime state'] if mode == 'new-card'
                   else ['component-reference closure and binding evaluation'])
     return {'mode': mode, 'valid': not any(d['severity'] == 'error' for d in diagnostics), 'diagnostics': diagnostics,
+            'chartValidation': chart_validation,
             'renderingVerified': False,
             'unverified': unverified + ['media decoding and client resource loading', 'client rendering and interaction']}
 
@@ -1635,7 +2264,10 @@ def main(argv=None):
     errors = [d for d in diagnostics if d["severity"] == "error"]
     valid = not errors
     report = {"valid": valid, "diagnostics": diagnostics, "metrics": metrics, "renderingVerified": False}
-    checked = preflight(messages, protocol, args.preflight) if args.preflight and valid else None
+    try:
+        checked = preflight(messages, protocol, args.preflight) if args.preflight and valid else None
+    except (ValueError, TypeError, RecursionError, UnicodeError) as error:
+        return failure('input.validation_incomplete', f'Preflight could not complete: {error}')
     if checked is not None:
         report['preflight'] = checked
 

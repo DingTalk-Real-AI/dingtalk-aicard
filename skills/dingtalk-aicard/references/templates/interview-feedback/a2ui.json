@@ -19,7 +19,7 @@
           "text": "优点",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level2_base_color",
+          "colorToken": "common_level1_base_color",
           "bold": true
         },
         {
@@ -49,7 +49,7 @@
           "text": "不足与待改进",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level2_base_color",
+          "colorToken": "common_level1_base_color",
           "bold": true
         },
         {
@@ -79,7 +79,7 @@
           "text": "候选人的面试结果",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level2_base_color",
+          "colorToken": "common_level1_base_color",
           "bold": true
         },
         {
@@ -186,7 +186,7 @@
           "text": "确认后将自动回填至面试系统",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level3_base_color"
+          "colorToken": "common_level1_base_color"
         },
         {
           "id": "review-footer",
@@ -234,7 +234,7 @@
           "text": "职级（可更正）",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level2_base_color",
+          "colorToken": "common_level1_base_color",
           "bold": true
         },
         {
@@ -265,7 +265,7 @@
           "text": "评论（选填）",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level2_base_color",
+          "colorToken": "common_level1_base_color",
           "bold": true
         },
         {
@@ -341,7 +341,7 @@
           "text": "提交后将自动回填至面试系统",
           "maxLine": 30,
           "variant": "caption",
-          "colorToken": "common_level3_base_color"
+          "colorToken": "common_level1_base_color"
         },
         {
           "id": "submit-footer",
@@ -439,7 +439,7 @@
           "component": "Text",
           "text": "表单状态异常，请重新打开或联系发起人。",
           "maxLine": 30,
-          "colorToken": "common_level2_base_color",
+          "colorToken": "common_level1_base_color",
           "visible": {
             "call": "not",
             "args": {

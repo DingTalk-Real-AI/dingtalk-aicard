@@ -1,5 +1,9 @@
 # Progress: Agent execution and results
 
+For ordinary business completion ratios, use ProgressBar and a plain numbered or
+bulleted list of remaining work. Do not borrow tool/loading icons for these lists.
+The execution patterns below apply only to actual Agent or tool execution.
+
 Use for generation, search, analysis, tool execution, and other ongoing processes such as uploads. An ordinary task detail does not need a reasoning panel; use the [detail pattern](detail.md).
 
 For one status, a short Text or Markdown block, optionally in one panel, is enough. Group tools only when useful. Default to concise operation summaries; include necessary input/output details when the user requests diagnostics and the content is appropriate to disclose. For a known ratio, use `ProgressBar`; for stages or counts, use Text with an optional `Row + Tag`, without inventing a percentage.

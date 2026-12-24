@@ -21,6 +21,12 @@ Validate complete messages through `agent-to-renderer.json`. Its `Component` def
 - Emit no design or runtime warnings. DWS does not offer `--strict`, `--lock-file`, or `lint --explain`; Python keeps `--strict` for compatibility.
 - Agent authoring guidance remains separate from client rendering and interaction evidence.
 
+New-card preflight follows static children, template sources and hover panels,
+checks Modal triggers and overlay nesting, and reports Chart binding coverage in
+`chartValidation`. Explicit lint rejects invalid static Chart bindings. Preview
+and template save keep Chart issues advisory for existing content. Check the
+reported status before claiming that all Chart data was validated.
+
 ## Output contract
 
 ```json
@@ -45,7 +51,7 @@ Python exits 0 for success, 1 for invalid input, and 2 for file, environment, pr
 
 The Python reference distinguishes `input.dependencies_unavailable` (missing dependency), `input.python_environment_unavailable` (dependency import failure), and `input.protocol_unavailable` (damaged protocol). `setup_env.py` prepares the environment and returns `pythonExecutable`; lint never installs dependencies implicitly. A damaged protocol must not be relabeled as a dependency-installation problem. `input.validation_incomplete` means local resources were insufficient to reach a validation conclusion.
 
-`dws aicard explain <name>` parses one generated `explain.json` into a name table with raw JSON definitions, then decodes the requested definition. It does not initialize the validator or compile Schema. This is capability-level lazy loading, not per-file loading: the complete bundle is embedded and its JSON syntax is parsed on first lookup. `lint --self-check` first checks the exact explain bundle SHA-256 against the independent digest in validator assets, then checks every definition, protocol manifest, references and Schema compilation. Missing, extra, or truncated definitions fail even when the protocol manifest is unchanged. Named lookups still decode only the requested definition. Generation checks verify exact bundle content. Minimal examples for all 47 components must pass fragment validation.
+`dws aicard explain <name>` parses one generated `explain.json` into a name table with raw JSON definitions, then decodes the requested definition. It does not initialize the validator or compile Schema. This is capability-level lazy loading, not per-file loading: the complete bundle is embedded and its JSON syntax is parsed on first lookup. `lint --self-check` first checks the exact explain bundle SHA-256 against the independent digest in validator assets, then checks every definition, protocol manifest, references and Schema compilation. Missing, extra, or truncated definitions fail even when the protocol manifest is unchanged. Named lookups still decode only the requested definition. Generation checks verify exact bundle content. Minimal examples for all 48 components must pass fragment validation.
 
 ## Verification
 

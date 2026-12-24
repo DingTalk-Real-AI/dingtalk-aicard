@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "businessId": "demo-delegation-20261014"
+  },
+  "delegation": {
+    "requestId": "demo-request-20261014",
+    "title": "哪些事交给我？",
+    "subtitle": "勾选需要的事项，我来一起准备",
+    "coordinationTitle": "会议协调",
+    "communicationTitle": "关键沟通",
+    "preparationTitle": "会前准备",
+    "tasks": {
+      "coordination": {
+        "id": "demo-task-coordination",
+        "label": "协调 15:00 的会议冲突"
+      },
+      "communication1": {
+        "id": "demo-task-communication1",
+        "label": "用户甲、用户乙：内容安全测试入口"
+      },
+      "communication2": {
+        "id": "demo-task-communication2",
+        "label": "用户丙、用户乙：任务能否中止"
+      },
+      "communication3": {
+        "id": "demo-task-communication3",
+        "label": "用户丁：专项汇报分工"
+      },
+      "communication4": {
+        "id": "demo-task-communication4",
+        "label": "用户丙：领用页素材"
+      },
+      "communication5": {
+        "id": "demo-task-communication5",
+        "label": "用户戊：资料页体验优化二期"
+      },
+      "preparation1": {
+        "id": "demo-task-preparation1",
+        "label": "准备与客户乙技术同学建群"
+      },
+      "preparation2": {
+        "id": "demo-task-preparation2",
+        "label": "客户甲会前确认审批问题修复日期"
+      }
+    },
+    "status": "pending",
+    "message": ""
+  },
+  "form": {
+    "coordination": [
+      0
+    ],
+    "communication1": [],
+    "communication2": [],
+    "communication3": [
+      0
+    ],
+    "communication4": [],
+    "communication5": [],
+    "preparation1": [
+      0
+    ],
+    "preparation2": []
+  },
+  "ui": {
+    "canOperate": true,
+    "taskRow": [
+      {}
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "company": {
+    "name": "示例企业甲",
+    "registration": "DEMO-COMPANY-001",
+    "representative": "用户甲",
+    "founded": "2020 年 1 月 1 日",
+    "state": "正常经营",
+    "capital": "500 万元",
+    "address": "示例地址（虚构，不用于联系）",
+    "industry": "企业软件服务",
+    "employees": "80 人"
+  },
+  "report": {
+    "risk": "低风险",
+    "summary": "以下为虚构企业的演示结论：存在待核实事项，**请完成核验后再决定是否合作。**",
+    "riskDetail": "演示风险：存在待核实的主体信息和合同材料。",
+    "findings": [
+      {
+        "text": "示例检查项一：合同材料待补齐。"
+      },
+      {
+        "text": "示例检查项二：主体信息待复核。"
+      },
+      {
+        "text": "所有内容均为合成数据，不代表真实企业。"
+      }
+    ],
+    "background": [
+      {
+        "text": "示例企业已提交基础材料。"
+      },
+      {
+        "text": "后续需要补充核验结果。"
+      }
+    ],
+    "transactionsTitle": "演示成交累计3单，共¥15,000元。",
+    "table": {
+      "meta": [
+        {
+          "colKey": "month",
+          "colName": "月份",
+          "type": "text"
+        },
+        {
+          "colKey": "product",
+          "colName": "产品",
+          "type": "text"
+        },
+        {
+          "colKey": "amount",
+          "colName": "金额",
+          "type": "text"
+        }
+      ],
+      "data": [
+        {
+          "month": "1月",
+          "product": "示例产品",
+          "amount": "4,000"
+        },
+        {
+          "month": "3月",
+          "product": "示例产品",
+          "amount": "5,000"
+        },
+        {
+          "month": "5月",
+          "product": "示例产品",
+          "amount": "6,000"
+        }
+      ]
+    },
+    "source": "数据来源：合成演示数据，非真实调查结果"
+  },
+  "attachment": {
+    "fileName": "历史报价文件.md",
+    "description": "Markdown文件",
+    "url": ""
+  }
+}

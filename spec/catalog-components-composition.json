@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dingtalk.com/card/a2ui/catalog-components-composition.json",
   "title": "DingTalk AICard Protocol V0.8 Composition and repeated layouts",
-  "description": "11 components and 0 functions. A reading shard of the DingTalk public catalog, not a separate runtime catalog. Modified by DingTalk from selected entries of the A2UI v1.0 Basic Catalog; some upstream definitions and descriptions are retained. See NOTICE.",
+  "description": "12 components and 0 functions. A reading shard of the DingTalk public catalog, not a separate runtime catalog. Modified by DingTalk from selected entries of the A2UI v1.0 Basic Catalog; some upstream definitions and descriptions are retained. See NOTICE.",
   "catalogId": "https://dingtalk.com/card/a2ui/catalogs/public/catalog.json",
   "protocolVersion": "1.0",
   "instructions": "Read entries needed for the current task, then follow their $ref dependencies. Common types: ./common-types-basic.json, ./common-types-extended.json and ./common-types-visual.json. Do not load all shards into the model context by default.\nCommon components: ./catalog-components-common.json.\nComposition and repeated layouts: ./catalog-components-composition.json.\nInputs and pickers: ./catalog-components-inputs.json.\nData display and media: ./catalog-components-specialized.json.\nCore functions adapted by DingTalk from A2UI: ./catalog-functions-core.json.\nDingTalk expressions and operators: ./catalog-functions-expressions.json.\nDingTalk host actions: ./catalog-functions-host-actions.json.\nSelect examples from ./examples/README.md; message structures are in ./agent-to-renderer.json.\nThis is the public DingTalk AICard Protocol V0.8 package. Use only the components, fields, functions, and common-type public values listed in the files loaded and assembled for the current scope.\nfallbackMarkdown is an optional DingTalk extension for component-level fallback content. It is used only when the current renderer cannot render the component. Unknown fields and field-validation errors do not trigger it. When omitted, the renderer displays the standard upgrade message.\nSchema references are local file references and require no HTTP access. catalogId is a runtime catalog identifier, not a file path.\nThe #/$defs/anyComponent union describes catalog-specific fields only. Validate complete component instances through the message envelope or loadSchemas().validateComponent, which combines ComponentCommon with this union and rejects unknown fields. The catalog root is not a validation entry point for complete messages or component instances. Complete messages must also conform to the main protocol; dynamic result types, component-tree references, and platform capabilities are validated at runtime.\nExpressions use {\"call\":…, \"args\":…} without an additional profile declaration. A host action must explicitly set functionCall.catalogId to urn:dingtalk:a2ui:host:v1. A public catalog HTTP identifier from a surface or component cannot replace the host Function catalog. For promptText, initialValue is the prefilled-text parameter and text is a result field, not an input parameter.\nAttach form-validation checks to the Button that submits the form. Do not rely on standard event-response fields for automatic write-back.\nUserPicker, ConversationPicker, and ImageUpload require host authorization. Server-side callbacks must still enforce business authorization.",
@@ -250,27 +250,27 @@
           "description": "**Overlay layer** list, stacked on top of the base layer from bottom to top according to the array order. Each item is an object, only accepting the keys `child` and `position`, both of which are required. If omitted, only the base child is shown and no overlays are created."
         },
         "backgroundColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the container background, with **higher priority than `backgroundColor`**. Its values and behavior match the same field on `Row` and `Column`."
         },
         "backgroundColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Container background color, hexadecimal `#RRGGBB` or `#AARRGGBB`. A semi-transparent overlay placed over the image is a typical use of a stacked container. If not set, it is transparent."
         },
         "cornerRadius": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Corner radius, in px, must be a number. If omitted, no explicit radius is set and host container defaults remain in effect."
         },
         "borderWidth": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Border width in px; must be a number. **A visible border requires `borderColor` to be configured as well.**"
         },
         "borderColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Stroke color, the value format is the same as `backgroundColor`."
         },
         "borderColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the border color. It has **higher priority than `borderColor`** and is resolved by the host for the **current client platform, theme, and tenant**. This is the only way to make the border follow light and dark themes: `borderColor` accepts a single value that remains unchanged in dark mode. The line-color families are `common_line_light_color` and `common_line_hard_color`; the host resolves their actual values and opacity. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `borderColor` without reporting an error."
         },
         "padding": {
@@ -372,11 +372,19 @@
               "action": {
                 "$ref": "./common-types-basic.json#/$defs/Action",
                 "description": "When switching to this tab, report: First, the renderer locally switches to the selected state, and then sends the event to the agent. **Each tab is configured independently**; tabs that are not configured only perform local switching and do not report. Only the `event` branch is supported; writing `functionCall` will not work (treated as `action` that is not configured)."
+              },
+              "metadata": {
+                "description": "Optional tab-item metadata (for example `extensions.setData.action`)."
               }
             },
             "required": [
               "title",
               "child"
+            ],
+            "allOf": [
+              {
+                "$ref": "./common-types-extended.json#/$defs/SetDataExtensionOwner"
+              }
             ]
           },
           "description": "An array of objects, where each object defines a tab with a title and a child component. The first array entry is initially selected. Subsequent selection is maintained locally; there is no public initial-tab selection field."
@@ -480,10 +488,20 @@
           "description": "Dark-mode title icon. Accepts an image URL or a registered IconName; falls back to icon when omitted."
         },
         "variant": {
-          "type": "string",
-          "enum": [
-            "indented",
-            "reasoning"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "indented",
+                "reasoning"
+              ]
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+            }
           ],
           "description": "Expanded-content style. `indented`, the default, draws a thin vertical line on the left and indents the content to convey details subordinate to the title; it suits step details and tool-call lists. `reasoning` omits the line and aligns the content with the title, marking the panel as an agent execution or reasoning container; it suits cases where the title acts as a toggle and the content itself is first-class information. The field affects only the expanded content's appearance and this semantic marking: collapse behaviour, `defaultExpanded` and `maxHeight` scrolling are identical in both styles."
         },
@@ -500,15 +518,15 @@
           "description": "List of child component IDs or data-driven templates."
         },
         "colorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name with **the highest color-resolution priority**. When resolved, `customLightColor` and `customDarkColor` are ignored. It uses the same resolution mechanism as `Text.colorToken`."
         },
         "customLightColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "The title color in light mode, in hexadecimal. Only effective when `colorToken` is not matched."
         },
         "customDarkColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Title color in dark mode, in hexadecimal. Only effective when `colorToken` is not hit."
         },
         "fallbackMarkdown": {
@@ -647,6 +665,9 @@
             "allOf": [
               {
                 "$ref": "./common-types-extended.json#/$defs/HostActionOwner"
+              },
+              {
+                "$ref": "./common-types-extended.json#/$defs/SetDataExtensionOwner"
               }
             ]
           },
@@ -677,6 +698,45 @@
         "buttons",
         "component"
       ]
+    },
+    "Modal": {
+      "type": "object",
+      "description": "Native overlay modal container that opens `content` in a modal when the user taps `trigger`. `trigger` must be a non-interactive Text, Icon, or Image, or a Row/Column composed exclusively of them without `action` or `onLinkClick`. Nested `Modal` inside `content` is disallowed; attach desktop `hover` to a child inside `trigger` rather than `hover.content` on the `Modal` node itself.",
+      "properties": {
+        "component": {
+          "const": "Modal",
+          "description": "Public component type identifier."
+        },
+        "trigger": {
+          "$ref": "./common-types-basic.json#/$defs/ComponentId",
+          "description": "Component ID of the tap trigger rendered inline. Must resolve to Text, Icon, Image, or a Row/Column tree of those without `action` or `onLinkClick`."
+        },
+        "content": {
+          "$ref": "./common-types-basic.json#/$defs/ComponentId",
+          "description": "Component ID of the subtree displayed inside the modal overlay. Must not contain nested Modal components."
+        },
+        "title": {
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
+          "description": "Optional plain single-line modal title (literal string, DataBinding, or formatString). Normalized to a single line and truncated to 128 Unicode code points."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Flex layout weight (used to allocate space proportionally)."
+        },
+        "fallbackMarkdown": {
+          "type": "string",
+          "description": "Optional Markdown fallback content used on older clients that do not support native Modal; ignored when native Modal is active."
+        },
+        "visible": {
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
+          "description": "Visibility control (boolean expression or literal)."
+        }
+      },
+      "required": [
+        "component",
+        "trigger",
+        "content"
+      ]
     }
   },
   "functions": {},
@@ -706,6 +766,9 @@
         },
         {
           "$ref": "./catalog-components-composition.json#/components/Loop"
+        },
+        {
+          "$ref": "./catalog-components-composition.json#/components/Modal"
         },
         {
           "$ref": "./catalog-components-composition.json#/components/ScrollView"

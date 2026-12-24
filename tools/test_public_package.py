@@ -174,6 +174,7 @@ Heading below
         documents = [ROOT / 'README.md', ROOT / 'CONTRIBUTING.md']
         documents += list((ROOT / 'spec').rglob('*.md'))
         documents += list((ROOT / 'skills/dingtalk-aicard').rglob('*.md'))
+        documents += list((ROOT / 'skills/dingtalk-aicard-builder').rglob('*.md'))
         for doc in documents:
             for target in re.findall(r'\]\(([^\s)]+)\)', doc.read_text()):
                 with self.subTest(document=str(doc.relative_to(ROOT)), target=target):

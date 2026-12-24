@@ -19,13 +19,20 @@ An A2UI-based interface layer for business applications and AI agents. Compose i
 
 Generate A2UI directly from your application, or use a Skill to assist an agent. Query contracts and validate files with the standalone Python tools or native DWS commands; use DWS to preview, send, and update cards.
 
+## Choose an authoring workflow
+
+- [DingTalk AI Card](skills/dingtalk-aicard/SKILL.md) authors and validates native A2UI JSON.
+- [DingTalk AI Card Builder](skills/dingtalk-aicard-builder/SKILL.md) compiles keyed layouts and data into validated A2UI messages. Start with the [quick start](skills/dingtalk-aicard-builder/references/quickstart.md).
+
+Both workflows support offline authoring. The Builder includes no Web renderer, browser automation or delivery service. The optional DWS self-preview sends a real card to your own DingTalk account.
+
 ## Component gallery
 
 ![DingTalk AI Card component showcase: layouts, data, media, inputs, and interactive details](assets/showcase/components-overview.jpg)
 
 A showcase assembled from real DingTalk client screenshots. These examples illustrate the component system; for complete business scenarios, see the [built-in templates](#built-in-templates). [Watch component interactions](assets/showcase/component-interactions.mp4).
 
-**47 components · 40 functions** for layouts, content, inputs, expressions, and interactions. [Explore the capabilities](#components-and-interaction-capabilities).
+**48 components · 42 functions** for layouts, content, inputs, expressions, and interactions. [Explore the capabilities](#components-and-interaction-capabilities).
 
 ## Showcase
 
@@ -176,7 +183,9 @@ Preserve the server-returned `bizId` and the original `surfaceId` for updates. C
 
 ### Generate with a Skill
 
-**Standalone:** copy the complete [skills/dingtalk-aicard/](skills/dingtalk-aicard/) directory into your agent's supported skills directory. Keep references, scripts, and license files together. Follow its Python setup instructions; the repository root and DWS are not required after installation.
+**Standalone (native JSON):** copy the complete [skills/dingtalk-aicard/](skills/dingtalk-aicard/) directory into your agent's supported skills directory. Keep references, scripts, and license files together. Follow its Python setup instructions; the repository root and DWS are not required after installation.
+
+**Standalone (Builder):** copy the complete [skills/dingtalk-aicard-builder/](skills/dingtalk-aicard-builder/) directory into your agent's supported skills directory (or build a reproducible archive with `.aicard-venv/bin/python tools/package_skill.py --skill dingtalk-aicard-builder`). Keep references, scripts, and license files together. Follow its [quick start](skills/dingtalk-aicard-builder/references/quickstart.md) and Python setup instructions (pass `--venv <path>` if both standalone Skills share one working directory); the repository root, browser runtimes, and DWS are not required after installation.
 
 **DWS:** use the [DWS-adapted Skill](dws-aicard/skills/multi/dingtalk-aicard/SKILL.md) with a compatible DWS build. It guides the agent through native lookup, validation, and requested delivery rather than invoking Python scripts.
 
@@ -216,7 +225,7 @@ New-card preflight additionally checks initialization and the final static compo
 
 ## Components and interaction capabilities
 
-The current V0.8 protocol defines **47 components** and **40 functions**: 14 core functions, 18 expression functions, 7 DingTalk host actions, and the system function `@index` defined in the common types. These counts describe protocol definitions, not the number of examples.
+The current V0.8 protocol defines **48 components** and **42 functions**: 15 core functions, 18 expression functions, 8 DingTalk host actions, and the system function `@index` defined in the common types. These counts describe protocol definitions, not the number of examples.
 
 | Capability | Included examples |
 | --- | --- |
@@ -226,15 +235,15 @@ The current V0.8 protocol defines **47 components** and **40 functions**: 14 cor
 | Media | `Image`, `ImageCarousel`, `Video`, `AudioPlayer` |
 | Expressions | Arithmetic (`add`, `mul`), comparison (`eq`, `gt`), conditionals (`cond`), array and object access (`arrayGet`, `objectGet`) |
 | Functions | Formatting (`formatDate`, `formatNumber`), validation (`required`, `regex`), logic (`and`, `or`, `not`) |
-| Host actions | `copyText`, `openChat`, `previewImages`, `previewVideo`, `promptText`, `showConfirm`, `showModal` |
+| Host actions | `copyText`, `openChat`, `previewImages`, `previewVideo`, `promptText`, `showConfirm`, `showModal`, `showToast` |
 | Events and callbacks | `action.event` for named application events; `action.functionCall` for renderer-side functions; component-specific slots such as `onTap`, `onComplete`, and `onPreview` |
-| Data and updates | Path bindings, data-driven lists, `updateDataModel`, and `updateComponents` |
+| Data and updates | Path bindings, data-driven lists, `setData`, `updateDataModel`, and `updateComponents` |
 
 <details>
-<summary>View all 47 component names</summary>
+<summary>View all 48 component names</summary>
 
 - **Common components:** `Button`, `Card`, `Column`, `Divider`, `Icon`, `Image`, `Markdown`, `Row`, `Tag`, `Text`.
-- **Composition:** `ButtonGroup`, `CardHeader`, `CollapsiblePanel`, `ColumnLayout`, `GridLayout`, `Link`, `List`, `Loop`, `ScrollView`, `Stack`, `Tabs`.
+- **Composition:** `ButtonGroup`, `CardHeader`, `CollapsiblePanel`, `ColumnLayout`, `GridLayout`, `Link`, `List`, `Loop`, `Modal`, `ScrollView`, `Stack`, `Tabs`.
 - **Inputs:** `CheckBox`, `CheckableImageList`, `CheckboxListMulti`, `ChoicePicker`, `ConversationPicker`, `DateTimeInput`, `ImageUpload`, `InputList`, `NumberInput`, `Rating`, `Slider`, `Switch`, `TextField`, `UserPicker`.
 - **Data and media:** `AudioPlayer`, `Avatar`, `AvatarGroup`, `Chart`, `Countdown`, `ElapsedTime`, `File`, `ImageCarousel`, `ImageList`, `ProgressBar`, `Table`, `Video`.
 
@@ -270,7 +279,7 @@ For live execution, send successive complete message batches as work progresses.
 | [Visual Tokens](skills/dingtalk-aicard/references/index/tokens.md) | Colors, typography, and icon references |
 | [Form and event example](spec/examples/form-interaction.json) · [Host actions](spec/examples/host-action.json) | Input bindings and interaction message shapes |
 | [Scenario examples](spec/examples/README.md) | Complete A2UI examples to adapt |
-| [Standalone Skill](skills/dingtalk-aicard/SKILL.md) · [DWS Skill](dws-aicard/skills/multi/dingtalk-aicard/SKILL.md) | Authoring workflows and execution-specific instructions |
+| [Standalone Skill](skills/dingtalk-aicard/SKILL.md) · [Builder Skill](skills/dingtalk-aicard-builder/SKILL.md) · [DWS Skill](dws-aicard/skills/multi/dingtalk-aicard/SKILL.md) | Authoring workflows and execution-specific instructions |
 | [DWS build and integration](CONTRIBUTING.md#native-dws-build) | Native module integration and reproducible builds |
 
 README media lives in [assets/showcase/](assets/showcase/), separate from protocol examples and installed Skills.

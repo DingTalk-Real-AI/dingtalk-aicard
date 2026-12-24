@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "registration": {
+          "type": "string"
+        },
+        "representative": {
+          "type": "string"
+        },
+        "founded": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "capital": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "industry": {
+          "type": "string"
+        },
+        "employees": {
+          "type": "string"
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "risk": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "riskDetail": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "background": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "transactionsTitle": {
+          "type": "string"
+        },
+        "table": {
+          "type": "object",
+          "properties": {
+            "meta": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "colKey": {
+                    "type": "string"
+                  },
+                  "colName": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "month": {
+                    "type": "string"
+                  },
+                  "product": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

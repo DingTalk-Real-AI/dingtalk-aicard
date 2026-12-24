@@ -4,7 +4,7 @@
 
 """Prepare the AICard validation environment once.
 
-stdout returns ASCII-escaped JSON; stderr and logs use UTF-8.
+stdout returns ASCII-escaped JSON; stderr reports progress in UTF-8.
 The linter itself never installs dependencies.
 """
 from __future__ import annotations
@@ -104,7 +104,15 @@ def choose_python(explicit, env, target):
             continue
         data, reason = probe(python, env)
         if data is not None:
-            return data, rejected
+            executable = Path(data['executable'])
+            reason = 'Choose a base Python that reports an absolute executable file outside the target environment'
+            if executable.is_absolute() and target not in executable.parents:
+                try:
+                    resolved = executable.resolve(strict=True)
+                    if target not in resolved.parents and resolved.is_file():
+                        return data, rejected
+                except (OSError, RuntimeError, ValueError) as error:
+                    reason = f'Cannot resolve the reported Python executable: {str(error)[:1200]}'
         rejected.append({'python': python, 'reason': reason})
     details = {'checked': rejected}
     if any('Missing standard library module: ensurepip' in item['reason']
@@ -161,20 +169,16 @@ def self_check(python, env):
     return False
 
 
-def run_step(command, env, log, code, message, timeout):
+def run_step(command, env, code, message, timeout):
     print(message, file=sys.stderr, flush=True)
     try:
-        # Child Python processes use UTF-8; escape non-UTF-8 errors from native tools in logs.
-        result = subprocess.run(command, env=env, capture_output=True, text=True,
-                                encoding='utf-8', errors='backslashreplace', timeout=timeout)
+        # Installer output may contain private package URLs or local paths.
+        result = subprocess.run(command, env=env, stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as error:
-        with log.open('a', encoding='utf-8') as handle:
-            handle.write(f'{message}: {type(error).__name__}\n')
-        raise SetupError(code, message + ' failed or timed out; inspect the log before retrying setup', logPath=str(log)) from error
-    with log.open('a', encoding='utf-8') as handle:
-        handle.write(message + '\n' + result.stdout + result.stderr + '\n')
+        raise SetupError(code, message + ' failed', errorType=type(error).__name__) from None
     if result.returncode:
-        raise SetupError(code, message + ' failed; inspect the log before retrying', logPath=str(log))
+        raise SetupError(code, message + ' failed', exitCode=result.returncode)
 
 
 def prepare(directory, explicit=None):
@@ -197,34 +201,35 @@ def prepare(directory, explicit=None):
                 raise SetupError('setup.unmanaged_directory',
                                  'The target directory is not managed by this script and will not be overwritten; use its Python directly or choose a new --venv directory')
         same_python = not explicit or executable_path(explicit) == state.get('basePython')
+        if state and not same_python:
+            # Launchers can report a different executable path for the same interpreter.
+            selected, _ = probe(executable_path(explicit), env)
+            same_python = selected is not None and selected['executable'] == state.get('basePython')
         if same_python and state.get('requirementsSha256') == digest and self_check(python, env):
             return {'ready': True, 'pythonExecutable': str(python), 'venvPath': str(directory), 'reused': True}
 
-        log = directory.with_name(directory.name + '.setup.log')
         rejected = []
         healthy = probe(python, env)[0] if same_python and state else None
         if healthy is None:
             base, rejected = choose_python(explicit, env, directory)
-            with log.open('a', encoding='utf-8') as handle:
-                handle.write(json.dumps({'selectedPython': base, 'skippedInterpreters': rejected}, ensure_ascii=False) + '\n')
             if directory.exists():
                 shutil.rmtree(directory)  # Remove only the dedicated venv whose owner was verified above.
             directory.mkdir()
             state = {'owner': OWNER, 'basePython': base['executable'], 'version': base['version']}
             marker.write_text(json.dumps(state, ensure_ascii=False) + '\n', encoding='utf-8')
-            run_step([base['executable'], '-I', '-X', 'utf8', '-B', '-m', 'venv', str(directory)], env, log,
+            run_step([base['executable'], '-I', '-X', 'utf8', '-B', '-m', 'venv', str(directory)], env,
                      'setup.venv_failed', 'Creating the dedicated AICard virtual environment', 120)
 
         # Install only into the dedicated venv; do not bypass PEP 668 on system Python.
         run_step([str(python), '-I', '-X', 'utf8', '-B', '-m', 'pip', '--require-virtualenv', 'install', '--no-user', '--no-cache-dir',
-                  '--disable-pip-version-check', '-r', str(REQUIREMENTS)], env, log,
+                  '--disable-pip-version-check', '-r', str(REQUIREMENTS)], env,
                  'setup.install_failed', 'Installing AICard validation dependencies', 300)
         if not self_check(python, env):
-            raise SetupError('setup.environment_unavailable', 'The validator still cannot run after installation; inspect the environment log', logPath=str(log))
+            raise SetupError('setup.environment_unavailable', 'The validator still cannot run after installation. Check the Python version and installed dependencies')
         state['requirementsSha256'] = digest
         marker.write_text(json.dumps(state, ensure_ascii=False) + '\n', encoding='utf-8')
         return {'ready': True, 'pythonExecutable': str(python), 'venvPath': str(directory),
-                'reused': False, 'logPath': str(log), 'skippedInterpreters': [item['python'] for item in rejected]}
+                'reused': False, 'skippedInterpreters': [item['python'] for item in rejected]}
 
 
 def main(argv=None):

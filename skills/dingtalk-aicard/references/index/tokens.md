@@ -1,6 +1,6 @@
 # Token index
 
-`colorToken` and `IconName` use protocol enums. Prefer a registered full ID for `sizeToken`; other strings depend on host compatibility or fallback. Follow each field's Schema for container colors. Use a given Token for one meaning within a card.
+`colorToken` and `IconName` use protocol enums. Prefer a registered full ID for `sizeToken`; other strings depend on host compatibility or fallback. Follow each field's Schema for container colors. Use each token only for its documented purpose and state, and keep its meaning consistent within a card. Choose text, background and border tokens by their intended role, not merely by their name or apparent color. For example, `common_level1_base_color` through `common_level4_base_color` are text/icon colors, not container backgrounds; `common_fg_z1_color` is an area background, not a text color.
 
 ## Colors: `ColorToken` (57 items)
 
@@ -131,4 +131,4 @@
 
 
 ---
-Generated from `references/protocol/` (fingerprint `cf4611469d2c3f5e`). Do not edit this index: protocol changes regenerate it. For exact fields and a minimal example, query a name as shown in the Skill entrypoint; the whole catalog need not enter the model context.
+Generated from `references/protocol/`. Do not edit this index: protocol changes regenerate it. For exact fields and a minimal example, query a name as shown in the Skill entrypoint; the whole catalog need not enter the model context.

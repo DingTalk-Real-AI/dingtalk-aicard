@@ -34,6 +34,7 @@ var aicardLoadProtocol = aicardProtocol
 var aicardLoadExplain = a2ui.BundledExplain
 var aicardLint = (*a2ui.Protocol).Lint
 var aicardPreflight = (*a2ui.Protocol).Preflight
+var aicardExistingContentPreflight = (*a2ui.Protocol).PreflightForExistingContent
 
 func aicardFailure(cmd *cobra.Command, kind, message string, details map[string]any) error {
 	return output.StoreResult(cmd.Context(), output.Failure(&output.ErrorInfo{Type: kind, Message: message, Details: details}))
@@ -161,7 +162,7 @@ func runAicardPreview(cmd *cobra.Command, _ []string) error {
 	if !report.Valid {
 		return aicardReport(cmd, report)
 	}
-	preflight, err := aicardPreflight(p, report.A2UIMessages, "new-card")
+	preflight, err := aicardExistingContentPreflight(p, report.A2UIMessages, "new-card")
 	if err != nil {
 		return aicardFailure(cmd, "validation", err.Error(), nil)
 	}

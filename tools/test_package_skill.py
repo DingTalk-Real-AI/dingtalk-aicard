@@ -14,6 +14,24 @@ import zipfile
 import package_skill as package
 
 
+class OfflineBuilderPackageTest(unittest.TestCase):
+    def test_only_offline_files_are_distributed_and_templates_compile_after_extraction(self):
+        import builder_templates
+
+        with tempfile.TemporaryDirectory(dir=package.ROOT) as work:
+            root = Path(work)
+            target = root / "builder.zip"
+            files = package.build(target, package.BUILDER_NAME)
+            self.assertFalse(any(f.startswith("preview/") or f.endswith((".cjs", ".npmrc")) for f in files))
+            self.assertTrue(set(files).isdisjoint({
+                "scripts/preview_a2ui.py", "scripts/verify_interactions.py", "scripts/preview-runtime.json",
+                "references/local-preview.md", "references/verification.md",
+            }))
+            with zipfile.ZipFile(target) as archive:
+                archive.extractall(root)
+            builder_templates.compile_all(root / package.BUILDER_NAME, root)
+
+
 class PackageSkillTest(unittest.TestCase):
     def setUp(self):
         # Keep fixtures outside the source Skill and the system temporary directory.

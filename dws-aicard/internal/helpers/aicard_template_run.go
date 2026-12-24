@@ -145,7 +145,7 @@ func validateAicardTemplate(data []byte) (string, error) {
 	if !report.Valid {
 		return "", apperrors.NewValidation("Template violates the A2UI protocol", apperrors.WithDetails(map[string]any{"diagnostics": report.Diagnostics}))
 	}
-	preflight, err := aicardPreflight(p, report.A2UIMessages, "new-card")
+	preflight, err := aicardExistingContentPreflight(p, report.A2UIMessages, "new-card")
 	if err != nil {
 		return "", apperrors.NewValidation("Template initialization is invalid", apperrors.WithCause(err))
 	}

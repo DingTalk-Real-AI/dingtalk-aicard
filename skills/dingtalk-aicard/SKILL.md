@@ -3,7 +3,8 @@ name: dingtalk-aicard
 description: >
   Create, edit, and validate DingTalk AI Card (A2UI) JSON files offline.
   Use for cards built from requirements or images, changes to existing cards,
-  structural protocol errors, and named component or function contract lookup.
+  natural-language charts and business-data visualizations, structural protocol
+  errors, and named component or function contract lookup.
 metadata:
   version: "0.1.1"
   category: product
@@ -24,7 +25,7 @@ Follow the requested lookup, file, send, or update; references are not a mandato
 
 ## Route by intent
 
-Design supplies visual principles; patterns give reusable content and interaction strategies; templates are complete scene examples. Read only the relevant reference. Do not preload the complete protocol, every pattern, or the whole guide.
+Read only the relevant references: design defines visual hierarchy, patterns define composition and behavior, and templates provide reusable card frames. Do not preload the full protocol or every pattern.
 
 | Intent | Start with | Optional follow-up |
 |---|---|---|
@@ -35,6 +36,7 @@ Design supplies visual principles; patterns give reusable content and interactio
 | Query a known name | [Query a named contract](#query-a-named-contract) | The result's source pointer |
 | Find an unknown name | [Component](references/index/components.md), [function](references/index/functions.md), or [Token](references/index/tokens.md) index | Query only the selected names |
 | Construct or repair a card, or prepare an update | Current messages and [Construct and validate](#construct-and-validate) | Affected guidance, diagnostic pointer, and named contract |
+| Create a new single-chart card | <!-- aicard:chart-route:start -->[Chart data and authoring](references/chart.md)<!-- aicard:chart-route:end --> | Named Chart contract and selected data family |
 | Send, preview, or deliver an update | [Delivery boundary](#delivery-boundary) | Installed command help |
 
 Use patterns for composition guidance and linked JSON for message shapes. Read a named capability example directly; use the [example index](references/protocol/examples/README.md) only to choose one. Template reuse must match structure, collection sizes, and interactions.
@@ -57,13 +59,13 @@ When replaying an execution example, read [Examples and replay](references/patte
 ## Execution environment
 
 <!-- aicard:runtime:start -->
-This standalone edition uses Python 3.10+ for lookup and validation; DWS is optional for delivery. Use a healthy existing environment or prepare one from a writable task directory:
+This standalone edition uses Python 3.10+ for lookup and validation; DWS is optional for delivery. Use existing dependencies. Report missing requirements and only run the following command in a writable task directory if the user explicitly requests installation.
 
 ```bash
 python3 /absolute/path/to/dingtalk-aicard/scripts/setup_env.py
 ```
 
-Require exit code 0 and `ready: true`; use the returned absolute `pythonExecutable` for subsequent commands. Setup may use network access once; lookup and validation are offline. Use `--venv` or `--python` when needed. Run the lint script with `--self-check` to check the installed Python protocol package. Do not use `--user` or `--break-system-packages`. If setup fails, inspect `error.code` and `logPath`; reading references can still support a draft but is not a validation pass.
+Require exit code 0 and `ready: true`; use the returned absolute `pythonExecutable` for subsequent commands. Setup may use network access once; lookup and validation are offline. Use `--venv` or `--python` when needed. Run the lint script with `--self-check` to check the installed Python protocol package. Do not use `--user` or `--break-system-packages`. If setup fails, inspect `error.code` and any `error.exitCode` or `error.errorType`; reading references can still support a draft but is not a validation pass.
 <!-- aicard:runtime:end -->
 
 ## Query a named contract
@@ -107,13 +109,17 @@ Removing `createSurface` from a complete file does not make it a safe delta.
 Do not replay form defaults or unrelated initial data: that can overwrite user
 input. Resource checks alone cannot prove an update preserves state or references.
 
-Preserve unrelated styling when editing. When reusing a template, keep its frame and insets; the new-card defaults below do not override template styling or explicit surface designs. For ordinary new cards, prefer a root `Column` without `backgroundColor` or `backgroundColorToken`. If a root `Card` is needed, use `backgroundColor: "#00FFFFFF"` and omit `backgroundColorToken`: omitting both fields gives Card an opaque default, and a configured background Token takes precedence over the color. See [design guidance](references/design.md#root-surface).
+Preserve unrelated structure, template frames/insets and explicit surface designs.
+For ordinary new cards, prefer a root `Column` without background fields.
+Prefer registered color Tokens in supported fields for new styling. Preserve
+requested colors and existing styles when supported by the component contract.
+See [root guidance](references/design.md#root-surface).
 
-Prefer `Markdown` for rich text and static tables; use `Text` for short titles and labels. See [report composition](references/patterns/report.md) for table selection and pagination. Omit root `padding` for ordinary new cards; omission is not equivalent to explicit `0`. Do not default to `CardHeader`; preserve it when requested and check [insets](references/design.md#headers-and-card-insets). These are authoring defaults, not Schema restrictions.
+Prefer `Markdown` for rich text and ordinary static tables, and `Text` for short titles or labels. Use native `Table` for explicit native-table requests, row bindings or pagination. See [table selection](references/patterns/report.md). Omit root `padding` for ordinary new cards to use the default insets. Preserve requested headers and check [insets](references/design.md#headers-and-card-insets).
 
-Preserve supplied facts and requested interactions; label demonstration data. Replace `REPLACE_*` placeholders before delivery. Do not present unverified resources, unconnected actions, or simulated states as real and working.
+Preserve supplied facts and requested interactions; label demo data. Replace `REPLACE_*` before delivery. See [text colors](references/design.md#readable-text-colors) for measured contrast risks. Report the evidence for resources, actions and business results.
 
-Choose literals or bindings as the field contract permits. Initialize bound data with the required types and update it through `updateDataModel`; change component literals and layout through `updateComponents`. `sendDataModel` controls whether A2A messages include the full data model, not whether bindings work.
+Choose literals or bindings as the field contract permits. Initialize bound data with the required types and update it through `updateDataModel`; change component literals and layout through `updateComponents`. `sendDataModel` controls whether A2A messages include the full data model, not whether bindings work. Query the exact contract before using overlays (`Modal`, desktop `hover`), `showToast` (`catalogId: "urn:dingtalk:a2ui:host:v1"`), `CheckableImageList.columns`, `createSurface.metadata.extensions.com_dingtalk_maxWidth`, dynamic `disabled`, or local `setData` (`action.functionCall` or `metadata.extensions.setData.<slot>`) with reactive visual bindings.
 
 <!-- aicard:lint:start -->
 ```bash
@@ -121,13 +127,22 @@ Choose literals or bindings as the field contract permits. Initialize bound data
 ```
 
 Choose `--preflight new-card` for a complete creation file or `--preflight resources` for media resources in a host-created initialization or delta. Exit code 0 means the selected checks passed, 1 means validation failed, and 2 means an input, environment or usage error. Check `valid` and selected `preflight.valid`; a local check never proves client rendering. Fix errors at their diagnostic pointers and rerun the selected check.
+
 <!-- aicard:lint:end -->
 
 ## Validation scope
 
-Lint checks syntax and Schema. New-card preflight checks initialization, root, IDs, final-snapshot static references, cycles, and ownership. Multiple parents, repeated child slots, shared template sources, and static/template overlap fail even with empty arrays; unreachable nodes warn. Use distinct IDs per placement. Bindings, dynamic expansion, intermediate frames, and rendering remain unverified. Resource preflight rejects literal `data:` resource fields (`resource.inline_data_unsupported`); Markdown/`fallbackMarkdown` markers, even code/comments, only warn (`resource.markdown_data_unverified`) for review. This does not parse Markdown/HTML, evaluate bindings, or fetch resources; a clean report proves neither absence of inline media nor loading. Prefer HTTPS [assets](references/design.md#media-resources). `--fragment` never bypasses initialization. Do not silently remove requested data, components, or interactions.
+Lint checks syntax and Schema. New-card preflight checks initialization, root, IDs, final-snapshot static references, cycles, and ownership. Multiple parents, repeated child slots, shared template sources, and static/template overlap fail even with empty arrays; unreachable nodes warn. Use distinct IDs per placement. Complete-card Chart JSON Pointer bindings and known series shapes are checked; legacy Chart options remain explicitly unverified. Other bindings, dynamic expansion, intermediate frames, and rendering remain unverified. Resource preflight rejects literal `data:` resource fields (`resource.inline_data_unsupported`); Markdown/`fallbackMarkdown` markers, even code/comments, only warn (`resource.markdown_data_unverified`) for review. This does not parse Markdown/HTML, evaluate bindings, or fetch resources; a clean report proves neither absence of inline media nor loading. Prefer HTTPS [assets](references/design.md#media-resources). `--fragment` never bypasses initialization. Do not silently remove requested data, components, or interactions.
 
-Use self-check for package integrity, not named lookup. Review facts, actions, visual completeness, and first-frame values. Verify loading, functions, rendering, interaction, and writeback on the client; report delivery evidence separately.
+Use self-check for package integrity, not named lookup. Review facts, actions, visual completeness, and first-frame values. When visual or interaction acceptance is requested, verify the relevant behavior in the target environment. Report which static checks, previews, client checks, and delivery steps actually ran.
+
+## Natural-language chart requests
+
+<!-- aicard:chart-workflow:start -->
+Use the [chart authoring reference](references/chart.md) for data families and a manual option example. Use the Python lint command above with `--preflight new-card` on a complete card.
+<!-- aicard:chart-workflow:end -->
+
+Use ordinary construction and updates for existing cards, templates, and mixed reports. Preserve their layout, interactions, IDs, and bindings.
 
 ## Delivery boundary
 

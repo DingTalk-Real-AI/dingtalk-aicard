@@ -1,0 +1,4 @@
+interface:
+  display_name: "DingTalk A2UI Card Builder"
+  short_description: "Create, edit, and validate DingTalk AI Cards (A2UI)"
+  default_prompt: "Use $dingtalk-aicard-builder for this DingTalk A2UI request. Create, edit, or validate the card as requested."

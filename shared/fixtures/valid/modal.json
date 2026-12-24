@@ -1,0 +1,49 @@
+[
+  {
+    "version": "v1.0",
+    "createSurface": {
+      "surfaceId": "fixture-modal",
+      "catalogId": "https://dingtalk.com/card/a2ui/catalogs/public/catalog.json"
+    }
+  },
+  {
+    "version": "v1.0",
+    "updateDataModel": {
+      "surfaceId": "fixture-modal",
+      "path": "/",
+      "value": {}
+    }
+  },
+  {
+    "version": "v1.0",
+    "updateComponents": {
+      "surfaceId": "fixture-modal",
+      "components": [
+        {
+          "id": "root",
+          "component": "Modal",
+          "title": "Sample Details",
+          "trigger": "modal_trigger",
+          "content": "modal_content"
+        },
+        {
+          "id": "modal_trigger",
+          "component": "Text",
+          "text": "View details"
+        },
+        {
+          "id": "modal_content",
+          "component": "Column",
+          "children": [
+            "modal_body"
+          ]
+        },
+        {
+          "id": "modal_body",
+          "component": "Text",
+          "text": "Sample modal detail content."
+        }
+      ]
+    }
+  }
+]

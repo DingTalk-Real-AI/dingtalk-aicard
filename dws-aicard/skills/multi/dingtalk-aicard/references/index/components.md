@@ -1,4 +1,4 @@
-# Component index (47 total; 10 common, 37 others)
+# Component index (48 total; 10 common, 38 others)
 
 Choose a component here, then query its fields and minimal example as shown in the Skill entrypoint. Start with common components and inspect other groups only when needed.
 Required fields include `id` and `component`. Child references show the field path to child components; `[]` denotes an array item.
@@ -23,6 +23,7 @@ Required fields include `id` and `component`. Child references show the field pa
 | `Link` | Composition | id, text | — | Clickable link text and navigation. |
 | `List` | Composition | children, id | children | Arranges components or data templates horizontally or vertically. |
 | `Loop` | Composition | children, id | children | Data-driven repeated-rendering container. |
+| `Modal` | Composition | content, id, trigger | trigger, content | Native overlay modal container that opens `content` in a modal when the user taps `trig… |
 | `ScrollView` | Composition | id | children | A horizontal or vertical scroll container. |
 | `Stack` | Composition | child, id | child, overlays.[].child | Z-axis stacking container: A **base layer** determines the size, on which 0~N **overlay… |
 | `Tabs` | Composition | id, tabs | tabs.[].child | Tab header and content panel. |
@@ -54,4 +55,4 @@ Required fields include `id` and `component`. Child references show the field pa
 | `Video` | Data and media | id, url | — | Cover, inline playback, and control bar. |
 
 ---
-Generated from `references/protocol/` (fingerprint `cf4611469d2c3f5e`). Do not edit this index: protocol changes regenerate it. For exact fields and a minimal example, query a name as shown in the Skill entrypoint; the whole catalog need not enter the model context.
+Generated from `references/protocol/`. Do not edit this index: protocol changes regenerate it. For exact fields and a minimal example, query a name as shown in the Skill entrypoint; the whole catalog need not enter the model context.

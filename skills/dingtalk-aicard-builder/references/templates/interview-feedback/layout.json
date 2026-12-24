@@ -1,0 +1,435 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "review",
+        "component": "Column",
+        "children": [
+          {
+            "key": "review-intro",
+            "component": "Markdown",
+            "content": {
+              "path": "/interview/reviewMarkdown"
+            }
+          },
+          {
+            "key": "review-fields",
+            "component": "Column",
+            "children": [
+              {
+                "key": "strengths-group",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "strengths-label",
+                    "component": "Text",
+                    "text": "优点",
+                    "maxLine": 30,
+                    "variant": "caption",
+                    "colorToken": "common_level1_base_color",
+                    "bold": true
+                  },
+                  {
+                    "key": "strengths",
+                    "component": "TextField",
+                    "label": "",
+                    "value": {
+                      "path": "/form/strengths"
+                    },
+                    "variant": "longText",
+                    "disabled": false
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              },
+              {
+                "key": "pending-group",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "pending-label",
+                    "component": "Text",
+                    "text": "不足与待改进",
+                    "maxLine": 30,
+                    "variant": "caption",
+                    "colorToken": "common_level1_base_color",
+                    "bold": true
+                  },
+                  {
+                    "key": "pending",
+                    "component": "TextField",
+                    "label": "",
+                    "value": {
+                      "path": "/form/pending"
+                    },
+                    "variant": "longText",
+                    "disabled": false
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              },
+              {
+                "key": "conclusion-group",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "conclusion-label",
+                    "component": "Text",
+                    "text": "候选人的面试结果",
+                    "maxLine": 30,
+                    "variant": "caption",
+                    "colorToken": "common_level1_base_color",
+                    "bold": true
+                  },
+                  {
+                    "key": "conclusion",
+                    "component": "ChoicePicker",
+                    "variant": "mutuallyExclusive",
+                    "displayStyle": "checkbox",
+                    "value": {
+                      "path": "/form/conclusion"
+                    },
+                    "options": [
+                      {
+                        "label": "通过",
+                        "value": "pass"
+                      },
+                      {
+                        "label": "不通过",
+                        "value": "reject"
+                      }
+                    ],
+                    "disabled": false
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 20,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "review-footer",
+            "component": "Column",
+            "children": [
+              {
+                "key": "review-footer-inset",
+                "component": "Column",
+                "children": [],
+                "padding": 0,
+                "gap": 0
+              },
+              {
+                "key": "review-confirm-row",
+                "component": "Row",
+                "children": [
+                  {
+                    "key": "review-confirm",
+                    "component": "Button",
+                    "child": {
+                      "key": "review-confirm-label",
+                      "component": "Text",
+                      "text": "确认并填入至系统",
+                      "maxLine": 30,
+                      "colorToken": "common_link_color",
+                      "bold": true
+                    },
+                    "variant": "default",
+                    "disabled": false,
+                    "action": {
+                      "event": {
+                        "name": "interview_review_confirm",
+                        "context": {
+                          "identity": {
+                            "path": "/identity"
+                          },
+                          "form": {
+                            "path": "/form"
+                          },
+                          "step": {
+                            "path": "/view/step"
+                          }
+                        }
+                      }
+                    },
+                    "checks": [
+                      {
+                        "condition": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/strengths"
+                            }
+                          }
+                        },
+                        "message": "请补充候选人优点"
+                      },
+                      {
+                        "condition": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/pending"
+                            }
+                          }
+                        },
+                        "message": "请补充待验证项"
+                      },
+                      {
+                        "condition": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/conclusion"
+                            }
+                          }
+                        },
+                        "message": "请选择面试结论"
+                      }
+                    ],
+                    "weight": 1
+                  }
+                ],
+                "gap": 0,
+                "align": "center",
+                "padding": 0
+              },
+              {
+                "key": "review-hint",
+                "component": "Text",
+                "text": "确认后将自动回填至面试系统",
+                "maxLine": 30,
+                "variant": "caption",
+                "colorToken": "common_level1_base_color"
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0
+          }
+        ],
+        "gap": 16,
+        "align": "stretch",
+        "padding": 0,
+        "visible": {
+          "call": "eq",
+          "args": {
+            "a": {
+              "path": "/view/step"
+            },
+            "b": 1
+          }
+        }
+      },
+      {
+        "key": "recommendation",
+        "component": "Column",
+        "children": [
+          {
+            "key": "recommendation-intro",
+            "component": "Markdown",
+            "content": {
+              "path": "/interview/recommendationMarkdown"
+            }
+          },
+          {
+            "key": "level-group",
+            "component": "Column",
+            "children": [
+              {
+                "key": "level-label",
+                "component": "Text",
+                "text": "职级（可更正）",
+                "maxLine": 30,
+                "variant": "caption",
+                "colorToken": "common_level1_base_color",
+                "bold": true
+              },
+              {
+                "key": "level",
+                "component": "TextField",
+                "label": "",
+                "value": {
+                  "path": "/form/level"
+                },
+                "variant": "shortText",
+                "placeholder": "请输入职级",
+                "disabled": false
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "comment-group",
+            "component": "Column",
+            "children": [
+              {
+                "key": "comment-label",
+                "component": "Text",
+                "text": "评论（选填）",
+                "maxLine": 30,
+                "variant": "caption",
+                "colorToken": "common_level1_base_color",
+                "bold": true
+              },
+              {
+                "key": "comment",
+                "component": "TextField",
+                "label": "",
+                "value": {
+                  "path": "/form/comment"
+                },
+                "variant": "shortText",
+                "placeholder": "补充评论",
+                "disabled": false
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "submit-footer",
+            "component": "Column",
+            "children": [
+              {
+                "key": "submit-footer-inset",
+                "component": "Column",
+                "children": [],
+                "padding": 0,
+                "gap": 0
+              },
+              {
+                "key": "submit-row",
+                "component": "Row",
+                "children": [
+                  {
+                    "key": "submit",
+                    "component": "Button",
+                    "child": {
+                      "key": "submit-label",
+                      "component": "Text",
+                      "text": "确认并提交至系统",
+                      "maxLine": 30,
+                      "colorToken": "common_link_color",
+                      "bold": true
+                    },
+                    "variant": "default",
+                    "disabled": false,
+                    "action": {
+                      "event": {
+                        "name": "interview_feedback_submit",
+                        "context": {
+                          "identity": {
+                            "path": "/identity"
+                          },
+                          "form": {
+                            "path": "/form"
+                          },
+                          "step": {
+                            "path": "/view/step"
+                          }
+                        }
+                      }
+                    },
+                    "checks": [
+                      {
+                        "condition": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/level"
+                            }
+                          }
+                        },
+                        "message": "请输入职级"
+                      }
+                    ],
+                    "weight": 1
+                  }
+                ],
+                "gap": 0,
+                "align": "center",
+                "padding": 0
+              },
+              {
+                "key": "submit-hint",
+                "component": "Text",
+                "text": "提交后将自动回填至面试系统",
+                "maxLine": 30,
+                "variant": "caption",
+                "colorToken": "common_level1_base_color"
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0
+          }
+        ],
+        "gap": 12,
+        "align": "stretch",
+        "padding": 0,
+        "visible": {
+          "call": "eq",
+          "args": {
+            "a": {
+              "path": "/view/step"
+            },
+            "b": 2
+          }
+        }
+      },
+      {
+        "key": "invalid-step",
+        "component": "Text",
+        "text": "表单状态异常，请重新打开或联系发起人。",
+        "maxLine": 30,
+        "colorToken": "common_level1_base_color",
+        "visible": {
+          "call": "not",
+          "args": {
+            "value": {
+              "call": "or",
+              "args": {
+                "values": [
+                  {
+                    "call": "eq",
+                    "args": {
+                      "a": {
+                        "path": "/view/step"
+                      },
+                      "b": 1
+                    }
+                  },
+                  {
+                    "call": "eq",
+                    "args": {
+                      "a": {
+                        "path": "/view/step"
+                      },
+                      "b": 2
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "gap": 0,
+    "align": "stretch"
+  }
+}

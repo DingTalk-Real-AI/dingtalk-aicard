@@ -71,14 +71,14 @@ placeholders. This source-level evidence is not a client/version support matrix.
 | File | Contents | When to load |
 |---|---|---|
 | [catalog-components-common.json](catalog-components-common.json) | 10 frequently used components: Card, Text, Image, Column, Button, Row, Markdown, Divider, Icon, Tag | Start here for ordinary cards |
-| [catalog-components-composition.json](catalog-components-composition.json) | 11 composition components: ButtonGroup, Loop, Link, CardHeader, ColumnLayout, Stack, Tabs, List, GridLayout, ScrollView, CollapsiblePanel | Grouped actions, repeated content, advanced layouts and collapse |
+| [catalog-components-composition.json](catalog-components-composition.json) | 12 composition components: ButtonGroup, Loop, Link, CardHeader, ColumnLayout, Stack, Tabs, List, GridLayout, ScrollView, CollapsiblePanel, Modal | Grouped actions, repeated content, advanced layouts, overlays and collapse |
 | [catalog-components-inputs.json](catalog-components-inputs.json) | 14 inputs: TextField, ChoicePicker, CheckBox, DateTimeInput, Slider, Switch, NumberInput, Rating, InputList, CheckboxListMulti, CheckableImageList, ImageUpload, UserPicker, ConversationPicker | Forms, selection and upload |
 | [catalog-components-specialized.json](catalog-components-specialized.json) | 12 display and media components: Table, Chart, ProgressBar, ElapsedTime, Countdown, ImageList, ImageCarousel, Video, AudioPlayer, Avatar, AvatarGroup, File | Tables, charts, progress, timers, media and attachments |
-| [catalog-functions-core.json](catalog-functions-core.json) | 14 core functions using official A2UI names with DingTalk definitions: required, regex, length, numeric, email, formatString, formatNumber, formatCurrency, formatDate, pluralize, openUrl, and, or, not | Validation, formatting, URL actions and logic |
+| [catalog-functions-core.json](catalog-functions-core.json) | 15 functions: 14 core functions using official A2UI names with DingTalk definitions (required, regex, length, numeric, email, formatString, formatNumber, formatCurrency, formatDate, pluralize, openUrl, and, or, not) plus 1 DingTalk local-state action (setData) | Validation, formatting, URL actions, local state updates and logic |
 | [catalog-functions-expressions.json](catalog-functions-expressions.json) | 18 DingTalk expressions: add, sub, mul, div, mod, eq, ne, lt, lte, gt, gte, cond, toDouble, toLong, objectGet, arrayGet, arrayFind, getLength | Computation, conditions, conversions and collection access |
-| [catalog-functions-host-actions.json](catalog-functions-host-actions.json) | 7 host actions: copyText, openChat, previewImages, previewVideo, promptText, showConfirm, showModal | DingTalk host interactions; each function description includes its result schema |
-| [common-types-basic.json](common-types-basic.json) | 18 basic common types | Follow the `$ref` of a field you are using |
-| [common-types-extended.json](common-types-extended.json) | 6 extended common types for dynamic objects, host arguments and writeback constraints | Follow the `$ref` when needed; common components can depend on it too |
+| [catalog-functions-host-actions.json](catalog-functions-host-actions.json) | 8 host actions: copyText, openChat, previewImages, previewVideo, promptText, showConfirm, showModal, showToast | DingTalk host interactions; each function description includes its result schema |
+| [common-types-basic.json](common-types-basic.json) | 19 basic common types | Follow the `$ref` of a field you are using |
+| [common-types-extended.json](common-types-extended.json) | 9 extended common types for dynamic visual/object values, host arguments, local setData patches and writeback constraints | Follow the `$ref` when needed; common components can depend on it too |
 | [common-types-visual.json](common-types-visual.json) | 3 visual common types: ColorToken, SizeToken and IconName | Read when choosing colors, font sizes or named icons |
 | [agent-to-renderer.json](agent-to-renderer.json) | Four supported message branches and the component validation entry | Message structure and integration-side validation |
 
@@ -100,7 +100,7 @@ Every example is a complete new-card JSON message array: `createSurface`, root `
 
 When using an example-loading interface, explicitly select the files required by the task. Pointing the official SDK's `examples_path` at the whole directory loads every `*.json` without filtering by task; `include_examples` controls whether they are added to the prompt.
 
-The runtime public catalog identifier is `https://dingtalk.com/card/a2ui/catalogs/public/catalog.json`. All 7 host actions must set `urn:dingtalk:a2ui:host:v1` explicitly in `action.functionCall.catalogId`; a catalog identifier on the surface or on the component does not substitute for it. `catalogId` is a runtime identifier, not a download URL.
+The runtime public catalog identifier is `https://dingtalk.com/card/a2ui/catalogs/public/catalog.json`. All 8 host actions must set `urn:dingtalk:a2ui:host:v1` explicitly in `action.functionCall.catalogId`; a catalog identifier on the surface or on the component does not substitute for it. `catalogId` is a runtime identifier, not a download URL.
 
 `promptText` opens a single-line input panel. Read the [promptText definition](catalog-functions-host-actions.json#/functions/promptText) and its [standalone example](examples/host-action.json) first, then distinguish arguments from results:
 

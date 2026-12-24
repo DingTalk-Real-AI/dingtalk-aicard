@@ -2,6 +2,12 @@
 
 ## Repository responsibilities
 
+- `skills/dingtalk-aicard-builder/` owns offline keyed layout compilation.
+  Run `python3 -B tools/sync_aicard_v2.py --check` after protocol or template
+  changes. Run `python3 -B tools/package_skill.py --skill dingtalk-aicard-builder --check`
+  to package the tracked offline inventory. Keep browser runtimes and automation outside the offline distribution.
+  The native JSON Skill remains the source of the DWS edition in this repository.
+
 - `skills/dingtalk-aicard/` is the standalone A2UI authoring Skill. It guides
   creation and editing of A2UI JSON and provides offline contract lookup and
   validation through Python. It does not require DWS; sending is delegated to
@@ -107,7 +113,7 @@ checks, but ordinary edits do not run them automatically.
 ## Boundary of the external DWS repository
 
 The rules above synchronize the two editions within this repository.
-Installing into an external checkout such as `dws-qwenwork` is a separate
+Installing into an external DWS checkout is a separate
 operation. When requested, use `tools/install_to_dws.py` with its check and
 installation workflow. Distinguish “generated within this repository” from
 “installed into the external DWS repository” in completion reports.

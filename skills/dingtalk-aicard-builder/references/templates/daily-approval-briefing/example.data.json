@@ -1,0 +1,128 @@
+{
+  "identity": {
+    "businessId": "demo-daily-approval-briefing"
+  },
+  "briefing": {
+    "id": "demo-briefing-20261010",
+    "title": "今天，专注完成交付",
+    "summary": "最重要的一件事：14:00 前完成 v1.2 发布验收。已准备好评审资料，请及时处理审批与待办事项。",
+    "sourceNote": "合成演示数据，不读取真实聊天、日历或审批。"
+  },
+  "counts": {
+    "approval": "审批 2",
+    "todo": "待办 3"
+  },
+  "view": {
+    "showFocus": false
+  },
+  "approvals": [
+    {
+      "id": "approval-travel",
+      "title": "用户甲：出差报销1000元",
+      "notice": "建议批准",
+      "tone": "info",
+      "details": "报销金额、出差行程和票据匹配，费用标准符合公司规定",
+      "canOperate": true,
+      "status": "pending"
+    },
+    {
+      "id": "approval-discount",
+      "title": "用户乙：申请客户折扣 7折",
+      "notice": "待确认",
+      "tone": "warning",
+      "details": "低于公司8折常规底线，超出自动处理范围",
+      "canOperate": true,
+      "status": "pending"
+    }
+  ],
+  "todos": [
+    {
+      "id": "demo-todo-review",
+      "title": "核对演示项目验收清单",
+      "details": "今天 11:30 前 · 示例项目",
+      "statusText": "待处理"
+    },
+    {
+      "id": "demo-todo-draft",
+      "title": "整理演示汇报材料",
+      "details": "今天 13:00 前 · 示例工作组",
+      "statusText": "进行中"
+    },
+    {
+      "id": "demo-todo-plan",
+      "title": "确认下周演示安排",
+      "details": "今天 17:00 前 · 示例工作组",
+      "statusText": "待处理"
+    }
+  ],
+  "focus": [
+    {
+      "id": "focus-okr",
+      "text": "OKR 重点：数字员工接入链路上线 & 评测体系搭建"
+    },
+    {
+      "id": "focus-agent",
+      "text": "负责 AI Agent 方向，本周里程碑：周三竞品分析评审、周五方案终审关注 协作产品等竞品动态。"
+    }
+  ],
+  "preparations": [
+    {
+      "id": "prep-report",
+      "number": "1.",
+      "title": "专项进度汇报",
+      "document": {
+        "id": "doc-report-draft",
+        "title": "专项汇报初稿",
+        "type": "文档",
+        "url": ""
+      },
+      "notes": [
+        {
+          "id": "report-risk",
+          "text": "风险：跨组织 示例接口 授权前提，与示例助手办公的单组织登录限制需要对齐"
+        },
+        {
+          "id": "report-advice",
+          "text": "建议：10:00 对焦会上先确认，再补入汇报。"
+        }
+      ]
+    },
+    {
+      "id": "prep-sf",
+      "number": "2.",
+      "title": "客户甲见面会",
+      "document": {
+        "id": "doc-sf-reference",
+        "title": "客户甲会谈参考",
+        "type": "文档",
+        "url": ""
+      },
+      "notes": [
+        {
+          "id": "sf-reminder",
+          "text": "提醒：示例会议室 A-01 · 用户丙组织 · 负责人 首次参会"
+        }
+      ]
+    }
+  ],
+  "attention": [
+    {
+      "id": "attention-agent",
+      "number": "1.",
+      "text": "方案改跑示例助手 —— 用户乙反馈风险偏高，接入边界还没核实"
+    },
+    {
+      "id": "attention-api",
+      "number": "2.",
+      "text": "领用、查询接口已上预发 —— 用户丙同步，验收结果仍待确认"
+    },
+    {
+      "id": "attention-report",
+      "number": "3.",
+      "text": "专项汇报要统一口径 —— 用户丁建议由你牵头，分工未定"
+    }
+  ],
+  "icons": {
+    "location": "Location_L_outlined"
+  }
+}

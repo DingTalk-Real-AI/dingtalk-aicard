@@ -1,0 +1,46 @@
+{
+  "assets": [
+    {
+      "sourceKind": "Previously published native Dingdoc artwork; reused without upload or screenshot crop.",
+      "url": "https://g.alicdn.com/dingding/card_a2ui/0.2.1/img/ding-file-icons/dingdoc_light.gfqssAq.png",
+      "remoteSha256": "0ac021974d18a688163a92f35d6f52b2bd255993891dcec64c763947f27b1be3",
+      "sourceMime": "image/png",
+      "intrinsicSize": [
+        256,
+        256
+      ],
+      "references": [
+        {
+          "template": "daily-approval-briefing",
+          "path": "/0/createSurface/components/39/url"
+        },
+        {
+          "template": "daily-approval-briefing",
+          "path": "/0/createSurface/components/59/url"
+        }
+      ],
+      "publicationManifest": "https://g.alicdn.com/dingding/card_a2ui/0.2.1/img/ding-file-icons/manifest.json"
+    },
+    {
+      "sourceKind": "Previously published native Dingdoc artwork; reused without upload or screenshot crop.",
+      "url": "https://g.alicdn.com/dingding/card_a2ui/0.2.1/img/ding-file-icons/dingdoc_dark.CCxlCQ_.png",
+      "remoteSha256": "743414841f760468d9688fa800ca7c2ed7617c4f6ffd27060e24ab8633cef9f9",
+      "sourceMime": "image/png",
+      "intrinsicSize": [
+        256,
+        256
+      ],
+      "references": [
+        {
+          "template": "daily-approval-briefing",
+          "path": "/0/createSurface/components/39/darkUrl"
+        },
+        {
+          "template": "daily-approval-briefing",
+          "path": "/0/createSurface/components/59/darkUrl"
+        }
+      ],
+      "publicationManifest": "https://g.alicdn.com/dingding/card_a2ui/0.2.1/img/ding-file-icons/manifest.json"
+    }
+  ]
+}

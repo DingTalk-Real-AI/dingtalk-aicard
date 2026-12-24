@@ -1,0 +1,3 @@
+jsonschema==4.26.0
+referencing==0.37.0
+tzdata>=2025.2; sys_platform == "win32"

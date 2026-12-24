@@ -54,7 +54,22 @@
               "description": "Optional surface-level metadata.",
               "properties": {
                 "extensions": {
-                  "$ref": "./common-types-basic.json#/$defs/Extensions"
+                  "allOf": [
+                    {
+                      "$ref": "./common-types-basic.json#/$defs/Extensions"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "com_dingtalk_maxWidth": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 2147483647,
+                          "description": "Optional desktop (macOS/Windows) root card maximum width in px. Ignored on mobile."
+                        }
+                      }
+                    }
+                  ]
                 }
               },
               "additionalProperties": false

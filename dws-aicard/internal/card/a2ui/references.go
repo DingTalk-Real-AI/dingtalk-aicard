@@ -54,6 +54,38 @@ func referenceSlots(node any, path []string, location string, visit func(any, st
 	}
 }
 
+// componentEdges keeps overlay and template placement identical across graph checks.
+func (p *Protocol) componentEdges(component map[string]any, location string) []referenceEdge {
+	var edges []referenceEdge
+	for _, raw := range p.assets.ChildRefs[str(component["component"])] {
+		ref := object(raw)
+		referenceSlots(component, strings.Split(str(ref["path"]), "."), location, func(value any, ptr string) {
+			if ref["kind"] == "id" {
+				if child, ok := value.(string); ok {
+					edges = append(edges, referenceEdge{child, ptr, false})
+				}
+			} else if ref["kind"] == "list" {
+				switch v := value.(type) {
+				case []any:
+					for i, raw := range v {
+						if child, ok := raw.(string); ok {
+							edges = append(edges, referenceEdge{child, fmt.Sprintf("%s/%d", ptr, i), false})
+						}
+					}
+				case map[string]any:
+					if child, ok := v["componentId"].(string); ok {
+						edges = append(edges, referenceEdge{child, ptr + "/componentId", true})
+					}
+				}
+			}
+		})
+	}
+	if content, ok := object(component["hover"])["content"].(string); ok {
+		edges = append(edges, referenceEdge{content, location + "/hover/content", false})
+	}
+	return edges
+}
+
 // checkReferences checks the final reachable graph, without expanding templates or evaluating data.
 func (p *Protocol) checkReferences(s referenceSnapshot, surfaceID string) []Diagnostic {
 	if _, ok := s.nodes["root"]; !ok {
@@ -61,30 +93,12 @@ func (p *Protocol) checkReferences(s referenceSnapshot, surfaceID string) []Diag
 			fmt.Sprintf("Surface %s is missing the root component in its final snapshot", surfaceID), ""}}
 	}
 	edges := map[string][]referenceEdge{}
+	hasOverlay := false
 	for id, node := range s.nodes {
-		for _, raw := range p.assets.ChildRefs[str(node.component["component"])] {
-			ref := object(raw)
-			referenceSlots(node.component, strings.Split(str(ref["path"]), "."), node.location, func(value any, ptr string) {
-				if ref["kind"] == "id" {
-					if child, ok := value.(string); ok {
-						edges[id] = append(edges[id], referenceEdge{child, ptr, false})
-					}
-				} else if ref["kind"] == "list" {
-					switch v := value.(type) {
-					case []any:
-						for i, raw := range v {
-							if child, ok := raw.(string); ok {
-								edges[id] = append(edges[id], referenceEdge{child, fmt.Sprintf("%s/%d", ptr, i), false})
-							}
-						}
-					case map[string]any:
-						if child, ok := v["componentId"].(string); ok {
-							edges[id] = append(edges[id], referenceEdge{child, ptr + "/componentId", true})
-						}
-					}
-				}
-			})
+		if node.component["component"] == "Modal" || node.component["hover"] != nil {
+			hasOverlay = true
 		}
+		edges[id] = p.componentEdges(node.component, node.location)
 	}
 	ds := []Diagnostic{}
 	reachable := map[string]bool{}
@@ -144,6 +158,7 @@ func (p *Protocol) checkReferences(s referenceSnapshot, surfaceID string) []Diag
 			}
 		}
 	}
+	reachableIDs := ids
 	ids = nil
 	for id := range s.nodes {
 		if !reachable[id] {
@@ -154,6 +169,147 @@ func (p *Protocol) checkReferences(s referenceSnapshot, surfaceID string) []Diag
 	for _, id := range ids {
 		ds = append(ds, Diagnostic{"reference.unreachable_component", "warning", s.nodes[id].location + "/id",
 			fmt.Sprintf("Component %s is unreachable from root or its templates; retain it if needed for a later update", id), ""})
+	}
+	if hasOverlay {
+		ds = append(ds, checkModalSemantics(s, surfaceID, reachableIDs, edges)...)
+	}
+	return ds
+}
+
+func validModalTrigger(s referenceSnapshot, trigger string) bool {
+	pending := []string{trigger}
+	seen := map[string]bool{}
+	for len(pending) > 0 {
+		id := pending[len(pending)-1]
+		pending = pending[:len(pending)-1]
+		node, ok := s.nodes[id]
+		if !ok || seen[id] {
+			return false
+		}
+		seen[id] = true
+		if _, ok := node.component["action"]; ok {
+			return false
+		}
+		if _, ok := node.component["onLinkClick"]; ok {
+			return false
+		}
+		switch str(node.component["component"]) {
+		case "Text", "Icon", "Image":
+		case "Row", "Column":
+			children := array(node.component["children"])
+			if len(children) == 0 {
+				return false
+			}
+			for _, child := range children {
+				childID, ok := child.(string)
+				if !ok {
+					return false
+				}
+				pending = append(pending, childID)
+			}
+		default:
+			return false
+		}
+	}
+	return true
+}
+
+func checkModalSemantics(s referenceSnapshot, surfaceID string, ids []string, edges map[string][]referenceEdge) []Diagnostic {
+	var ds []Diagnostic
+	// Nesting restrictions are identical for every owner of the same kind.
+	// Visit each descendant once per kind, retaining the first owner for diagnostics.
+	hoverSeen, modalSeen := map[string]bool{}, map[string]bool{}
+	for _, id := range ids {
+		node := s.nodes[id]
+		if hover := object(node.component["hover"]); hover != nil {
+			if content, ok := hover["content"].(string); ok {
+				if _, exists := s.nodes[content]; exists {
+					seen := hoverSeen
+					stack := []string{content}
+					for len(stack) > 0 {
+						cur := stack[len(stack)-1]
+						stack = stack[:len(stack)-1]
+						if seen[cur] {
+							continue
+						}
+						curNode, ok := s.nodes[cur]
+						if !ok {
+							continue
+						}
+						seen[cur] = true
+						if str(curNode.component["component"]) == "Modal" {
+							ds = append(ds, Diagnostic{"modal.nested_modal", "error", curNode.location + "/component",
+								fmt.Sprintf("Surface %s hover overlay on %s cannot nest Modal %s", surfaceID, id, cur),
+								"Move nested modal content inline or open it from the main card instead."})
+						}
+						if curHover := object(curNode.component["hover"]); curHover != nil {
+							if _, ok := curHover["content"].(string); ok {
+								ds = append(ds, Diagnostic{"hover.nested_overlay", "error", curNode.location + "/hover/content",
+									fmt.Sprintf("Surface %s hover overlay on %s cannot nest hover.content on %s", surfaceID, id, cur),
+									"Remove nested hover.content inside an overlay; use inline content or plain hover text instead."})
+							}
+						}
+						for _, edge := range edges[cur] {
+							if !seen[edge.target] {
+								stack = append(stack, edge.target)
+							}
+						}
+					}
+				}
+			}
+		}
+		if str(node.component["component"]) != "Modal" {
+			continue
+		}
+		if hover := object(node.component["hover"]); hover != nil {
+			if _, ok := hover["content"].(string); ok {
+				ds = append(ds, Diagnostic{"hover.nested_overlay", "error", node.location + "/hover/content",
+					fmt.Sprintf("Surface %s Modal %s cannot declare hover.content on itself", surfaceID, id),
+					"Attach hover to a component inside Modal.trigger instead of the Modal container."})
+			}
+		}
+		if trigger, ok := node.component["trigger"].(string); ok {
+			if _, exists := s.nodes[trigger]; exists && !validModalTrigger(s, trigger) {
+				ds = append(ds, Diagnostic{"modal.invalid_trigger", "error", node.location + "/trigger",
+					fmt.Sprintf("Surface %s Modal %s trigger %s must be a non-interactive Text, Icon, Image, or Row/Column of those", surfaceID, id, trigger),
+					"Remove action/onLinkClick and use only Text, Icon, Image, Row, or Column inside Modal.trigger."})
+			}
+		}
+		if content, ok := node.component["content"].(string); ok {
+			if _, exists := s.nodes[content]; exists {
+				seen := modalSeen
+				stack := []string{content}
+				for len(stack) > 0 {
+					cur := stack[len(stack)-1]
+					stack = stack[:len(stack)-1]
+					if seen[cur] {
+						continue
+					}
+					curNode, ok := s.nodes[cur]
+					if !ok {
+						continue
+					}
+					seen[cur] = true
+					if str(curNode.component["component"]) == "Modal" {
+						ds = append(ds, Diagnostic{"modal.nested_modal", "error", curNode.location + "/component",
+							fmt.Sprintf("Surface %s Modal %s cannot nest Modal %s inside its content", surfaceID, id, cur),
+							"Move nested modal content inline or open it from the main card instead."})
+					}
+					if curHover := object(curNode.component["hover"]); curHover != nil {
+						if _, ok := curHover["content"].(string); ok {
+							ds = append(ds, Diagnostic{"hover.nested_overlay", "error", curNode.location + "/hover/content",
+								fmt.Sprintf("Surface %s Modal %s cannot nest hover.content on %s inside its content", surfaceID, id, cur),
+								"Remove nested hover.content inside Modal.content; use inline content or plain hover text instead."})
+						}
+					}
+					for _, edge := range edges[cur] {
+						if !seen[edge.target] {
+							stack = append(stack, edge.target)
+						}
+					}
+				}
+			}
+		}
 	}
 	return ds
 }

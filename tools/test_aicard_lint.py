@@ -36,7 +36,11 @@ class ValidatorTests(unittest.TestCase):
     def test_nested_explain_preserves_open_string_guidance_and_source(self):
         result = lint.explain(self.protocol, 'Chart')
         data = next(f for f in result['fields'] if f['name'] == 'data')
-        shape = data['shape']['anyOf'][1]['properties']
+        shape = next(
+            option['properties']
+            for option in data['shape']['anyOf']
+            if 'lineChart' in option.get('properties', {}).get('type', {}).get('description', '')
+        )
         self.assertIn('lineChart', shape['type']['description'])
         self.assertNotIn('enum', shape['type'])
         deferred = shape['data']['items']['properties']['x']
@@ -106,11 +110,12 @@ class ValidatorTests(unittest.TestCase):
                 self.assertEqual(2, lint.main(['--self-check', '--format', 'json']))
             report = json.loads(output.getvalue())
             self.assertEqual(code, report['diagnostics'][0]['code'])
-            self.assertIn('setup_env.py', report['diagnostics'][0]['message'])
+            self.assertNotIn('setup_env.py', report['diagnostics'][0]['message'])
+            self.assertIn('Do not install dependencies', report['diagnostics'][0]['message'])
             self.assertFalse(report['renderingVerified'])
 
     def test_static_fields_reject_bindings(self):
-        for field in ('bold', 'maxLine'):
+        for field in ('align', 'maxLine'):
             with self.subTest(field=field):
                 ds = self.errors([message([component(**{field: {'path': '/x'}})])])
                 self.assertTrue(ds)
@@ -265,7 +270,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(before, self.protocol.docs)
 
     def test_explain_host_results_and_visual_types(self):
-        self.assertEqual(7, len(self.protocol.host_actions))
+        self.assertEqual(8, len(self.protocol.host_actions))
         for name in self.protocol.host_actions:
             result = lint.explain(self.protocol, name)
             self.assertIsInstance(result["resultSchema"], dict)
@@ -411,6 +416,294 @@ class ExplanationContractTests(unittest.TestCase):
         self.assertIn('context', event['properties'])
         self.assertIn('name', event['required'])
         self.assertNotIn('showModal', json.dumps(result['shape']))
+
+
+class Protocol9015ContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.protocol = lint.Protocol(ROOT / 'skills/dingtalk-aicard/references/protocol')
+
+    def _run(self, messages):
+        diagnostics, _ = lint.lint(messages, self.protocol)
+        return {
+            'valid': not any(d['severity'] == 'error' for d in diagnostics),
+            'diagnostics': diagnostics,
+            'preflight': lint.preflight(messages, self.protocol, 'new-card'),
+        }
+
+    def _new_card(self, components, data_model=None, surface_metadata=None):
+        create = {
+            'surfaceId': 's-9015',
+            'catalogId': 'https://dingtalk.com/card/a2ui/catalogs/public/catalog.json',
+        }
+        if surface_metadata is not None:
+            create['metadata'] = surface_metadata
+        return [
+            {'version': 'v1.0', 'createSurface': create},
+            {'version': 'v1.0', 'updateDataModel': {'surfaceId': 's-9015', 'path': '/', 'value': data_model or {}}},
+            {'version': 'v1.0', 'updateComponents': {'surfaceId': 's-9015', 'components': components}},
+        ]
+
+    def test_checkable_image_list_columns_valid_and_bounds(self):
+        valid = self._new_card([
+            {'id': 'root', 'component': 'CheckableImageList', 'columns': 4,
+             'images': ['https://example.com/a.png'], 'value': {'path': '/sel'}}
+        ], {'sel': []})
+        report = self._run(valid)
+        self.assertTrue(report['valid'], report)
+        self.assertTrue(report['preflight']['valid'], report)
+
+        invalid = self._new_card([
+            {'id': 'root', 'component': 'CheckableImageList', 'columns': 6,
+             'images': ['https://example.com/a.png'], 'value': {'path': '/sel'}}
+        ], {'sel': []})
+        self.assertFalse(self._run(invalid)['valid'])
+
+    def test_show_toast_requires_host_catalog_and_accepts_valid_args(self):
+        valid = self._new_card([
+            {'id': 'root', 'component': 'Button', 'child': 'lbl',
+             'action': {'functionCall': {
+                 'catalogId': 'urn:dingtalk:a2ui:host:v1',
+                 'call': 'showToast',
+                 'args': {'content': 'Saved **ok**', 'type': 'success'}
+             }}},
+            {'id': 'lbl', 'component': 'Text', 'text': 'Save'},
+        ])
+        report = self._run(valid)
+        self.assertTrue(report['valid'], report)
+        self.assertTrue(report['preflight']['valid'], report)
+
+        missing_catalog = self._new_card([
+            {'id': 'root', 'component': 'Button', 'child': 'lbl',
+             'action': {'functionCall': {'call': 'showToast', 'args': {'content': 'Saved'}}}},
+            {'id': 'lbl', 'component': 'Text', 'text': 'Save'},
+        ])
+        self.assertFalse(self._run(missing_catalog)['valid'])
+
+        action_in_content = self._new_card([
+            {'id': 'root', 'component': 'Button', 'child': 'lbl',
+             'action': {'functionCall': {
+                 'catalogId': 'urn:dingtalk:a2ui:host:v1',
+                 'call': 'showToast',
+                 'args': {'content': {'call': 'openUrl', 'args': {'url': 'https://example.com'}}}
+             }}},
+            {'id': 'lbl', 'component': 'Text', 'text': 'Save'},
+        ])
+        self.assertFalse(self._run(action_in_content)['valid'])
+
+    def test_create_surface_max_width_valid_and_invalid(self):
+        valid = self._new_card(
+            [{'id': 'root', 'component': 'Text', 'text': 'Wide'}],
+            surface_metadata={'extensions': {'com_dingtalk_maxWidth': 640}},
+        )
+        self.assertTrue(self._run(valid)['valid'])
+
+        invalid = self._new_card(
+            [{'id': 'root', 'component': 'Text', 'text': 'Wide'}],
+            surface_metadata={'extensions': {'com_dingtalk_maxWidth': 0}},
+        )
+        self.assertFalse(self._run(invalid)['valid'])
+
+    def test_modal_valid_invalid_trigger_and_nested_modal(self):
+        valid = self._new_card([
+            {'id': 'root', 'component': 'Modal', 'title': 'Details', 'trigger': 'trig', 'content': 'body'},
+            {'id': 'trig', 'component': 'Row', 'children': ['trig_t']},
+            {'id': 'trig_t', 'component': 'Text', 'text': 'Open'},
+            {'id': 'body', 'component': 'Text', 'text': 'Modal body'},
+        ])
+        report = self._run(valid)
+        self.assertTrue(report['valid'], report)
+        self.assertTrue(report['preflight']['valid'], report)
+
+        bad_trigger = self._new_card([
+            {'id': 'root', 'component': 'Modal', 'trigger': 'trig', 'content': 'body'},
+            {'id': 'trig', 'component': 'Button', 'child': 'trig_t'},
+            {'id': 'trig_t', 'component': 'Text', 'text': 'Open'},
+            {'id': 'body', 'component': 'Text', 'text': 'Modal body'},
+        ])
+        bad_report = self._run(bad_trigger)
+        self.assertFalse(bad_report['preflight']['valid'])
+        self.assertIn('modal.invalid_trigger', [d['code'] for d in bad_report['preflight']['diagnostics']])
+
+        nested = self._new_card([
+            {'id': 'root', 'component': 'Modal', 'trigger': 't1', 'content': 'inner'},
+            {'id': 't1', 'component': 'Text', 'text': 'Open 1'},
+            {'id': 'inner', 'component': 'Modal', 'trigger': 't2', 'content': 'b2'},
+            {'id': 't2', 'component': 'Text', 'text': 'Open 2'},
+            {'id': 'b2', 'component': 'Text', 'text': 'Body 2'},
+        ])
+        nested_report = self._run(nested)
+        self.assertFalse(nested_report['preflight']['valid'])
+        self.assertIn('modal.nested_modal', [d['code'] for d in nested_report['preflight']['diagnostics']])
+
+    def test_chart_bindings_under_hover_preserve_placement(self):
+        option = {'xAxis': {'type': 'category', 'data': ['A']}, 'yAxis': {'type': 'value'},
+                  'series': [{'type': 'bar', 'data': [1]}]}
+        for path, status in [('/chart', 'valid'), ('/missing', 'invalid'), ('chart', 'unverified')]:
+            with self.subTest(path=path):
+                report = self._run(self._new_card([
+                    {'id': 'root', 'component': 'Text', 'text': 'Details', 'hover': {'content': 'panel'}},
+                    {'id': 'panel', 'component': 'Column', 'children': ['chart']},
+                    {'id': 'chart', 'component': 'Chart', 'data': {'path': path}},
+                ], {'chart': option}))
+                self.assertTrue(report['valid'], report)
+                check = report['preflight']
+                self.assertEqual(check['chartValidation']['status'], status, check)
+                self.assertEqual(check['valid'], status != 'invalid')
+                self.assertEqual([d['code'] for d in check['diagnostics']],
+                                 ['chart.binding_missing'] if status == 'invalid' else [])
+
+    def test_hover_text_and_content_ownership(self):
+        valid = self._new_card([
+            {'id': 'root', 'component': 'Column', 'children': ['a', 'b']},
+            {'id': 'a', 'component': 'Text', 'text': 'Tip', 'hover': {'text': {'path': '/tip'}}},
+            {'id': 'b', 'component': 'Text', 'text': 'Panel', 'hover': {'content': 'panel_body'}},
+            {'id': 'panel_body', 'component': 'Text', 'text': 'Hover detail'},
+        ], {'tip': 'Hello'})
+        report = self._run(valid)
+        self.assertTrue(report['valid'], report)
+        self.assertTrue(report['preflight']['valid'], report)
+        self.assertEqual([], report['preflight']['diagnostics'])
+
+        shared = self._new_card([
+            {'id': 'root', 'component': 'Column', 'children': ['a', 'panel_body']},
+            {'id': 'a', 'component': 'Text', 'text': 'Panel', 'hover': {'content': 'panel_body'}},
+            {'id': 'panel_body', 'component': 'Text', 'text': 'Shared'},
+        ])
+        shared_report = self._run(shared)
+        self.assertFalse(shared_report['preflight']['valid'])
+        self.assertIn('reference.multiple_parents', [d['code'] for d in shared_report['preflight']['diagnostics']])
+
+        hover_nested_modal = self._new_card([
+            {'id': 'root', 'component': 'Text', 'text': 'Hover me', 'hover': {'content': 'inner_modal'}},
+            {'id': 'inner_modal', 'component': 'Modal', 'trigger': 't1', 'content': 'b1'},
+            {'id': 't1', 'component': 'Text', 'text': 'Open'},
+            {'id': 'b1', 'component': 'Text', 'text': 'Body'},
+        ])
+        hover_modal_report = self._run(hover_nested_modal)
+        self.assertFalse(hover_modal_report['preflight']['valid'])
+        self.assertIn('modal.nested_modal', [d['code'] for d in hover_modal_report['preflight']['diagnostics']])
+
+    def test_set_data_reactive_styles_and_dynamic_button_disabled(self):
+        valid = self._new_card([
+            {'id': 'root', 'component': 'Column', 'children': ['status', 'toggle', 'submit']},
+            {'id': 'status', 'component': 'Text', 'text': {'path': '/label'},
+             'bold': {'path': '/active'},
+             'colorToken': {'call': 'cond', 'args': {'if': {'path': '/active'},
+                                                     'then': 'common_brand1_color',
+                                                     'else': 'common_level2_base_color'}}},
+            {'id': 'toggle', 'component': 'Button', 'child': 't_lbl',
+             'action': {'functionCall': {'call': 'setData', 'args': {'/active': True}}}},
+            {'id': 't_lbl', 'component': 'Text', 'text': 'Activate'},
+            {'id': 'submit', 'component': 'Button', 'child': 's_lbl',
+             'disabled': {'call': 'not', 'args': {'value': {'path': '/active'}}},
+             'action': {'event': {'name': 'submit'}},
+             'metadata': {'extensions': {'setData': {'action': {'/submitted': True}}}}},
+            {'id': 's_lbl', 'component': 'Text', 'text': 'Submit'},
+        ], {'label': 'Ready', 'active': False, 'submitted': False})
+        report = self._run(valid)
+        self.assertTrue(report['valid'], report)
+        self.assertTrue(report['preflight']['valid'], report)
+
+        too_many = {f'/k{i}': i for i in range(33)}
+        invalid = self._new_card([
+            {'id': 'root', 'component': 'Button', 'child': 'lbl',
+             'action': {'functionCall': {'call': 'setData', 'args': too_many}}},
+            {'id': 'lbl', 'component': 'Text', 'text': 'Too many'},
+        ])
+        self.assertFalse(self._run(invalid)['valid'])
+
+    def test_reactive_visual_props_reject_action_functions(self):
+        cases = [
+            {'id': 'root', 'component': 'Text', 'text': 'x',
+             'bold': {'call': 'openUrl', 'args': {'url': 'https://example.com'}}},
+            {'id': 'root', 'component': 'Text', 'text': 'x',
+             'colorToken': {'call': 'showToast', 'catalogId': 'urn:dingtalk:a2ui:host:v1', 'args': {'content': 'hi'}}},
+            {'id': 'root', 'component': 'Text', 'text': 'x',
+             'variant': {'call': 'openUrl', 'args': {'url': 'https://example.com'}}},
+            {'id': 'root', 'component': 'Card', 'child': 't',
+             'cornerRadius': {'call': 'openUrl', 'args': {'url': 'https://example.com'}}},
+            {'id': 'root', 'component': 'Card', 'child': 't',
+             'backgroundColor': {'call': 'openUrl', 'args': {'url': 'https://example.com'}}},
+        ]
+        for node in cases:
+            comps = [node] if node['component'] == 'Text' else [node, {'id': 't', 'component': 'Text', 'text': 'x'}]
+            with self.subTest(node=node):
+                self.assertFalse(self._run(self._new_card(comps))['valid'])
+
+        light_dark_card = self._new_card([
+            {'id': 'root', 'component': 'Card', 'child': 't',
+             'backgroundColor': {'light': '#FFFFFFFF', 'dark': '#FF1F1F1F'}},
+            {'id': 't', 'component': 'Text', 'text': 'ok'},
+        ])
+        self.assertTrue(self._run(light_dark_card)['valid'])
+
+        dynamic_input_disabled = self._new_card([
+            {'id': 'root', 'component': 'TextField', 'label': 'Note',
+             'value': {'path': '/note'}, 'disabled': {'path': '/locked'}},
+        ], {'note': '', 'locked': True})
+        self.assertTrue(self._run(dynamic_input_disabled)['valid'])
+
+    def test_hover_text_rejects_function_call_and_nested_hover_content_fails(self):
+        fn_hover = self._new_card([
+            {'id': 'root', 'component': 'Text', 'text': 'Hi',
+             'hover': {'text': {'call': 'formatString', 'args': {'value': 'Hello'}}}}
+        ])
+        self.assertFalse(self._run(fn_hover)['valid'])
+
+        nested_in_modal = self._new_card([
+            {'id': 'root', 'component': 'Modal', 'trigger': 't1', 'content': 'c1'},
+            {'id': 't1', 'component': 'Text', 'text': 'Open'},
+            {'id': 'c1', 'component': 'Text', 'text': 'Body', 'hover': {'content': 'h1'}},
+            {'id': 'h1', 'component': 'Text', 'text': 'Nested hover'},
+        ])
+        r1 = self._run(nested_in_modal)
+        self.assertFalse(r1['preflight']['valid'])
+        self.assertIn('hover.nested_overlay', [d['code'] for d in r1['preflight']['diagnostics']])
+
+        nested_in_hover = self._new_card([
+            {'id': 'root', 'component': 'Text', 'text': 'Trigger', 'hover': {'content': 'h1'}},
+            {'id': 'h1', 'component': 'Text', 'text': 'Panel 1', 'hover': {'content': 'h2'}},
+            {'id': 'h2', 'component': 'Text', 'text': 'Panel 2'},
+        ])
+        r2 = self._run(nested_in_hover)
+        self.assertFalse(r2['preflight']['valid'])
+        self.assertIn('hover.nested_overlay', [d['code'] for d in r2['preflight']['diagnostics']])
+
+        modal_self_hover = self._new_card([
+            {'id': 'root', 'component': 'Modal', 'trigger': 't1', 'content': 'c1', 'hover': {'content': 'h1'}},
+            {'id': 't1', 'component': 'Text', 'text': 'Open'},
+            {'id': 'c1', 'component': 'Text', 'text': 'Body'},
+            {'id': 'h1', 'component': 'Text', 'text': 'Conflict'},
+        ])
+        r3 = self._run(modal_self_hover)
+        self.assertFalse(r3['preflight']['valid'])
+        self.assertIn('hover.nested_overlay', [d['code'] for d in r3['preflight']['diagnostics']])
+
+    def test_set_data_slots_and_explain_example_validity(self):
+        # Countdown.onComplete is a real action slot and accepted; fabricated onChange is rejected.
+        valid_slot = self._new_card([
+            {'id': 'root', 'component': 'Countdown', 'endTime': 1767225600000,
+             'onComplete': {'event': {'name': 'done'}},
+             'metadata': {'extensions': {'setData': {'onComplete': {'/expired': True}}}}},
+        ], {'expired': False})
+        self.assertTrue(self._run(valid_slot)['valid'])
+
+        bad_slot = self._new_card([
+            {'id': 'root', 'component': 'Text', 'text': 'x',
+             'metadata': {'extensions': {'setData': {'onChange': {'/x': 1}}}}},
+        ])
+        self.assertFalse(self._run(bad_slot)['valid'])
+
+        ex = lint.explain(self.protocol, 'setData')
+        self.assertTrue(ex['example']['args'])
+        self.assertTrue(ex['notes'])
+        ex_card = self._new_card([
+            {'id': 'root', 'component': 'Button', 'child': 'lbl',
+             'action': {'functionCall': ex['example']}},
+            {'id': 'lbl', 'component': 'Text', 'text': 'Run'},
+        ])
+        self.assertTrue(self._run(ex_card)['valid'])
 
 
 if __name__ == '__main__':

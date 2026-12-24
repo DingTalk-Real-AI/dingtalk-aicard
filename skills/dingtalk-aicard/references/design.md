@@ -2,6 +2,15 @@
 
 `lint` checks JSON syntax and protocol structure. This guide helps choose information structure, layout, and visual hierarchy. Adapt visual advice to the user; verify the result on a target client. The bundled protocol governs fields, defaults, and enumerations. Use the contract lookup command in the Skill entrypoint for exact definitions.
 
+## Visual composition
+
+Decide what the reader should notice first. Keep supporting facts close to that focal point and give less important details less visual weight. Make these choices in the layout itself. Preserve an existing template or reference composition when it fits the request.
+
+- **Set a mood.** Use title scale, deliberate space, a themed surface or a trusted image. When artwork is unavailable, build rhythm through typography and spacing. Avoid invented slogans and decorative controls.
+- **Show a comparison.** Align comparable values, keep units beside them and connect the conclusion to its supporting figures. Reserve emphasis for differences the data supports.
+- **Guide an action.** Keep constraints and feedback near the relevant control. Give the primary action prominence. After selection, reset or submission, check that the visible state matches the bound value.
+- **Keep roles consistent.** Reuse [semantic tokens](index/tokens.md) for equivalent roles. Make hierarchy legible without color alone. On narrow screens, protect the title, essential values and usable control area.
+
 ## Global design guidance
 
 1. **Prefer a transparent root for ordinary new cards.** Let the host provide the outer background instead of approximating its color. Preserve explicit surface designs, a reused template's frame and insets, and unrelated existing styling; see [root surface](#root-surface) and [headers and insets](#headers-and-card-insets).
@@ -48,12 +57,12 @@ First rank the content: order the facts, group them by relationship, and assign 
 | `facts` | Label-value facts | Column + Row + Text | One-line rows use `align=center`; wrapping values use `align=start` and matching label/value typography so the label aligns with the value's first line; see [key-value rows](#key-value-rows) |
 | `summary` | Conclusion-first prose | Markdown | Literal or bound content, for example `/content/body` |
 | `metrics` | A few important measures | Row + Column + Text | `Row(gap=8) > Column(weight=1, padding=12) > Text(value, bold) + Text(label, caption)` |
-| `data` | Comparison, trend, or composition | Markdown / Chart | For static tabular data, prefer Markdown table syntax over a separate `Table` component. Use a suitable Chart for graphical data and query its contract; see [report composition](patterns/report.md) for selection and data rules |
+| `data` | Comparison, trend, or composition | Markdown / Table / Chart | Prefer Markdown for static tables. Use native `Table` for row binding, pagination, or an explicit native-table requirement. Use a suitable Chart for graphical data. See [report composition](patterns/report.md) |
 | `list` | Repeated entries | Column + Card + Text | — |
 | `timeline` | Time- or stage-ordered progress | Column + Row + Text + Tag | — |
 | `attachments` | File results | Divider + Text + File | `File(fileName, url, description, onPreview)` |
 | `form` | Text and choice inputs | TextField + ChoicePicker | Group and bind business fields, such as `/form/*`; submit-button `context` refers to the relevant paths. See [form composition](patterns/form.md) |
-| `actions` | Main and optional secondary action | Divider + Row + Button + Text | `Row(align=center, gap=8) > Button(default) + Button(primary)`; each Button's `child` references a Text |
+| `actions` | Main and optional secondary action | Divider + Row + Button + Text | `Row(align=center, gap=8) > Button(default) + Button(default)`; emphasize the main action by position and label weight. Verify both themes when a specific variant is required. Each Button's `child` references a Text |
 | `details` | Infrequent supporting information | CollapsiblePanel + Markdown + Link | `CollapsiblePanel(variant=indented, defaultExpanded=false, maxHeight=240) > Column > Markdown + Link(openUrl)` |
 | `progress` | Generation or execution stage | CollapsiblePanel + Markdown | `CollapsiblePanel(variant=reasoning) > Markdown` |
 | `terminal-status` | Stable completed, failed, or cancelled state | Tag + Text + Link | — |
@@ -82,7 +91,7 @@ Use Markdown for rich text and Text for short titles and labels. Reserve Markdow
 3. `Image.variant=smallFeature` is a starting point for illustrated cards; adjust to the asset and protocol size guidance. Use [content composition](patterns/content.md) for other image variants and media behavior.
 4. Usually emphasize one primary action within a visible action area. Assess separate Tabs or states independently, not by counting every Button in the component list. Label actions by what they do, not by phrases such as “click the button below.”
 5. Remove empty rows and dividers without information value. Choose truncation, full display, or collapse for long content; do not hide necessary text with `maxLine`.
-6. Check media URLs under the host policy; lint does not fetch them. Prefer Markdown table syntax for static tabular data. Limit rows or link to details for long tables. If a separate `Table` is explicitly required, its pagination is local, so provide the data at once; see [report composition](patterns/report.md).
+6. Check media URLs under the host policy; lint does not fetch them. Prefer Markdown for static tables. For bound or paginated rows or an explicit native `Table`, query its contract and provide its data at once for local pagination. See [report composition](patterns/report.md).
 7. Query a component for defaults and conditions under which a field takes effect. The host may apply defaults when fields such as `Image.variant` are omitted.
 
 Keep related content close and separate groups with appropriate space. Set `gap` and `padding` on the containers responsible for layout rather than stacking padding at several levels. Multiples of 2 are a reasonable spacing starting point, adjustable for host defaults, density, and user requirements; they are not validation rules.
@@ -94,39 +103,43 @@ For ordinary new cards, prefer a transparent root so the host supplies the outer
 | Intent | Root and background |
 |---|---|
 | Ordinary vertical content | Prefer `Column`; omit `backgroundColor` and `backgroundColorToken` |
-| A root `Card` is needed without a separate surface | Set `backgroundColor: "#00FFFFFF"`; omit `backgroundColorToken` |
+| Host-background inheritance is required | Prefer `Column` |
+| A transparent root `Card` is required | Set `backgroundColor: "#00FFFFFF"` and omit `backgroundColorToken` |
 | An explicitly requested theme-aware surface | Use a registered `backgroundColorToken` and verify the result in the target host |
-| An explicitly requested custom `Card` surface | Use `backgroundColor` with `light` and `dark` values, or a single color when a fixed color is intended |
 | An edit to an existing card | Preserve the root, background, and unrelated styling unless the requested change requires otherwise |
 
-The public `Card` contract uses `#FFFFFFFF` in light mode and `#FF1F1F1F` in dark mode when both background fields are omitted. Omission is therefore not a request for transparency. `backgroundColorToken` takes precedence over `backgroundColor`; leave it out when requesting a transparent surface. `Column` also supports borders and corner rounding, so those features alone do not require an extra `Card` wrapper.
+The public `Card` contract supplies an opaque themed surface when both background
+fields are omitted. Omission does not request transparency. Use `Column` for
+host-background inheritance and a registered `backgroundColorToken` for a separate
+surface. `Column` also supports borders and corner rounding.
 
 Use filled panels for local grouping or emphasis, not as an automatic full-body layer beneath a transparent root. The content-section `Card` above illustrates such a local panel. Preserve business-content backgrounds required by the user or reference design; transparency is a default, not a reason to override that design. When reconstructing a screenshot, do not reproduce the host chat bubble or window background as the card's own fill unless the user explicitly requests a separate surface.
 
-These are authoring defaults, not Schema restrictions or cross-client rendering guarantees. Default, opaque, and themed `Card` backgrounds remain valid. Check background, insets, and readability in the target client's light and dark themes before claiming visual consistency.
+For visual acceptance, verify backgrounds, insets and legibility in the
+applicable themes of the target client.
 
 ### Headers and card insets
 
 Omit root `padding` for ordinary cards: omission allows default insets, while explicit `0` can leave mobile content flush against the edge. Do not add a second whole-body inset by default; local content panels may still need padding.
 
-Use Text or a Row for ordinary titles rather than defaulting to CardHeader. `CardHeader` can trigger header-specific spacing that differs across hosts. When explicitly requested, preserve it and verify insets and any requested corner rounding on target clients; do not assume a full-bleed header or identical spacing. These are authoring defaults, not Schema restrictions: `CardHeader` and explicit zero padding remain valid.
+Use Text or a Row for ordinary titles rather than defaulting to CardHeader. `CardHeader` can trigger header-specific spacing that differs across hosts. The pinned light-mode Web SDK measurements put every title theme below 4.5:1, including default blue (4.45:1). When explicitly requested, preserve it and verify insets and any requested corner rounding on target clients; do not assume a full-bleed header or identical spacing. These are authoring defaults, not Schema restrictions: `CardHeader` and explicit zero padding remain valid.
 
 ### Key-value rows
 
 - Put related facts in one `Column`. For a single-line key-value pair use `Row(align=center, gap=8)`. If the value can wrap, use `Row(align=start, gap=8)` and the same text size/line height for label and value; color may mute the label. This keeps the label centered against the value's first line instead of the entire paragraph. Give the value `weight=1` for remaining width.
 - End a visible key label with a colon (`：` in Chinese text), such as `ISO 8601：` or `Elapsed time:`. Keep the value in a separate Text component so it can wrap without moving the label.
-- Labels and values may both use `body`, with `common_level2_base_color` and `common_level1_base_color` respectively. Consider `caption` labels for compact content.
+- Labels and values may both use `body`, with `common_level2_base_color` and `common_level1_base_color` respectively; inside a filled panel use `common_level1_base_color` for both. Consider `caption` labels for compact content.
 - Omit `weight` for a naturally sized label; do not write `weight=0`. Labels of different lengths do not guarantee aligned value columns. Stack a long label and value vertically when width is insufficient rather than assuming unsupported fixed columns.
 - `Text` displays at most three lines by default. Set sufficient `maxLine` for important long values, or use full text or collapsible details. Do not truncate every value to two lines.
 
 ### Local highlights
 
 - An ordinary content section may use `Card.backgroundColorToken=common_fg_z1_color`, `borderWidth=0.5`, and `borderColorToken=common_line_hard_color`.
-- A highlighted content section may use a registered `extended_*0_color` for `Card.backgroundColorToken`, the matching color family's `extended_*1_color` for `borderColorToken`, and `borderWidth=0.5`. For example, pair `extended_blue0_color` with `extended_blue1_color`; never mix families.
+- A highlighted content section may use a registered `extended_*0_color` for `Card.backgroundColorToken`, the matching color family's `extended_*1_color` for `borderColorToken`, and `borderWidth=0.5`. For example, pair `extended_blue0_color` with `extended_blue1_color` for a coherent same-hue highlight; a neutral border is also valid. Inside such a section, color required text with `common_level1_base_color`: on the light preview, `extended_*6_color` text measures 1.6:1 to 4.4:1 on its own tint and `common_level2_base_color` 4.3:1 to 4.5:1, below the 4.5:1 minimum, while `common_level1_base_color` exceeds 14:1. Prefer `extended_*6_color` for decorative accents. When accent text carries information, check its contrast against the actual background in the target theme, even for large bold text.
 - `padding=12` and `cornerRadius=8` are starting points for a local `Card`; adjust to the content and host spacing. `Card` accepts one `child`, so wrap multiple elements in a `Column` or `Row`.
-- Give a key conclusion or risk its own block when needed, for example `Column(padding=12, gap=8) > Text(bold) + Markdown`; add a local background only when useful.
+- Give a key conclusion or risk its own block when needed, for example `Column(padding=12, gap=8) > Text(bold) + Markdown`; add a local background only when useful, and usually tint a single block for emphasis. Preserve multiple fills when they convey distinct meanings or follow the requested design. Keep a conclusion and the figure it rests on in one sentence rather than a value in one Text and its meaning in another.
 - Emphasize a short label within `Markdown.content`, for example `**Risk:** Only completed tasks are included.`, without wrapping every note in another container.
-- Choose background and border independently according to the hierarchy; neither is mandatory. When both appear, keep them in one semantic color family and select actual values from the [Token index](index/tokens.md).
+- Choose background and border independently according to the hierarchy; neither is mandatory. Select each token for its documented role in the [Token index](index/tokens.md).
 - `borderWidth` is numeric, for example `0.5`, not a string with units. `*` denotes a family only: send complete registered Token IDs and do not put Token names in hex-color fields.
 - Use component defaults when no emphasis is needed. Do not add a colored container for decoration or repeat the same highlighted block in every subsection. A short bold label often suffices.
 - Use only supported fields. Simplify a one-sided indent or inline treatment that cannot be expressed accurately. Do not invent a field or pad with spaces; container `padding` affects all sides.
@@ -135,22 +148,24 @@ Use Text or a Row for ordinary titles rather than defaulting to CardHeader. `Car
 
 Follow the user's requested style. When color helps emphasize key metrics, titles, or focal areas, choose a suitable color family; neutral component defaults are also valid. A local panel can pair a pale background with stronger accents from the same family while ordinary body text stays neutral. A transparent root does not require a monochrome card. Avoid coloring every section, and preserve business-status meanings independently of the visual palette.
 
-Prefer registered Tokens or semantic component variants (`Tag.theme`, `CardHeader.theme`). Some fields accept hex colors; consult their contracts. For semantic colors, consider:
-
-| Meaning | `Tag.theme` / `CardHeader.theme` | Text `colorToken` |
-|---|---|---|
-| Success / accepted | `green` | `common_green1_color` |
-| Failure / warning / dangerous action | `red` | `common_red1_color` |
-| Pending / reminder | `orange` | `common_orange1_color` |
-| Information / neutral | `blue` | — |
-| Primary text | — | `common_level1_base_color` |
-| Secondary text | — | `common_level2_base_color` |
-| Supporting / placeholder text | — | `common_level3_base_color` |
-| Divider | — | `common_line_light_color` (`Divider.borderColorToken`) |
-
-Use a Token or theme for one meaning within a card. Express important status in text, not color alone. The host resolves actual colors, so a local block needs sufficient contrast against its background. Prefer `Tag.theme` for capsule states and contract-supported Tokens for container colors. Component defaults are valid too; a card does not need a quota of explicit Tokens. See the full [Token index](index/tokens.md).
+Use registered Tokens in Schema-supported fields as the first choice for new styling. Preserve existing or explicitly requested colors that the component contract supports. Express important status in text and use semantic Tokens consistently. See the full [Token index](index/tokens.md).
 
 Check text against its actual background in the target theme. Use WCAG 1.4.3's 4.5:1 threshold for normal text and 3:1 for large text, following its [size definitions and exceptions](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). Semantic Tokens and component defaults do not establish sufficient contrast.
+
+Do not assume a pale background and same-family accent text form an accessible pair. In particular, blue accent text on a blue-tinted panel can fall below 4.5:1. Prefer neutral primary body text on tinted panels and reserve accents for nonessential decoration until the actual pair is measured. A valid color role or successful lint is not a contrast check.
+
+### Readable text colors
+
+Measured in light mode on Web SDK 3.34.17-beta.81, only some text Tokens reach 4.5:1:
+
+| Use for text | Avoid for text |
+|---|---|
+| `common_level1_base_color` (17.5:1) | `common_level3_base_color` (2.5:1), `common_level4_base_color`, `common_link_color` (4.2:1), `theme_primary1_color` (3.8:1), `common_red1_color`, `common_orange1_color`, `common_green1_color` (2.2–3.2:1) |
+| `common_level2_base_color` (4.6:1) on the plain card background only | `common_level2_base_color` on any filled panel, including neutral `common_bg_color` (4.35–4.44:1) |
+
+Do not repurpose `common_black1_color` overlays or `theme_primary_press_color` state feedback as ordinary text colors solely because they look readable in one theme.
+
+`Tag` has no custom text-color fields. Use Tag for compact status labels and choose its theme by status meaning. Verify the theme in the target renderer and record any contrast defect with its SDK version and theme. A `CardHeader` draws its title in its theme color: the default `blue` measures 4.45:1, and `red`, `orange`, `green`, `pink`, `purple`, `yellow`, `water` and `olive` measure 1.5–3.2:1. For ordinary card titles, prefer bold `Text` with sufficient contrast. Honor a supported theme requested for `CardHeader`. Otherwise, keep an existing header's theme value or binding, and use the default blue for a new header. Repeat essential facts in readable body text when the header contrast is insufficient. Markdown links and bare URLs render as `#0089FF` (3.5:1) and `Link` as `#007FFF` (3.8:1); use a `Button` with `openUrl` for a link the reader needs. A `primary` Button measures 4.65:1 on the plain card background and 4.2–4.3:1 on any filled panel, including neutral `common_bg_color`, so keep it outside the panel. A `CollapsiblePanel` title uses the secondary text color and drops to 4.36:1 on a tinted panel. `ProgressBar.showLabel` draws its percentage in dark text whatever the background.
 
 Keep ordinary key-value labels neutral; use semantic color for a value only when it conveys status or trend. Three or fewer non-gray semantic colors is a starting point for an ordinary information card, not a limit on charts, brands, or complex states.
 
@@ -186,3 +201,25 @@ Prefer verified HTTPS assets. Retain another URL scheme or relative address only
 Resource preflight rejects literal `data:` values in component resource fields with `resource.inline_data_unsupported`. Markdown content and `fallbackMarkdown` containing `data:` text receive a nonblocking `resource.markdown_data_unverified` warning for manual review, including when that text is only a code example or comment. This is a marker check, not a Markdown/HTML parser or a complete resource detector. Review image destinations before delivery; an absent warning proves neither absence of inline images nor loading support. For example, an Image URL bound to a `data:` value receives no diagnostic. Table rows and chart data/config remain business values. The check does not fetch URLs or evaluate bindings/functions; verify resolved resources and client loading separately.
 
 Use supplied or verified assets. If one is unavailable, disclose the gap or ask for an accessible URL; do not invent URLs, impersonate a real avatar with an unrelated image, or silently upload private screenshots. Any agreed placeholder must be identified as a substitution, not faithful reconstruction.
+
+## List markers and ordinary task progress
+
+Use Markdown ordered/unordered list syntax for ordinary text lists and steps.
+Preserve numbering, order and nested grouping; let Markdown render list markers
+and continuation indentation. In Web SDK 3.34.17-beta.111 light mode, those
+markers measure 3.49:1 on white. If visible numbering is essential and the
+target renderer has this issue, write each step number in readable Text.
+Keep ordinary lists free of status icons.
+Use native List for repeated entries containing several components or supported
+data templates. List is a layout/repetition container with no automatic marker
+property. For complex component entries that require numbering, express that
+number explicitly. Respect the selected profile's dynamic-template support.
+Status icons describe actual states and must not replace ordinary list markers.
+Business completion ratios use ProgressBar with an ordinary remaining-task list;
+Agent/tool execution conventions apply to actual execution streams.
+
+## Desktop overlays and card width
+
+- **Desktop max width**: Set `createSurface.metadata.extensions.com_dingtalk_maxWidth` (positive integer in px) when a desktop card needs an explicit maximum root width on macOS/Windows; mobile clients ignore this extension.
+- **Native `Modal`**: Use `Modal` (`trigger`, `content`, and optional single-line `title` up to 128 code points) to move secondary details or forms out of the main bubble. Keep `Modal.trigger` restricted to non-interactive `Text`, `Icon`, `Image`, or `Row`/`Column` trees of those (no `action` or `onLinkClick`), and never nest a `Modal` inside `Modal.content`.
+- **Desktop `hover`**: Any component may declare `hover` as a plain string, `{"text": string | DataBinding}`, or `{"content": "<componentId>"}` for desktop hover tooltips or panels. A `hover.content` subtree must use distinct component IDs not owned by the main layout and must not form a cycle. Do not nest `hover.content` inside `Modal.content` or another `hover.content`, and attach desktop hover to a `Modal.trigger` child rather than `hover.content` on the `Modal` container itself.

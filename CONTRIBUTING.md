@@ -25,13 +25,20 @@ A checkout includes all DingTalk protocol inputs, supplementary rules and regres
 ```bash
 "$AICARD_PYTHON" tools/sync_protocol.py --check
 "$AICARD_PYTHON" tools/sync_protocol.py
+"$AICARD_PYTHON" tools/sync_aicard_v2.py
+"$AICARD_PYTHON" tools/sync_aicard_v2.py --check
+"$AICARD_PYTHON" tools/package_skill.py --skill dingtalk-aicard-builder --check
 "$AICARD_PYTHON" tools/test_aicard_lint.py
 "$AICARD_PYTHON" tools/test_schema_engine.py
 "$AICARD_PYTHON" tools/test_sync_protocol.py
 "$AICARD_PYTHON" tools/test_conformance.py
+"$AICARD_PYTHON" tools/test_builder_tree_distribution.py
+"$AICARD_PYTHON" tools/test_templates.py
+"$AICARD_PYTHON" tools/test_package_skill.py
+"$AICARD_PYTHON" tools/test_public_package.py
 ```
 
-Local rebuilds use `spec/`, the bundled validation rules and `shared/fixtures/`. They regenerate indexes, the DWS Skill and Go assets together. `--check` never writes. Changes to registered distribution inputs require an upstream import; unexpected edits to derived files are rejected. `--force` is only for explicitly discarding edits to managed artifacts.
+Local rebuilds use `spec/`, the bundled validation rules and `shared/fixtures/`. `sync_protocol.py` regenerates indexes, the DWS Skill and Go assets together; `sync_protocol.py --check` never writes. Refresh shared Builder resources separately with `sync_aicard_v2.py`, then verify with `sync_aicard_v2.py --check`. Note that `package_skill.py --check` builds the archive before verifying its layout and CRC. Changes to registered distribution inputs require an upstream import; unexpected edits to derived files are rejected. `--force` is only for explicitly discarding edits to managed artifacts.
 
 `shared/.protocol-sync.json` records portable source identities, protocol versions and file hashes. It contains no maintainer-specific absolute paths. Regression fixtures are repository test data, not installed Skill context. Do not remove them to reduce the Skill package size.
 

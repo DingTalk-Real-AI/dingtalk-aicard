@@ -15,7 +15,8 @@
           "value": {
             "path": "/checkableImages/selectedIndexes"
           },
-          "previewEnabled": true
+          "previewEnabled": true,
+          "columns": 3
         }
       ]
     }

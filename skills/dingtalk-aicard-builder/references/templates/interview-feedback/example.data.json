@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "interviewId": "demo-interview-001",
+    "requestId": "demo-interview-feedback"
+  },
+  "interview": {
+    "candidateName": "张三",
+    "recommendedLevel": "P7+",
+    "reviewMarkdown": "刚才这场跟 **张三** 的面试，听记我已读完：",
+    "recommendationMarkdown": "好，建议他的评级为 **P7+**，职级可更正，也可以补充评论："
+  },
+  "view": {
+    "step": 1
+  },
+  "form": {
+    "strengths": "复杂业务经验扎实：熟悉制造、零售等行业排班场景，具备企业工作流程理解与产品落地能力。\n\n具备双平台视角：有两类协同办公产品工作背景，能具体分析 IM、文档协作与 AI 整合的体验差异。\n\n具备 AI 应用认知：有 Agent 辅助配置、Skill 简化排班等案例，实践深度待验证。",
+    "pending": "IM 经验待验证：经历集中于假勤、人事领域，大规模 IM 产品迭代与基础能力经验尚需验证。\n\n岗位预期需对齐：期望承担“业务＋产品”角色，需确认对 IM 基础能力与 AI 落地职责的认可及长期投入意愿。",
+    "conclusion": [
+      "pass"
+    ],
+    "level": "P7+",
+    "comment": ""
+  }
+}

@@ -1,0 +1,1033 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "body",
+        "component": "Column",
+        "children": [
+          {
+            "key": "title",
+            "component": "Text",
+            "text": {
+              "path": "/summary/title"
+            },
+            "maxLine": 100,
+            "bold": true,
+            "sizeToken": "common_largetitle_text_style__font_size",
+            "colorToken": "common_level1_base_color"
+          },
+          {
+            "key": "meeting",
+            "component": "Text",
+            "text": {
+              "path": "/summary/meeting"
+            },
+            "maxLine": 100,
+            "bold": false,
+            "sizeToken": "common_h1_text_style__font_size",
+            "colorToken": "common_level1_base_color"
+          },
+          {
+            "key": "conclusions-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "conclusions-title",
+                "component": "Text",
+                "text": {
+                  "path": "/summary/conclusionsTitle"
+                },
+                "maxLine": 100,
+                "bold": true,
+                "sizeToken": "common_h1_text_style__font_size",
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "conclusions-list",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "conclusions-item__0",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "conclusions-row__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "conclusions-marker__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/conclusions/0/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "conclusions-content__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/conclusions/0/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "padding": 0,
+                        "align": "start"
+                      },
+                      {
+                        "key": "conclusions-indented-details__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "conclusions-indent__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "padding": 13,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "conclusions-details__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "padding": 0,
+                            "align": "stretch",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "padding": 0,
+                        "align": "start",
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/summary/conclusions/0/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "padding": 0,
+                    "align": "stretch"
+                  },
+                  {
+                    "key": "conclusions-item__1",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "conclusions-row__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "conclusions-marker__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/conclusions/1/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "conclusions-content__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/conclusions/1/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "padding": 0,
+                        "align": "start"
+                      },
+                      {
+                        "key": "conclusions-indented-details__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "conclusions-indent__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "padding": 13,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "conclusions-details__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "padding": 0,
+                            "align": "stretch",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "padding": 0,
+                        "align": "start",
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/summary/conclusions/1/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "padding": 0,
+                    "align": "stretch"
+                  },
+                  {
+                    "key": "conclusions-item__2",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "conclusions-row__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "conclusions-marker__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/conclusions/2/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "conclusions-content__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/conclusions/2/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "padding": 0,
+                        "align": "start"
+                      },
+                      {
+                        "key": "conclusions-indented-details__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "conclusions-indent__2",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "padding": 13,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "conclusions-details__2",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "conclusions-detail-row__2__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "conclusions-detail-marker__2__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/summary/conclusions/2/details/0/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "conclusions-detail-content__2__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/summary/conclusions/2/details/0/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "padding": 0,
+                                "align": "start"
+                              },
+                              {
+                                "key": "conclusions-detail-row__2__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "conclusions-detail-marker__2__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/summary/conclusions/2/details/1/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "conclusions-detail-content__2__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/summary/conclusions/2/details/1/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "padding": 0,
+                                "align": "start"
+                              },
+                              {
+                                "key": "conclusions-detail-row__2__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "conclusions-detail-marker__2__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/summary/conclusions/2/details/2/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "conclusions-detail-content__2__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/summary/conclusions/2/details/2/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "padding": 0,
+                                "align": "start"
+                              }
+                            ],
+                            "gap": 6,
+                            "padding": 0,
+                            "align": "stretch",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "padding": 0,
+                        "align": "start",
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/summary/conclusions/2/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "padding": 0,
+                    "align": "stretch"
+                  }
+                ],
+                "gap": 8,
+                "padding": 0,
+                "align": "stretch"
+              }
+            ],
+            "gap": 12,
+            "padding": 0,
+            "align": "stretch"
+          },
+          {
+            "key": "todos-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "todos-title",
+                "component": "Text",
+                "text": {
+                  "path": "/summary/todoTitle"
+                },
+                "maxLine": 100,
+                "bold": true,
+                "sizeToken": "common_h1_text_style__font_size",
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "todos-list",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "todos-item__0",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "todos-row__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "todos-marker__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/todos/0/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "todos-content__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/todos/0/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "padding": 0,
+                        "align": "start"
+                      },
+                      {
+                        "key": "todos-indented-details__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "todos-indent__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "padding": 13,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "todos-details__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "padding": 0,
+                            "align": "stretch",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "padding": 0,
+                        "align": "start",
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/summary/todos/0/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "padding": 0,
+                    "align": "stretch"
+                  },
+                  {
+                    "key": "todos-item__1",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "todos-row__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "todos-marker__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/todos/1/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "todos-content__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/todos/1/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "padding": 0,
+                        "align": "start"
+                      },
+                      {
+                        "key": "todos-indented-details__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "todos-indent__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "padding": 13,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "todos-details__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "padding": 0,
+                            "align": "stretch",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "padding": 0,
+                        "align": "start",
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/summary/todos/1/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "padding": 0,
+                    "align": "stretch"
+                  },
+                  {
+                    "key": "todos-item__2",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "todos-row__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "todos-marker__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/todos/2/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "todos-content__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/todos/2/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "padding": 0,
+                        "align": "start"
+                      },
+                      {
+                        "key": "todos-indented-details__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "todos-indent__2",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "padding": 13,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "todos-details__2",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "padding": 0,
+                            "align": "stretch",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "padding": 0,
+                        "align": "start",
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/summary/todos/2/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "padding": 0,
+                    "align": "stretch"
+                  }
+                ],
+                "gap": 8,
+                "padding": 0,
+                "align": "stretch"
+              }
+            ],
+            "gap": 12,
+            "padding": 0,
+            "align": "stretch"
+          },
+          {
+            "key": "related-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "related-title",
+                "component": "Text",
+                "text": {
+                  "path": "/summary/relatedTitle"
+                },
+                "maxLine": 100,
+                "bold": true,
+                "sizeToken": "common_h1_text_style__font_size",
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "related-panel",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "review-task",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "review-header",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "review-title",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/related/review/title"
+                            },
+                            "maxLine": 100,
+                            "bold": true,
+                            "sizeToken": "common_description_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          {
+                            "key": "review-deadline",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/related/review/deadline"
+                            },
+                            "maxLine": 1,
+                            "bold": false,
+                            "sizeToken": "common_description_text_style__font_size",
+                            "colorToken": "common_level1_base_color"
+                          }
+                        ],
+                        "gap": 8,
+                        "padding": 0,
+                        "align": "center"
+                      },
+                      {
+                        "key": "review-description",
+                        "component": "Text",
+                        "text": {
+                          "path": "/summary/related/review/description"
+                        },
+                        "maxLine": 100,
+                        "bold": false,
+                        "sizeToken": "common_description_text_style__font_size",
+                        "colorToken": "common_level1_base_color"
+                      },
+                      {
+                        "key": "review-hint",
+                        "component": "Text",
+                        "text": {
+                          "path": "/summary/related/review/hint"
+                        },
+                        "maxLine": 100,
+                        "bold": false,
+                        "sizeToken": "common_description_text_style__font_size",
+                        "colorToken": "common_level1_base_color",
+                        "visible": {
+                          "call": "ne",
+                          "args": {
+                            "a": {
+                              "path": "/summary/related/review/hint"
+                            },
+                            "b": ""
+                          }
+                        }
+                      },
+                      {
+                        "key": "review-actions",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "review-ignore",
+                            "component": "Button",
+                            "child": {
+                              "key": "review-ignore-label",
+                              "component": "Text",
+                              "text": "忽略",
+                              "maxLine": 10,
+                              "colorToken": "common_level1_base_color"
+                            },
+                            "variant": "default",
+                            "weight": 1,
+                            "visible": {
+                              "path": "/ui/reviewCanOperate"
+                            },
+                            "action": {
+                              "event": {
+                                "name": "post_meeting_ignore",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "meetingId": {
+                                    "path": "/summary/meetingId"
+                                  },
+                                  "taskId": {
+                                    "path": "/summary/related/review/taskId"
+                                  },
+                                  "task": {
+                                    "path": "/summary/related/review"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "key": "review-primary",
+                            "component": "Button",
+                            "child": {
+                              "key": "review-primary-label",
+                              "component": "Text",
+                              "text": "创建待办",
+                              "maxLine": 10,
+                              "colorToken": "common_link_color"
+                            },
+                            "variant": "default",
+                            "weight": 1,
+                            "visible": {
+                              "path": "/ui/reviewCanOperate"
+                            },
+                            "action": {
+                              "event": {
+                                "name": "post_meeting_create_todo",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "meetingId": {
+                                    "path": "/summary/meetingId"
+                                  },
+                                  "taskId": {
+                                    "path": "/summary/related/review/taskId"
+                                  },
+                                  "task": {
+                                    "path": "/summary/related/review"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "gap": 8,
+                        "padding": 0,
+                        "align": "center",
+                        "visible": {
+                          "path": "/ui/reviewCanOperate"
+                        }
+                      },
+                      {
+                        "key": "review-message",
+                        "component": "Text",
+                        "text": {
+                          "path": "/summary/related/review/message"
+                        },
+                        "maxLine": 100,
+                        "bold": false,
+                        "sizeToken": "common_caption_text_style__font_size",
+                        "colorToken": "common_level2_base_color",
+                        "visible": {
+                          "call": "ne",
+                          "args": {
+                            "a": {
+                              "path": "/summary/related/review/message"
+                            },
+                            "b": ""
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 10,
+                    "padding": 0,
+                    "align": "stretch"
+                  },
+                  {
+                    "key": "related-divider",
+                    "component": "Divider"
+                  },
+                  {
+                    "key": "closure-task",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "closure-header",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "closure-title",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/related/closure/title"
+                            },
+                            "maxLine": 100,
+                            "bold": true,
+                            "sizeToken": "common_description_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          {
+                            "key": "closure-deadline",
+                            "component": "Text",
+                            "text": {
+                              "path": "/summary/related/closure/deadline"
+                            },
+                            "maxLine": 1,
+                            "bold": false,
+                            "sizeToken": "common_description_text_style__font_size",
+                            "colorToken": "common_level1_base_color"
+                          }
+                        ],
+                        "gap": 8,
+                        "padding": 0,
+                        "align": "center"
+                      },
+                      {
+                        "key": "closure-description",
+                        "component": "Text",
+                        "text": {
+                          "path": "/summary/related/closure/description"
+                        },
+                        "maxLine": 100,
+                        "bold": false,
+                        "sizeToken": "common_description_text_style__font_size",
+                        "colorToken": "common_level1_base_color"
+                      },
+                      {
+                        "key": "closure-hint",
+                        "component": "Text",
+                        "text": {
+                          "path": "/summary/related/closure/hint"
+                        },
+                        "maxLine": 100,
+                        "bold": false,
+                        "sizeToken": "common_description_text_style__font_size",
+                        "colorToken": "common_level1_base_color",
+                        "visible": {
+                          "call": "ne",
+                          "args": {
+                            "a": {
+                              "path": "/summary/related/closure/hint"
+                            },
+                            "b": ""
+                          }
+                        }
+                      },
+                      {
+                        "key": "closure-actions",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "closure-ignore",
+                            "component": "Button",
+                            "child": {
+                              "key": "closure-ignore-label",
+                              "component": "Text",
+                              "text": "忽略",
+                              "maxLine": 10,
+                              "colorToken": "common_level1_base_color"
+                            },
+                            "variant": "default",
+                            "weight": 1,
+                            "visible": {
+                              "path": "/ui/closureCanOperate"
+                            },
+                            "action": {
+                              "event": {
+                                "name": "post_meeting_ignore",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "meetingId": {
+                                    "path": "/summary/meetingId"
+                                  },
+                                  "taskId": {
+                                    "path": "/summary/related/closure/taskId"
+                                  },
+                                  "task": {
+                                    "path": "/summary/related/closure"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "key": "closure-primary",
+                            "component": "Button",
+                            "child": {
+                              "key": "closure-primary-label",
+                              "component": "Text",
+                              "text": "设置提醒",
+                              "maxLine": 10,
+                              "colorToken": "common_link_color"
+                            },
+                            "variant": "default",
+                            "weight": 1,
+                            "visible": {
+                              "path": "/ui/closureCanOperate"
+                            },
+                            "action": {
+                              "event": {
+                                "name": "post_meeting_set_reminder",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "meetingId": {
+                                    "path": "/summary/meetingId"
+                                  },
+                                  "taskId": {
+                                    "path": "/summary/related/closure/taskId"
+                                  },
+                                  "task": {
+                                    "path": "/summary/related/closure"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "gap": 8,
+                        "padding": 0,
+                        "align": "center",
+                        "visible": {
+                          "path": "/ui/closureCanOperate"
+                        }
+                      },
+                      {
+                        "key": "closure-message",
+                        "component": "Text",
+                        "text": {
+                          "path": "/summary/related/closure/message"
+                        },
+                        "maxLine": 100,
+                        "bold": false,
+                        "sizeToken": "common_caption_text_style__font_size",
+                        "colorToken": "common_level2_base_color",
+                        "visible": {
+                          "call": "ne",
+                          "args": {
+                            "a": {
+                              "path": "/summary/related/closure/message"
+                            },
+                            "b": ""
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 10,
+                    "padding": 0,
+                    "align": "stretch"
+                  }
+                ],
+                "gap": 16,
+                "padding": 12,
+                "align": "stretch",
+                "cornerRadius": 16,
+                "backgroundColorToken": "common_fg_z1_color",
+                "borderWidth": 1,
+                "borderColorToken": "common_line_light_color"
+              }
+            ],
+            "gap": 10,
+            "padding": 0,
+            "align": "stretch"
+          }
+        ],
+        "gap": 18,
+        "padding": 12,
+        "align": "stretch"
+      }
+    ],
+    "gap": 0,
+    "padding": 0,
+    "align": "stretch"
+  }
+}

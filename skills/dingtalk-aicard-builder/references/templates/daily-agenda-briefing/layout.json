@@ -1,0 +1,3200 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "body",
+        "component": "Column",
+        "children": [
+          {
+            "key": "intro",
+            "component": "Column",
+            "children": [
+              {
+                "key": "title",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "title-tabbed",
+                    "component": "Text",
+                    "text": {
+                      "path": "/briefing/title"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level1_base_color",
+                    "sizeToken": "common_h1_text_style__font_size",
+                    "bold": true,
+                    "visible": {
+                      "call": "eq",
+                      "args": {
+                        "a": {
+                          "path": "/view/textProfile"
+                        },
+                        "b": "mobile"
+                      }
+                    }
+                  },
+                  {
+                    "key": "title-overview",
+                    "component": "Text",
+                    "text": {
+                      "path": "/briefing/title"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level1_base_color",
+                    "sizeToken": "common_h1_text_style__font_size",
+                    "bold": true,
+                    "visible": {
+                      "call": "eq",
+                      "args": {
+                        "a": {
+                          "path": "/view/textProfile"
+                        },
+                        "b": "desktop"
+                      }
+                    }
+                  }
+                ],
+                "padding": 0,
+                "gap": 0,
+                "align": "stretch"
+              },
+              {
+                "key": "intro-copy",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "source-note",
+                    "component": "Text",
+                    "text": {
+                      "path": "/briefing/sourceNote"
+                    },
+                    "maxLine": 40,
+                    "sizeToken": "common_action_text_style__font_size",
+                    "colorToken": "common_level1_base_color"
+                  },
+                  {
+                    "key": "summary",
+                    "component": "Markdown",
+                    "content": {
+                      "path": "/briefing/summary"
+                    }
+                  }
+                ],
+                "gap": 0,
+                "padding": 0,
+                "align": "stretch"
+              }
+            ],
+            "gap": 12,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "today-heading",
+            "component": "Column",
+            "children": [
+              {
+                "key": "today-title",
+                "component": "Text",
+                "text": "今日事务",
+                "maxLine": 40,
+                "colorToken": "common_level1_base_color",
+                "bold": true,
+                "sizeToken": "common_h1_text_style__font_size"
+              },
+              {
+                "key": "section-chips",
+                "component": "Row",
+                "children": [
+                  {
+                    "key": "agenda-chip",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "agenda-chip-body",
+                        "component": "Column",
+                        "children": [
+                          {
+                            "key": "agenda-chip-normal",
+                            "component": "Text",
+                            "text": {
+                              "path": "/counts/agenda"
+                            },
+                            "maxLine": 1,
+                            "colorToken": "common_level2_base_color",
+                            "sizeToken": "common_action_text_style__font_size",
+                            "visible": {
+                              "call": "ne",
+                              "args": {
+                                "a": {
+                                  "path": "/view/selectedSection"
+                                },
+                                "b": "agenda"
+                              }
+                            }
+                          },
+                          {
+                            "key": "agenda-chip-active",
+                            "component": "Text",
+                            "text": {
+                              "path": "/counts/agenda"
+                            },
+                            "maxLine": 1,
+                            "colorToken": "common_level1_base_color",
+                            "bold": true,
+                            "sizeToken": "common_action_text_style__font_size",
+                            "visible": {
+                              "call": "eq",
+                              "args": {
+                                "a": {
+                                  "path": "/view/selectedSection"
+                                },
+                                "b": "agenda"
+                              }
+                            }
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 6
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "center",
+                    "padding": 0,
+                    "cornerRadius": 22,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "action": {
+                      "event": {
+                        "name": "daily_briefing_select_section",
+                        "context": {
+                          "businessId": {
+                            "path": "/identity/businessId"
+                          },
+                          "briefingId": {
+                            "path": "/briefing/id"
+                          },
+                          "section": "agenda"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": "approval-chip",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "approval-chip-body",
+                        "component": "Column",
+                        "children": [
+                          {
+                            "key": "approval-chip-normal",
+                            "component": "Text",
+                            "text": {
+                              "path": "/counts/approval"
+                            },
+                            "maxLine": 1,
+                            "colorToken": "common_level2_base_color",
+                            "sizeToken": "common_action_text_style__font_size",
+                            "visible": {
+                              "call": "ne",
+                              "args": {
+                                "a": {
+                                  "path": "/view/selectedSection"
+                                },
+                                "b": "approval"
+                              }
+                            }
+                          },
+                          {
+                            "key": "approval-chip-active",
+                            "component": "Text",
+                            "text": {
+                              "path": "/counts/approval"
+                            },
+                            "maxLine": 1,
+                            "colorToken": "common_level1_base_color",
+                            "bold": true,
+                            "sizeToken": "common_action_text_style__font_size",
+                            "visible": {
+                              "call": "eq",
+                              "args": {
+                                "a": {
+                                  "path": "/view/selectedSection"
+                                },
+                                "b": "approval"
+                              }
+                            }
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 6
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "center",
+                    "padding": 0,
+                    "cornerRadius": 22,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "action": {
+                      "event": {
+                        "name": "daily_briefing_select_section",
+                        "context": {
+                          "businessId": {
+                            "path": "/identity/businessId"
+                          },
+                          "briefingId": {
+                            "path": "/briefing/id"
+                          },
+                          "section": "approval"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "key": "todo-chip",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "todo-chip-body",
+                        "component": "Column",
+                        "children": [
+                          {
+                            "key": "todo-chip-normal",
+                            "component": "Text",
+                            "text": {
+                              "path": "/counts/todo"
+                            },
+                            "maxLine": 1,
+                            "colorToken": "common_level2_base_color",
+                            "sizeToken": "common_action_text_style__font_size",
+                            "visible": {
+                              "call": "ne",
+                              "args": {
+                                "a": {
+                                  "path": "/view/selectedSection"
+                                },
+                                "b": "todo"
+                              }
+                            }
+                          },
+                          {
+                            "key": "todo-chip-active",
+                            "component": "Text",
+                            "text": {
+                              "path": "/counts/todo"
+                            },
+                            "maxLine": 1,
+                            "colorToken": "common_level1_base_color",
+                            "bold": true,
+                            "sizeToken": "common_action_text_style__font_size",
+                            "visible": {
+                              "call": "eq",
+                              "args": {
+                                "a": {
+                                  "path": "/view/selectedSection"
+                                },
+                                "b": "todo"
+                              }
+                            }
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 6
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "center",
+                    "padding": 0,
+                    "cornerRadius": 22,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "action": {
+                      "event": {
+                        "name": "daily_briefing_select_section",
+                        "context": {
+                          "businessId": {
+                            "path": "/identity/businessId"
+                          },
+                          "briefingId": {
+                            "path": "/briefing/id"
+                          },
+                          "section": "todo"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "gap": 10,
+                "align": "center",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0,
+            "visible": {
+              "call": "eq",
+              "args": {
+                "a": {
+                  "path": "/view/layoutMode"
+                },
+                "b": "tabbed"
+              }
+            }
+          },
+          {
+            "key": "agenda-heading",
+            "component": "Text",
+            "text": "日程",
+            "maxLine": 40,
+            "colorToken": "common_level1_base_color",
+            "bold": true,
+            "sizeToken": "common_h3_text_style__font_size",
+            "visible": {
+              "call": "eq",
+              "args": {
+                "a": {
+                  "path": "/view/layoutMode"
+                },
+                "b": "overview"
+              }
+            }
+          },
+          {
+            "key": "agenda-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "timeline",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "timeline-bar",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "timeline-busy__0",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/0/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__0",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/0/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__0",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/0/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__1",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/1/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__1",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/1/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__1",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/1/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__2",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/2/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__2",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/2/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__2",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/2/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__3",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/3/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__3",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/3/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__3",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/3/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__4",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/4/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__4",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/4/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__4",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/4/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__5",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/5/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__5",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/5/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__5",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/5/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__6",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/6/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__6",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/6/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__6",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/6/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__7",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/7/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__7",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/7/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__7",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/7/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__8",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/8/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__8",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/8/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__8",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/8/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__9",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/9/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__9",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/9/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__9",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/9/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__10",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/10/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__10",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/10/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__10",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/10/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-busy__11",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/11/state"
+                            },
+                            "b": "busy"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FF8BE4B0",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-free__11",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/11/state"
+                            },
+                            "b": "free"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColorToken": "common_line_light_color",
+                        "weight": 1
+                      },
+                      {
+                        "key": "timeline-conflict__11",
+                        "component": "Column",
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/timeline/segments/11/state"
+                            },
+                            "b": "conflict"
+                          }
+                        },
+                        "children": [],
+                        "padding": 9,
+                        "gap": 0,
+                        "align": "stretch",
+                        "backgroundColor": "#FFFF9C66",
+                        "weight": 1
+                      }
+                    ],
+                    "gap": 1,
+                    "align": "center",
+                    "padding": 0,
+                    "cornerRadius": 3,
+                    "justify": "start"
+                  },
+                  {
+                    "key": "timeline-scale",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "timeline-start",
+                        "component": "Text",
+                        "text": {
+                          "path": "/timeline/start"
+                        },
+                        "variant": "caption",
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "maxLine": 1,
+                        "colorToken": "common_level1_base_color"
+                      },
+                      {
+                        "key": "timeline-end",
+                        "component": "Text",
+                        "text": {
+                          "path": "/timeline/end"
+                        },
+                        "variant": "caption",
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "maxLine": 1,
+                        "colorToken": "common_level1_base_color"
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "center",
+                    "padding": 0,
+                    "justify": "spaceBetween"
+                  }
+                ],
+                "gap": 2,
+                "align": "stretch",
+                "padding": 0
+              },
+              {
+                "key": "agenda-events",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "agenda-panel__0",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "agenda-notice-info__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/0/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/0/tone"
+                            },
+                            "b": "info"
+                          }
+                        },
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "agenda-notice-warning__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/0/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/0/tone"
+                            },
+                            "b": "warning"
+                          }
+                        },
+                        "customLightColor": "#B25000",
+                        "customDarkColor": "#FFB066"
+                      },
+                      {
+                        "key": "agenda-event-line__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-rail-inset__0",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-rail-leading-space__0",
+                                "component": "Column",
+                                "children": [],
+                                "padding": 2,
+                                "gap": 0,
+                                "align": "stretch"
+                              },
+                              {
+                                "key": "agenda-rail__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-rail-size__0",
+                                    "component": "Divider",
+                                    "axis": "vertical",
+                                    "borderWidth": 3,
+                                    "borderColor": "#00000000"
+                                  }
+                                ],
+                                "padding": 0,
+                                "gap": 0,
+                                "align": "stretch",
+                                "cornerRadius": 2,
+                                "backgroundColorToken": "common_line_light_color"
+                              }
+                            ],
+                            "padding": 0,
+                            "gap": 0,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "agenda-event-body__0",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "agenda-title__0",
+                                "component": "Text",
+                                "text": {
+                                  "path": "/agenda/0/title"
+                                },
+                                "maxLine": 40,
+                                "colorToken": "common_level1_base_color",
+                                "bold": true,
+                                "sizeToken": "common_action_text_style__font_size"
+                              },
+                              {
+                                "key": "agenda-metadata__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-time__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/agenda/0/time"
+                                    },
+                                    "maxLine": 4,
+                                    "sizeToken": "common_footnote_text_style__font_size",
+                                    "colorToken": "common_level2_base_color"
+                                  },
+                                  {
+                                    "key": "agenda-location__0",
+                                    "component": "Row",
+                                    "children": [
+                                      {
+                                        "key": "agenda-location-icon__0",
+                                        "component": "Icon",
+                                        "name": {
+                                          "path": "/icons/location"
+                                        },
+                                        "colorToken": "common_level2_base_color"
+                                      },
+                                      {
+                                        "key": "agenda-location-text__0",
+                                        "component": "Text",
+                                        "text": {
+                                          "path": "/agenda/0/location"
+                                        },
+                                        "maxLine": 4,
+                                        "weight": 1,
+                                        "sizeToken": "common_footnote_text_style__font_size",
+                                        "colorToken": "common_level2_base_color"
+                                      }
+                                    ],
+                                    "gap": 4,
+                                    "padding": 0,
+                                    "align": "center",
+                                    "justify": "start",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "center",
+                                "padding": 0
+                              }
+                            ],
+                            "gap": 4,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "stretch",
+                        "padding": 0
+                      },
+                      {
+                        "key": "agenda-response__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-reject__0",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-reject-content__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-reject-icon__0",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "ReduceCircled_L_outlined"
+                                    },
+                                    "colorToken": "common_orange1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-reject-label__0",
+                                    "component": "Text",
+                                    "text": "拒绝",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_reject_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/0/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          },
+                          {
+                            "key": "agenda-accept__0",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-accept-content__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-accept-icon__0",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "CheckCircle_L_outlined"
+                                    },
+                                    "colorToken": "common_green1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-accept-label__0",
+                                    "component": "Text",
+                                    "text": "接受",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_accept_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/0/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "center",
+                        "padding": 0,
+                        "visible": {
+                          "path": "/agenda/0/canRespond"
+                        }
+                      }
+                    ],
+                    "gap": 8,
+                    "align": "stretch",
+                    "padding": 12,
+                    "cornerRadius": 18,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "borderWidth": 1,
+                    "borderColorToken": "common_line_light_color"
+                  },
+                  {
+                    "key": "agenda-panel__1",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "agenda-notice-info__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/1/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/1/tone"
+                            },
+                            "b": "info"
+                          }
+                        },
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "agenda-notice-warning__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/1/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/1/tone"
+                            },
+                            "b": "warning"
+                          }
+                        },
+                        "customLightColor": "#B25000",
+                        "customDarkColor": "#FFB066"
+                      },
+                      {
+                        "key": "agenda-event-line__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-rail-inset__1",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-rail-leading-space__1",
+                                "component": "Column",
+                                "children": [],
+                                "padding": 2,
+                                "gap": 0,
+                                "align": "stretch"
+                              },
+                              {
+                                "key": "agenda-rail__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-rail-size__1",
+                                    "component": "Divider",
+                                    "axis": "vertical",
+                                    "borderWidth": 3,
+                                    "borderColor": "#00000000"
+                                  }
+                                ],
+                                "padding": 0,
+                                "gap": 0,
+                                "align": "stretch",
+                                "cornerRadius": 2,
+                                "backgroundColorToken": "common_line_light_color"
+                              }
+                            ],
+                            "padding": 0,
+                            "gap": 0,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "agenda-event-body__1",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "agenda-title__1",
+                                "component": "Text",
+                                "text": {
+                                  "path": "/agenda/1/title"
+                                },
+                                "maxLine": 40,
+                                "colorToken": "common_level1_base_color",
+                                "bold": true,
+                                "sizeToken": "common_action_text_style__font_size"
+                              },
+                              {
+                                "key": "agenda-metadata__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-time__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/agenda/1/time"
+                                    },
+                                    "maxLine": 4,
+                                    "sizeToken": "common_footnote_text_style__font_size",
+                                    "colorToken": "common_level2_base_color"
+                                  },
+                                  {
+                                    "key": "agenda-location__1",
+                                    "component": "Row",
+                                    "children": [
+                                      {
+                                        "key": "agenda-location-icon__1",
+                                        "component": "Icon",
+                                        "name": {
+                                          "path": "/icons/location"
+                                        },
+                                        "colorToken": "common_level2_base_color"
+                                      },
+                                      {
+                                        "key": "agenda-location-text__1",
+                                        "component": "Text",
+                                        "text": {
+                                          "path": "/agenda/1/location"
+                                        },
+                                        "maxLine": 4,
+                                        "weight": 1,
+                                        "sizeToken": "common_footnote_text_style__font_size",
+                                        "colorToken": "common_level2_base_color"
+                                      }
+                                    ],
+                                    "gap": 4,
+                                    "padding": 0,
+                                    "align": "center",
+                                    "justify": "start",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "center",
+                                "padding": 0
+                              }
+                            ],
+                            "gap": 4,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "stretch",
+                        "padding": 0
+                      },
+                      {
+                        "key": "agenda-response__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-reject__1",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-reject-content__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-reject-icon__1",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "ReduceCircled_L_outlined"
+                                    },
+                                    "colorToken": "common_orange1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-reject-label__1",
+                                    "component": "Text",
+                                    "text": "拒绝",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_reject_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/1/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          },
+                          {
+                            "key": "agenda-accept__1",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-accept-content__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-accept-icon__1",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "CheckCircle_L_outlined"
+                                    },
+                                    "colorToken": "common_green1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-accept-label__1",
+                                    "component": "Text",
+                                    "text": "接受",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_accept_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/1/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "center",
+                        "padding": 0,
+                        "visible": {
+                          "path": "/agenda/1/canRespond"
+                        }
+                      }
+                    ],
+                    "gap": 8,
+                    "align": "stretch",
+                    "padding": 12,
+                    "cornerRadius": 18,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "borderWidth": 1,
+                    "borderColorToken": "common_line_light_color"
+                  },
+                  {
+                    "key": "agenda-panel__2",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "agenda-notice-info__2",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/2/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/2/tone"
+                            },
+                            "b": "info"
+                          }
+                        },
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "agenda-notice-warning__2",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/2/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/2/tone"
+                            },
+                            "b": "warning"
+                          }
+                        },
+                        "customLightColor": "#B25000",
+                        "customDarkColor": "#FFB066"
+                      },
+                      {
+                        "key": "agenda-event-line__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-rail-inset__2",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-rail-leading-space__2",
+                                "component": "Column",
+                                "children": [],
+                                "padding": 2,
+                                "gap": 0,
+                                "align": "stretch"
+                              },
+                              {
+                                "key": "agenda-rail__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-rail-size__2",
+                                    "component": "Divider",
+                                    "axis": "vertical",
+                                    "borderWidth": 3,
+                                    "borderColor": "#00000000"
+                                  }
+                                ],
+                                "padding": 0,
+                                "gap": 0,
+                                "align": "stretch",
+                                "cornerRadius": 2,
+                                "backgroundColorToken": "common_line_light_color"
+                              }
+                            ],
+                            "padding": 0,
+                            "gap": 0,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "agenda-event-body__2",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "agenda-title__2",
+                                "component": "Text",
+                                "text": {
+                                  "path": "/agenda/2/title"
+                                },
+                                "maxLine": 40,
+                                "colorToken": "common_level1_base_color",
+                                "bold": true,
+                                "sizeToken": "common_action_text_style__font_size"
+                              },
+                              {
+                                "key": "agenda-metadata__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-time__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/agenda/2/time"
+                                    },
+                                    "maxLine": 4,
+                                    "sizeToken": "common_footnote_text_style__font_size",
+                                    "colorToken": "common_level2_base_color"
+                                  },
+                                  {
+                                    "key": "agenda-location__2",
+                                    "component": "Row",
+                                    "children": [
+                                      {
+                                        "key": "agenda-location-icon__2",
+                                        "component": "Icon",
+                                        "name": {
+                                          "path": "/icons/location"
+                                        },
+                                        "colorToken": "common_level2_base_color"
+                                      },
+                                      {
+                                        "key": "agenda-location-text__2",
+                                        "component": "Text",
+                                        "text": {
+                                          "path": "/agenda/2/location"
+                                        },
+                                        "maxLine": 4,
+                                        "weight": 1,
+                                        "sizeToken": "common_footnote_text_style__font_size",
+                                        "colorToken": "common_level2_base_color"
+                                      }
+                                    ],
+                                    "gap": 4,
+                                    "padding": 0,
+                                    "align": "center",
+                                    "justify": "start",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "center",
+                                "padding": 0
+                              }
+                            ],
+                            "gap": 4,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "stretch",
+                        "padding": 0
+                      },
+                      {
+                        "key": "agenda-response__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-reject__2",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-reject-content__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-reject-icon__2",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "ReduceCircled_L_outlined"
+                                    },
+                                    "colorToken": "common_orange1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-reject-label__2",
+                                    "component": "Text",
+                                    "text": "拒绝",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_reject_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/2/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          },
+                          {
+                            "key": "agenda-accept__2",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-accept-content__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-accept-icon__2",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "CheckCircle_L_outlined"
+                                    },
+                                    "colorToken": "common_green1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-accept-label__2",
+                                    "component": "Text",
+                                    "text": "接受",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_accept_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/2/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "center",
+                        "padding": 0,
+                        "visible": {
+                          "path": "/agenda/2/canRespond"
+                        }
+                      }
+                    ],
+                    "gap": 8,
+                    "align": "stretch",
+                    "padding": 12,
+                    "cornerRadius": 18,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "borderWidth": 1,
+                    "borderColorToken": "common_line_light_color"
+                  },
+                  {
+                    "key": "agenda-panel__3",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "agenda-notice-info__3",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/3/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/3/tone"
+                            },
+                            "b": "info"
+                          }
+                        },
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "agenda-notice-warning__3",
+                        "component": "Text",
+                        "text": {
+                          "path": "/agenda/3/notice"
+                        },
+                        "maxLine": 20,
+                        "bold": true,
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "icon": {
+                          "name": "InformationThere_L_outlined"
+                        },
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/agenda/3/tone"
+                            },
+                            "b": "warning"
+                          }
+                        },
+                        "customLightColor": "#B25000",
+                        "customDarkColor": "#FFB066"
+                      },
+                      {
+                        "key": "agenda-event-line__3",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-rail-inset__3",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-rail-leading-space__3",
+                                "component": "Column",
+                                "children": [],
+                                "padding": 2,
+                                "gap": 0,
+                                "align": "stretch"
+                              },
+                              {
+                                "key": "agenda-rail__3",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-rail-size__3",
+                                    "component": "Divider",
+                                    "axis": "vertical",
+                                    "borderWidth": 3,
+                                    "borderColor": "#00000000"
+                                  }
+                                ],
+                                "padding": 0,
+                                "gap": 0,
+                                "align": "stretch",
+                                "cornerRadius": 2,
+                                "backgroundColorToken": "common_line_light_color"
+                              }
+                            ],
+                            "padding": 0,
+                            "gap": 0,
+                            "align": "stretch"
+                          },
+                          {
+                            "key": "agenda-event-body__3",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "agenda-title__3",
+                                "component": "Text",
+                                "text": {
+                                  "path": "/agenda/3/title"
+                                },
+                                "maxLine": 40,
+                                "colorToken": "common_level1_base_color",
+                                "bold": true,
+                                "sizeToken": "common_action_text_style__font_size"
+                              },
+                              {
+                                "key": "agenda-metadata__3",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-time__3",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/agenda/3/time"
+                                    },
+                                    "maxLine": 4,
+                                    "sizeToken": "common_footnote_text_style__font_size",
+                                    "colorToken": "common_level2_base_color"
+                                  },
+                                  {
+                                    "key": "agenda-location__3",
+                                    "component": "Row",
+                                    "children": [
+                                      {
+                                        "key": "agenda-location-icon__3",
+                                        "component": "Icon",
+                                        "name": {
+                                          "path": "/icons/location"
+                                        },
+                                        "colorToken": "common_level2_base_color"
+                                      },
+                                      {
+                                        "key": "agenda-location-text__3",
+                                        "component": "Text",
+                                        "text": {
+                                          "path": "/agenda/3/location"
+                                        },
+                                        "maxLine": 4,
+                                        "weight": 1,
+                                        "sizeToken": "common_footnote_text_style__font_size",
+                                        "colorToken": "common_level2_base_color"
+                                      }
+                                    ],
+                                    "gap": 4,
+                                    "padding": 0,
+                                    "align": "center",
+                                    "justify": "start",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "center",
+                                "padding": 0
+                              }
+                            ],
+                            "gap": 4,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "stretch",
+                        "padding": 0
+                      },
+                      {
+                        "key": "agenda-response__3",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "agenda-reject__3",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-reject-content__3",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-reject-icon__3",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "ReduceCircled_L_outlined"
+                                    },
+                                    "colorToken": "common_orange1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-reject-label__3",
+                                    "component": "Text",
+                                    "text": "拒绝",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_reject_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/3/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          },
+                          {
+                            "key": "agenda-accept__3",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "agenda-accept-content__3",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "agenda-accept-icon__3",
+                                    "component": "Text",
+                                    "text": "",
+                                    "icon": {
+                                      "name": "CheckCircle_L_outlined"
+                                    },
+                                    "colorToken": "common_green1_color",
+                                    "sizeToken": "common_h4_text_style__font_size",
+                                    "maxLine": 1
+                                  },
+                                  {
+                                    "key": "agenda-accept-label__3",
+                                    "component": "Text",
+                                    "text": "接受",
+                                    "maxLine": 4,
+                                    "colorToken": "common_level1_base_color",
+                                    "sizeToken": "common_action_text_style__font_size"
+                                  }
+                                ],
+                                "gap": 0,
+                                "align": "center",
+                                "padding": 6,
+                                "justify": "center"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 0,
+                            "justify": "center",
+                            "cornerRadius": 24,
+                            "weight": 1,
+                            "backgroundColorToken": "common_line_light_color",
+                            "action": {
+                              "event": {
+                                "name": "daily_briefing_accept_event",
+                                "context": {
+                                  "businessId": {
+                                    "path": "/identity/businessId"
+                                  },
+                                  "briefingId": {
+                                    "path": "/briefing/id"
+                                  },
+                                  "eventId": {
+                                    "path": "/agenda/3/id"
+                                  }
+                                }
+                              }
+                            },
+                            "visible": true
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "center",
+                        "padding": 0,
+                        "visible": {
+                          "path": "/agenda/3/canRespond"
+                        }
+                      }
+                    ],
+                    "gap": 8,
+                    "align": "stretch",
+                    "padding": 12,
+                    "cornerRadius": 18,
+                    "backgroundColorToken": "common_fg_z1_color",
+                    "borderWidth": 1,
+                    "borderColorToken": "common_line_light_color"
+                  }
+                ],
+                "gap": 9,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0,
+            "visible": {
+              "call": "or",
+              "args": {
+                "values": [
+                  {
+                    "call": "eq",
+                    "args": {
+                      "a": {
+                        "path": "/view/layoutMode"
+                      },
+                      "b": "overview"
+                    }
+                  },
+                  {
+                    "call": "eq",
+                    "args": {
+                      "a": {
+                        "path": "/view/selectedSection"
+                      },
+                      "b": "agenda"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "approval-heading",
+            "component": "Text",
+            "text": "审批",
+            "maxLine": 40,
+            "colorToken": "common_level1_base_color",
+            "bold": true,
+            "sizeToken": "common_h3_text_style__font_size",
+            "visible": {
+              "call": "eq",
+              "args": {
+                "a": {
+                  "path": "/view/layoutMode"
+                },
+                "b": "overview"
+              }
+            }
+          },
+          {
+            "key": "approval-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "approval-panel__0",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "approval-title-line__0",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "approval-title__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/approvals/0/title"
+                        },
+                        "maxLine": 40,
+                        "colorToken": "common_level1_base_color",
+                        "bold": true,
+                        "sizeToken": "common_action_text_style__font_size",
+                        "weight": 1
+                      },
+                      {
+                        "key": "approval-notice-info__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/approvals/0/notice"
+                        },
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "maxLine": 6,
+                        "bold": true,
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/approvals/0/tone"
+                            },
+                            "b": "info"
+                          }
+                        },
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "approval-notice-warning__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/approvals/0/notice"
+                        },
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "maxLine": 6,
+                        "bold": true,
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/approvals/0/tone"
+                            },
+                            "b": "warning"
+                          }
+                        },
+                        "customLightColor": "#B25000",
+                        "customDarkColor": "#FFB066"
+                      }
+                    ],
+                    "gap": 10,
+                    "align": "start",
+                    "padding": 0
+                  },
+                  {
+                    "key": "approval-details__0",
+                    "component": "Text",
+                    "text": {
+                      "path": "/approvals/0/details"
+                    },
+                    "maxLine": 30,
+                    "sizeToken": "common_action_text_style__font_size",
+                    "colorToken": "common_level2_base_color"
+                  },
+                  {
+                    "key": "approval-operations__0",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "approval-reject__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "approval-reject-content__0",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "approval-reject-label__0",
+                                "component": "Text",
+                                "text": "拒绝",
+                                "maxLine": 4,
+                                "colorToken": "common_level1_base_color",
+                                "sizeToken": "common_action_text_style__font_size"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 6
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 0,
+                        "justify": "center",
+                        "cornerRadius": 24,
+                        "weight": 1,
+                        "backgroundColorToken": "common_line_light_color",
+                        "action": {
+                          "event": {
+                            "name": "daily_briefing_reject_approval",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "briefingId": {
+                                "path": "/briefing/id"
+                              },
+                              "approvalId": {
+                                "path": "/approvals/0/id"
+                              }
+                            }
+                          }
+                        },
+                        "visible": true
+                      },
+                      {
+                        "key": "approval-approve__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "approval-approve-content__0",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "approval-approve-label__0",
+                                "component": "Text",
+                                "text": "批准",
+                                "maxLine": 4,
+                                "sizeToken": "common_action_text_style__font_size",
+                                "customLightColor": "#1F5FD1",
+                                "customDarkColor": "#8AB4FF"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 6
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 0,
+                        "justify": "center",
+                        "cornerRadius": 24,
+                        "weight": 1,
+                        "backgroundColorToken": "common_line_light_color",
+                        "action": {
+                          "event": {
+                            "name": "daily_briefing_approve_approval",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "briefingId": {
+                                "path": "/briefing/id"
+                              },
+                              "approvalId": {
+                                "path": "/approvals/0/id"
+                              }
+                            }
+                          }
+                        },
+                        "visible": true
+                      }
+                    ],
+                    "gap": 8,
+                    "align": "center",
+                    "padding": 0,
+                    "visible": {
+                      "path": "/approvals/0/canOperate"
+                    }
+                  }
+                ],
+                "gap": 12,
+                "align": "stretch",
+                "padding": 12,
+                "cornerRadius": 16,
+                "borderWidth": 1,
+                "borderColorToken": "common_line_light_color",
+                "backgroundColorToken": "common_fg_z1_color"
+              },
+              {
+                "key": "approval-panel__1",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "approval-title-line__1",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "approval-title__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/approvals/1/title"
+                        },
+                        "maxLine": 40,
+                        "colorToken": "common_level1_base_color",
+                        "bold": true,
+                        "sizeToken": "common_action_text_style__font_size",
+                        "weight": 1
+                      },
+                      {
+                        "key": "approval-notice-info__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/approvals/1/notice"
+                        },
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "maxLine": 6,
+                        "bold": true,
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/approvals/1/tone"
+                            },
+                            "b": "info"
+                          }
+                        },
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "approval-notice-warning__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/approvals/1/notice"
+                        },
+                        "sizeToken": "common_footnote_text_style__font_size",
+                        "maxLine": 6,
+                        "bold": true,
+                        "visible": {
+                          "call": "eq",
+                          "args": {
+                            "a": {
+                              "path": "/approvals/1/tone"
+                            },
+                            "b": "warning"
+                          }
+                        },
+                        "customLightColor": "#B25000",
+                        "customDarkColor": "#FFB066"
+                      }
+                    ],
+                    "gap": 10,
+                    "align": "start",
+                    "padding": 0
+                  },
+                  {
+                    "key": "approval-details__1",
+                    "component": "Text",
+                    "text": {
+                      "path": "/approvals/1/details"
+                    },
+                    "maxLine": 30,
+                    "sizeToken": "common_action_text_style__font_size",
+                    "colorToken": "common_level2_base_color"
+                  },
+                  {
+                    "key": "approval-operations__1",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "approval-reject__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "approval-reject-content__1",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "approval-reject-label__1",
+                                "component": "Text",
+                                "text": "拒绝",
+                                "maxLine": 4,
+                                "colorToken": "common_level1_base_color",
+                                "sizeToken": "common_action_text_style__font_size"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 6
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 0,
+                        "justify": "center",
+                        "cornerRadius": 24,
+                        "weight": 1,
+                        "backgroundColorToken": "common_line_light_color",
+                        "action": {
+                          "event": {
+                            "name": "daily_briefing_reject_approval",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "briefingId": {
+                                "path": "/briefing/id"
+                              },
+                              "approvalId": {
+                                "path": "/approvals/1/id"
+                              }
+                            }
+                          }
+                        },
+                        "visible": true
+                      },
+                      {
+                        "key": "approval-approve__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "approval-approve-content__1",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "approval-approve-label__1",
+                                "component": "Text",
+                                "text": "批准",
+                                "maxLine": 4,
+                                "sizeToken": "common_action_text_style__font_size",
+                                "customLightColor": "#1F5FD1",
+                                "customDarkColor": "#8AB4FF"
+                              }
+                            ],
+                            "gap": 0,
+                            "align": "center",
+                            "padding": 6
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "center",
+                        "padding": 0,
+                        "justify": "center",
+                        "cornerRadius": 24,
+                        "weight": 1,
+                        "backgroundColorToken": "common_line_light_color",
+                        "action": {
+                          "event": {
+                            "name": "daily_briefing_approve_approval",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "briefingId": {
+                                "path": "/briefing/id"
+                              },
+                              "approvalId": {
+                                "path": "/approvals/1/id"
+                              }
+                            }
+                          }
+                        },
+                        "visible": true
+                      }
+                    ],
+                    "gap": 8,
+                    "align": "center",
+                    "padding": 0,
+                    "visible": {
+                      "path": "/approvals/1/canOperate"
+                    }
+                  }
+                ],
+                "gap": 12,
+                "align": "stretch",
+                "padding": 12,
+                "cornerRadius": 16,
+                "borderWidth": 1,
+                "borderColorToken": "common_line_light_color",
+                "backgroundColorToken": "common_fg_z1_color"
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0,
+            "visible": {
+              "call": "or",
+              "args": {
+                "values": [
+                  {
+                    "call": "eq",
+                    "args": {
+                      "a": {
+                        "path": "/view/layoutMode"
+                      },
+                      "b": "overview"
+                    }
+                  },
+                  {
+                    "call": "eq",
+                    "args": {
+                      "a": {
+                        "path": "/view/selectedSection"
+                      },
+                      "b": "approval"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "key": "todo-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "todo-panel__0",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "todo-title__0",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/0/title"
+                    },
+                    "bold": true,
+                    "maxLine": 40,
+                    "colorToken": "common_level1_base_color"
+                  },
+                  {
+                    "key": "todo-details__0",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/0/details"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level2_base_color"
+                  },
+                  {
+                    "key": "todo-status__0",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/0/statusText"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level2_base_color"
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 12,
+                "cornerRadius": 16,
+                "backgroundColorToken": "common_fg_z1_color"
+              },
+              {
+                "key": "todo-panel__1",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "todo-title__1",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/1/title"
+                    },
+                    "bold": true,
+                    "maxLine": 40,
+                    "colorToken": "common_level1_base_color"
+                  },
+                  {
+                    "key": "todo-details__1",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/1/details"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level2_base_color"
+                  },
+                  {
+                    "key": "todo-status__1",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/1/statusText"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level2_base_color"
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 12,
+                "cornerRadius": 16,
+                "backgroundColorToken": "common_fg_z1_color"
+              },
+              {
+                "key": "todo-panel__2",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "todo-title__2",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/2/title"
+                    },
+                    "bold": true,
+                    "maxLine": 40,
+                    "colorToken": "common_level1_base_color"
+                  },
+                  {
+                    "key": "todo-details__2",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/2/details"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level2_base_color"
+                  },
+                  {
+                    "key": "todo-status__2",
+                    "component": "Text",
+                    "text": {
+                      "path": "/todos/2/statusText"
+                    },
+                    "maxLine": 40,
+                    "colorToken": "common_level2_base_color"
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 12,
+                "cornerRadius": 16,
+                "backgroundColorToken": "common_fg_z1_color"
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0,
+            "visible": {
+              "call": "eq",
+              "args": {
+                "a": {
+                  "path": "/view/selectedSection"
+                },
+                "b": "todo"
+              }
+            }
+          },
+          {
+            "key": "focus-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "focus-heading",
+                "component": "Text",
+                "text": "重点关注",
+                "maxLine": 40,
+                "colorToken": "common_level1_base_color",
+                "bold": true,
+                "sizeToken": "common_h3_text_style__font_size"
+              },
+              {
+                "key": "focus-list",
+                "component": "Column",
+                "children": [],
+                "gap": 2,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 6,
+            "align": "stretch",
+            "padding": 0,
+            "visible": {
+              "path": "/view/showFocus"
+            }
+          },
+          {
+            "key": "preparation-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "preparation-heading",
+                "component": "Text",
+                "text": "会前准备",
+                "maxLine": 40,
+                "colorToken": "common_level1_base_color",
+                "bold": true,
+                "sizeToken": "common_h3_text_style__font_size"
+              },
+              {
+                "key": "preparation-list",
+                "component": "Column",
+                "children": [],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0,
+            "visible": {
+              "path": "/view/showPreparations"
+            }
+          },
+          {
+            "key": "attention-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "attention-heading",
+                "component": "Text",
+                "text": {
+                  "path": "/view/attentionHeading"
+                },
+                "maxLine": 40,
+                "colorToken": "common_level1_base_color",
+                "bold": true,
+                "sizeToken": "common_h3_text_style__font_size"
+              },
+              {
+                "key": "attention-list",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "attention-item__0",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "attention-number__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/attention/0/number"
+                        },
+                        "maxLine": 1,
+                        "sizeToken": "common_action_text_style__font_size",
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "attention-text__0",
+                        "component": "Text",
+                        "text": {
+                          "path": "/attention/0/text"
+                        },
+                        "maxLine": 40,
+                        "colorToken": "common_level1_base_color",
+                        "sizeToken": "common_action_text_style__font_size",
+                        "weight": 1
+                      }
+                    ],
+                    "gap": 10,
+                    "align": "start",
+                    "padding": 0
+                  },
+                  {
+                    "key": "attention-item__1",
+                    "component": "Row",
+                    "children": [
+                      {
+                        "key": "attention-number__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/attention/1/number"
+                        },
+                        "maxLine": 1,
+                        "sizeToken": "common_action_text_style__font_size",
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      },
+                      {
+                        "key": "attention-text__1",
+                        "component": "Text",
+                        "text": {
+                          "path": "/attention/1/text"
+                        },
+                        "maxLine": 40,
+                        "colorToken": "common_level1_base_color",
+                        "sizeToken": "common_action_text_style__font_size",
+                        "weight": 1
+                      }
+                    ],
+                    "gap": 10,
+                    "align": "start",
+                    "padding": 0
+                  }
+                ],
+                "gap": 4,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 8,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "footer",
+            "component": "Row",
+            "children": [
+              {
+                "key": "skip",
+                "component": "Row",
+                "children": [
+                  {
+                    "key": "skip-content",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "skip-label",
+                        "component": "Text",
+                        "text": "跳过",
+                        "maxLine": 4,
+                        "colorToken": "common_level1_base_color",
+                        "sizeToken": "common_action_text_style__font_size"
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "center",
+                    "padding": 7
+                  }
+                ],
+                "gap": 0,
+                "align": "center",
+                "padding": 0,
+                "justify": "center",
+                "cornerRadius": 24,
+                "weight": 1,
+                "backgroundColorToken": "common_line_light_color",
+                "action": {
+                  "event": {
+                    "name": "daily_briefing_skip",
+                    "context": {
+                      "businessId": {
+                        "path": "/identity/businessId"
+                      },
+                      "briefingId": {
+                        "path": "/briefing/id"
+                      }
+                    }
+                  }
+                },
+                "visible": true
+              },
+              {
+                "key": "start-processing",
+                "component": "Row",
+                "children": [
+                  {
+                    "key": "start-processing-content",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "start-processing-label",
+                        "component": "Text",
+                        "text": "开始处理",
+                        "maxLine": 4,
+                        "sizeToken": "common_action_text_style__font_size",
+                        "customLightColor": "#1F5FD1",
+                        "customDarkColor": "#8AB4FF"
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "center",
+                    "padding": 7
+                  }
+                ],
+                "gap": 0,
+                "align": "center",
+                "padding": 0,
+                "justify": "center",
+                "cornerRadius": 24,
+                "weight": 1,
+                "backgroundColorToken": "common_line_light_color",
+                "action": {
+                  "event": {
+                    "name": "daily_briefing_start_processing",
+                    "context": {
+                      "businessId": {
+                        "path": "/identity/businessId"
+                      },
+                      "briefingId": {
+                        "path": "/briefing/id"
+                      }
+                    }
+                  }
+                },
+                "visible": true
+              }
+            ],
+            "gap": 10,
+            "align": "center",
+            "padding": 0,
+            "visible": {
+              "path": "/view/showFooter"
+            }
+          }
+        ],
+        "gap": 12,
+        "align": "stretch",
+        "padding": 16
+      }
+    ],
+    "gap": 0,
+    "align": "stretch",
+    "padding": 0
+  }
+}

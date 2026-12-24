@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "interviewId": {
+          "type": "string"
+        },
+        "requestId": {
+          "type": "string"
+        }
+      }
+    },
+    "interview": {
+      "type": "object",
+      "properties": {
+        "candidateName": {
+          "type": "string"
+        },
+        "recommendedLevel": {
+          "type": "string"
+        },
+        "reviewMarkdown": {
+          "type": "string"
+        },
+        "recommendationMarkdown": {
+          "type": "string"
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "number"
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "properties": {
+        "strengths": {
+          "type": "string"
+        },
+        "pending": {
+          "type": "string"
+        },
+        "conclusion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "level": {
+          "type": "string"
+        },
+        "comment": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

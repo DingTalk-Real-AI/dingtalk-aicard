@@ -126,7 +126,7 @@
           "text": "拒绝",
           "colorToken": "common_level1_base_color",
           "sizeToken": "common_body_text_style__font_size",
-          "maxLine": 1
+          "maxLine": 20
         },
         {
           "id": "pending-reject",
