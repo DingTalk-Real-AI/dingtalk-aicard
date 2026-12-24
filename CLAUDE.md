@@ -4,6 +4,11 @@ Read and follow [AGENTS.md](AGENTS.md) for repository maintenance rules.
 
 ## Repository responsibilities
 
+- `skills/dingtalk-aicard-builder/` owns offline keyed layout compilation.
+  Run `python3 -B tools/sync_aicard_v2.py --check` after protocol or template
+  changes. Keep browser runtimes and automation outside the offline distribution.
+  The native JSON Skill remains the source of the DWS edition in this repository.
+
 `skills/dingtalk-aicard/` is the standalone Skill for creating and editing A2UI
 JSON, with offline Python contract lookup and validation. DWS is not required;
 requested sending is delegated to an available delivery capability.

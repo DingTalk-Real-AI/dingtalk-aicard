@@ -31,4 +31,5 @@ shared/.dws-install.json
 
 # Locally packaged Skill archives, including possible macOS resource forks.
 /skills/dingtalk-aicard.zip
+/skills/dingtalk-aicard-builder.zip
 /dist/

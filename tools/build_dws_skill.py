@@ -5,7 +5,7 @@
 """Generate the DWS Skill from the standalone Skill.
 
 skills/dingtalk-aicard/ is the only hand-maintained Skill source. Both
-deliverables have byte-identical references/. Only the four marked execution
+deliverables have byte-identical references/. Only the marked execution
 blocks in SKILL.md are adapted. Package LICENSE and NOTICE are copied intact.
 Python scripts are not distributed with DWS; its native Go validator embeds
 the supplementary rules.
@@ -30,7 +30,7 @@ description: >
   DWS commands. Use for cards built from requirements or images, structural
   protocol errors, named component or function contract lookup, and cloud
   templates created, retrieved, or revised by template ID and version.
-  Send a card to the current user only when a preview is requested.
+  Send a preview card only when the user explicitly requests delivery to their DingTalk account.
 metadata:
   cli_version: ">=0.2.14"
   category: product
@@ -45,7 +45,9 @@ metadata:
 
 
 DWS_EXECUTION_BLOCKS = {
-    "runtime": """Use native DWS commands. Check `dws aicard --help` for `explain`, `lint`, `preview`, and `template`; copying this Skill does not install them. Lookup and lint are offline and need no Profile. Check leaf help and JSON envelopes (`ok`, `outcome`, `data`, `error.details`). Missing commands permit a draft, never a DWS validation claim.
+    "chart-route": "[Chart data and authoring](references/chart.md)",
+    "chart-workflow": "Follow the [chart guide](references/chart.md), then lint the full array with `--preflight new-card`. Preview and template save treat Chart issues as warnings.",
+    "runtime": """Check `dws aicard --help`. Lookup and lint are offline. If commands are missing, return a draft only. Check exit status and `ok`, `outcome`, `data` and `error.details`.
 
 ### Cloud templates
 
@@ -55,9 +57,7 @@ DWS_EXECUTION_BLOCKS = {
 | Read a known ID and version | `dws aicard template get --template-id <id> --version <version> --out <new-file>` |
 | Revise a template | `dws aicard template update --template-id <id> --file <file>` |
 
-Cloud calls need the intended Profile, organization, and environment, plus an explicit `--mcp-id` or `DWS_AICARD_TEMPLATE_MCP_ID`; there is no default. `get` needs a known ID and version, not keywords. To derive a template, get it, edit the file, and create a new one; `update` appends a version under the same ID. Report the returned ID and version; never retry an uncertain write. A read of an absent version may return the latest content, so strict use must match the approved digest.
-
-Use approved business bindings and data paths; do not substitute local samples. Business configuration owns activation and rollback. Send complete new cards or authorized instance deltas; delivery never modifies template assets.""",
+Use the intended Profile, organization and environment. Supply `--mcp-id` or `DWS_AICARD_TEMPLATE_MCP_ID`. Verify the approved digest because a missing version may return the latest. Create a new ID for a derivative or update to append a version. Report ID and version. Never retry an uncertain write. Use approved bindings and paths only. Activation and rollback belong to business configuration. Delivery preserves template assets.""",
     "query": """```bash
 dws aicard explain Tabs --format json
 dws aicard explain Text Row Column --compact --format json
@@ -66,14 +66,14 @@ dws aicard explain Text Row Column --compact --format json
 dws aicard lint --file a2ui.json --format json
 ```
 
-Choose `--preflight new-card` or `--preflight resources` for the selected scenario. Use `--emit` only when serialized message strings are needed; it cannot be combined with `--fragment`. Check exit status, `data.valid`, and `data.preflight.valid` when selected. Fix errors at their diagnostic pointers and rerun the selected check. `dws aicard lint --self-check --format json` verifies the full package.""",
-    "delivery": """Follow the installed dingtalk-chat A2UI guidance for creation, updates, summaries, annotations, and completion; check leaf help for `--summary`, `--support-forward`, and update flags. A missing capability blocks delivery.
+Check exit status, `data.valid` and any `data.preflight.valid`. Repair reported paths and rerun. Use `--emit` for message strings only, never with `--fragment`. Run `dws aicard lint --self-check --format json` for package integrity.""",
+    "delivery": """Follow dingtalk-chat A2UI guidance and check leaf help. Send only on request with available commands. Resolve one `--conversation-id` or `--open-dingtalk-id` under the sending Profile. For `dws chat message send-a2ui-card`, JSON-encode `data.a2uiMessages` as one `--content` argument. Include a readable `--summary` and policy-based `--support-forward=true|false` (default false). Only update authorized data paths.
 
-Send only when requested. Resolve exactly one target under the sending Profile: `--conversation-id` for a conversation or `--open-dingtalk-id` for a person. Names are not target IDs. JSON-encode the emitted `data.a2uiMessages` as one `--content` argument for `dws chat message send-a2ui-card`, with a readable fallback `--summary` and a policy-based `--support-forward=true|false` (default false). For a card instantiated from a business template, update only the data paths its business configuration authorizes.
+For local checks use `dws aicard preview --file a2ui.json --dry-run`. It does not render or send. For a local visual preview request, explain the limitation and return JSON. Never substitute a send.
 
-`dws aicard preview --file a2ui.json` sends a self-preview in PROCESSING; `--dry-run` does not send. Finish a static preview with `dws chat message update-a2ui-card --flow-status FINISH`, the server-issued `data.bizId` (never request-side `bizCardId`), and `--a2ui-annotations` marking its main content component as `artifact`; otherwise the conversation summary becomes the server default. If it is absent, inspect `updateWarning` and the receipt; do not recreate automatically. `openTaskId` cannot be used with `query-send-status`.
+Only with explicit permission to send to the signed-in user, run `dws aicard preview --file a2ui.json`. This sends a real card in PROCESSING. Finish a static preview with `dws chat message update-a2ui-card --flow-status FINISH`, the server-issued `data.bizId` (never request-side `bizCardId`), and `--a2ui-annotations` marking its main content component as `artifact`; otherwise the conversation summary becomes the server default. If it is absent, inspect `updateWarning` and the receipt; do not recreate automatically. `openTaskId` cannot be used with `query-send-status`.
 
-After sending, identify this exact card from returned instance or message identifiers under the same Profile and target; generic card text and a nearby timestamp are not sufficient. Report request acceptance, readback, asynchronous summary, client rendering, and interaction separately; missing evidence stays unverified.""",
+Verify the exact instance or message ID under the same Profile and target. Text and time alone are insufficient. Report acceptance, readback, summary, rendering and interaction separately. Mark missing evidence unverified.""",
 }
 
 def read(path):
@@ -89,7 +89,7 @@ def build_skill_md(source: str) -> str:
     body = source[match.end():]
     markers = list(re.finditer(r"<!-- aicard:([a-z-]+):(start|end) -->", body))
     if len(markers) != 2 * len(DWS_EXECUTION_BLOCKS):
-        raise ValueError("SKILL.md needs one start/end marker pair for each of runtime, query, lint, and delivery")
+        raise ValueError("SKILL.md needs one start/end marker pair for each execution block")
     chunks, seen, cursor = [], set(), 0
     for start, end in zip(markers[::2], markers[1::2]):
         name = start.group(1)

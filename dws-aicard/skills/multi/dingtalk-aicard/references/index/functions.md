@@ -1,4 +1,4 @@
-# Function index (40 total; 7 host actions)
+# Function index (42 total; 8 host actions)
 
 Value functions use `{"call": …, "args": {…}}` and may nest. Host actions require explicit `catalogId: urn:dingtalk:a2ui:host:v1`; the system function `@index` must not carry it. `checks[].condition` requires a boolean-returning function.
 
@@ -18,6 +18,7 @@ Value functions use `{"call": …, "args": {…}}` and may nest. Host actions re
 | `pluralize` | Core functions | string | other, value |  | Returns a localized string based on CLDR plural category of the count. |
 | `regex` | Core functions | boolean | pattern, value |  | Checks that the value matches a regular expression string. |
 | `required` | Core functions | boolean | value |  | Checks that the value is not null, undefined, or empty. |
+| `setData` | Core functions | void | — |  | Updates 1 to 32 local data model paths immediately on the client and triggers r… |
 | `add` | Expressions | number | a, b |  | DingTalk extension function. |
 | `arrayFind` | Expressions | any | target, value |  | DingTalk extension function. |
 | `arrayGet` | Expressions | any | index, value |  | DingTalk extension function. |
@@ -43,7 +44,8 @@ Value functions use `{"call": …, "args": {…}}` and may nest. Host actions re
 | `promptText` | Host actions | object | — | Yes | Opens a single-line input panel. |
 | `showConfirm` | Host actions | object | message | Yes | Shows a confirmation dialog. |
 | `showModal` | Host actions | object | buttons, message | Yes | Shows a dialog with custom buttons. |
+| `showToast` | Host actions | void | content | Yes | Display a rich-text toast notification on DingTalk clients. |
 | `@index` | System function | number | — |  | Returns the 0-based index of the current item when rendering a dynamic list fro… |
 
 ---
-Generated from `references/protocol/` (fingerprint `cf4611469d2c3f5e`). Do not edit this index: protocol changes regenerate it. For exact fields and a minimal example, query a name as shown in the Skill entrypoint; the whole catalog need not enter the model context.
+Generated from `references/protocol/`. Do not edit this index: protocol changes regenerate it. For exact fields and a minimal example, query a name as shown in the Skill entrypoint; the whole catalog need not enter the model context.

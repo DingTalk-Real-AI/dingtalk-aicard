@@ -1,0 +1,51 @@
+{
+  "nativeMarkdownFileArtwork": {
+    "source": "Native File Markdown artwork; no screenshot crop or regenerated image",
+    "displayBox": [
+      40,
+      40
+    ],
+    "innerRowGap": 12,
+    "assets": [
+      {
+        "theme": "light",
+        "url": "https://g.alicdn.com/dingding/card_a2ui/0.3.1/img/ding-file-icons/markdown_light.BlEB_2F.png",
+        "sha256": "5e904d6468966e3d4dbe094a0479de57019c2f22f9562d5c4bd45be810ff1b7d",
+        "intrinsicSize": [
+          256,
+          256
+        ],
+        "alphaBounds": [
+          35,
+          14,
+          221,
+          242
+        ],
+        "previousUrl": "https://g.alicdn.com/dingding/card_a2ui/0.1.0/img/ding-file-icons/markdown_light.BlEB_2F.png"
+      },
+      {
+        "theme": "dark",
+        "url": "https://g.alicdn.com/dingding/card_a2ui/0.3.1/img/ding-file-icons/markdown_dark.JXjoMuz.png",
+        "sha256": "f59ef5d4aa7e3f50500a57b86ba78eb54726e0135654b149c024dea25afc514b",
+        "intrinsicSize": [
+          256,
+          256
+        ],
+        "alphaBounds": [
+          35,
+          14,
+          221,
+          242
+        ],
+        "previousUrl": "https://g.alicdn.com/dingding/card_a2ui/0.1.0/img/ding-file-icons/markdown_dark.JXjoMuz.png"
+      }
+    ],
+    "publication": {
+      "version": "0.3.1",
+      "environment": "production",
+      "repository": "dingding/card_a2ui",
+      "manifestUrl": "https://g.alicdn.com/dingding/card_a2ui/0.3.1/img/ding-file-icons/manifest.json",
+      "verifiedOn": "2026-10-15"
+    }
+  }
+}

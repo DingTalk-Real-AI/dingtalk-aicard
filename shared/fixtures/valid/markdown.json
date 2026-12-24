@@ -22,7 +22,7 @@
       "value": {
         "data": {
           "markdown": {
-            "content": "## Heading\n\n- Item 1\n- Item 2\n\n**bold** *italic* ~~strikethrough~~\n\n<a atId=\"DUTM8iiZsQVR2uGmScltomjAiEiE\">Alice</a> <a atId=\"all\">everyone</a> please review\n\n[Link](https://open.dingtalk.com)\n\n```python\nprint('hello')\n```"
+            "content": "## Heading\n\n- Item 1\n- Item 2\n\n**bold** *italic* ~~strikethrough~~\n\n<a atId=\"example-user-alice\">Alice</a> <a atId=\"all\">everyone</a> please review\n\n[Link](https://open.dingtalk.com)\n\n```python\nprint('hello')\n```"
           }
         }
       }

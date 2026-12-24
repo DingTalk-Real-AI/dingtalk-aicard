@@ -5,7 +5,7 @@ description: >
   DWS commands. Use for cards built from requirements or images, structural
   protocol errors, named component or function contract lookup, and cloud
   templates created, retrieved, or revised by template ID and version.
-  Send a card to the current user only when a preview is requested.
+  Send a preview card only when the user explicitly requests delivery to their DingTalk account.
 metadata:
   cli_version: ">=0.2.14"
   category: product
@@ -26,7 +26,7 @@ Follow the requested lookup, file, send, or update; references are not a mandato
 
 ## Route by intent
 
-Design supplies visual principles; patterns give reusable content and interaction strategies; templates are complete scene examples. Read only the relevant reference. Do not preload the complete protocol, every pattern, or the whole guide.
+Read only the relevant references: design defines visual hierarchy, patterns define composition and behavior, and templates provide reusable card frames. Do not preload the full protocol or every pattern.
 
 | Intent | Start with | Optional follow-up |
 |---|---|---|
@@ -37,6 +37,7 @@ Design supplies visual principles; patterns give reusable content and interactio
 | Query a known name | [Query a named contract](#query-a-named-contract) | The result's source pointer |
 | Find an unknown name | [Component](references/index/components.md), [function](references/index/functions.md), or [Token](references/index/tokens.md) index | Query only the selected names |
 | Construct or repair a card, or prepare an update | Current messages and [Construct and validate](#construct-and-validate) | Affected guidance, diagnostic pointer, and named contract |
+| Create a new single-chart card | [Chart data and authoring](references/chart.md) | Named Chart contract and selected data family |
 | Send, preview, or deliver an update | [Delivery boundary](#delivery-boundary) | Installed command help |
 
 Use patterns for composition guidance and linked JSON for message shapes. Read a named capability example directly; use the [example index](references/protocol/examples/README.md) only to choose one. Template reuse must match structure, collection sizes, and interactions.
@@ -58,7 +59,7 @@ When replaying an execution example, read [Examples and replay](references/patte
 
 ## Execution environment
 
-Use native DWS commands. Check `dws aicard --help` for `explain`, `lint`, `preview`, and `template`; copying this Skill does not install them. Lookup and lint are offline and need no Profile. Check leaf help and JSON envelopes (`ok`, `outcome`, `data`, `error.details`). Missing commands permit a draft, never a DWS validation claim.
+Check `dws aicard --help`. Lookup and lint are offline. If commands are missing, return a draft only. Check exit status and `ok`, `outcome`, `data` and `error.details`.
 
 ### Cloud templates
 
@@ -68,9 +69,7 @@ Use native DWS commands. Check `dws aicard --help` for `explain`, `lint`, `previ
 | Read a known ID and version | `dws aicard template get --template-id <id> --version <version> --out <new-file>` |
 | Revise a template | `dws aicard template update --template-id <id> --file <file>` |
 
-Cloud calls need the intended Profile, organization, and environment, plus an explicit `--mcp-id` or `DWS_AICARD_TEMPLATE_MCP_ID`; there is no default. `get` needs a known ID and version, not keywords. To derive a template, get it, edit the file, and create a new one; `update` appends a version under the same ID. Report the returned ID and version; never retry an uncertain write. A read of an absent version may return the latest content, so strict use must match the approved digest.
-
-Use approved business bindings and data paths; do not substitute local samples. Business configuration owns activation and rollback. Send complete new cards or authorized instance deltas; delivery never modifies template assets.
+Use the intended Profile, organization and environment. Supply `--mcp-id` or `DWS_AICARD_TEMPLATE_MCP_ID`. Verify the approved digest because a missing version may return the latest. Create a new ID for a derivative or update to append a version. Report ID and version. Never retry an uncertain write. Use approved bindings and paths only. Activation and rollback belong to business configuration. Delivery preserves template assets.
 
 ## Query a named contract
 
@@ -111,34 +110,44 @@ Removing `createSurface` from a complete file does not make it a safe delta.
 Do not replay form defaults or unrelated initial data: that can overwrite user
 input. Resource checks alone cannot prove an update preserves state or references.
 
-Preserve unrelated styling when editing. When reusing a template, keep its frame and insets; the new-card defaults below do not override template styling or explicit surface designs. For ordinary new cards, prefer a root `Column` without `backgroundColor` or `backgroundColorToken`. If a root `Card` is needed, use `backgroundColor: "#00FFFFFF"` and omit `backgroundColorToken`: omitting both fields gives Card an opaque default, and a configured background Token takes precedence over the color. See [design guidance](references/design.md#root-surface).
+Preserve unrelated structure, template frames/insets and explicit surface designs.
+For ordinary new cards, prefer a root `Column` without background fields.
+Prefer registered color Tokens in supported fields for new styling. Preserve
+requested colors and existing styles when supported by the component contract.
+See [root guidance](references/design.md#root-surface).
 
-Prefer `Markdown` for rich text and static tables; use `Text` for short titles and labels. See [report composition](references/patterns/report.md) for table selection and pagination. Omit root `padding` for ordinary new cards; omission is not equivalent to explicit `0`. Do not default to `CardHeader`; preserve it when requested and check [insets](references/design.md#headers-and-card-insets). These are authoring defaults, not Schema restrictions.
+Prefer `Markdown` for rich text and ordinary static tables, and `Text` for short titles or labels. Use native `Table` for explicit native-table requests, row bindings or pagination. See [table selection](references/patterns/report.md). Omit root `padding` for ordinary new cards to use the default insets. Preserve requested headers and check [insets](references/design.md#headers-and-card-insets).
 
-Preserve supplied facts and requested interactions; label demonstration data. Replace `REPLACE_*` placeholders before delivery. Do not present unverified resources, unconnected actions, or simulated states as real and working.
+Preserve supplied facts and requested interactions; label demo data. Replace `REPLACE_*` before delivery. See [text colors](references/design.md#readable-text-colors) for measured contrast risks. Report the evidence for resources, actions and business results.
 
-Choose literals or bindings as the field contract permits. Initialize bound data with the required types and update it through `updateDataModel`; change component literals and layout through `updateComponents`. `sendDataModel` controls whether A2A messages include the full data model, not whether bindings work.
+Choose literals or bindings as the field contract permits. Initialize bound data with the required types and update it through `updateDataModel`; change component literals and layout through `updateComponents`. `sendDataModel` controls whether A2A messages include the full data model, not whether bindings work. Query the exact contract before using overlays (`Modal`, desktop `hover`), `showToast` (`catalogId: "urn:dingtalk:a2ui:host:v1"`), `CheckableImageList.columns`, `createSurface.metadata.extensions.com_dingtalk_maxWidth`, dynamic `disabled`, or local `setData` (`action.functionCall` or `metadata.extensions.setData.<slot>`) with reactive visual bindings.
 
 ```bash
 dws aicard lint --file a2ui.json --format json
 ```
 
-Choose `--preflight new-card` or `--preflight resources` for the selected scenario. Use `--emit` only when serialized message strings are needed; it cannot be combined with `--fragment`. Check exit status, `data.valid`, and `data.preflight.valid` when selected. Fix errors at their diagnostic pointers and rerun the selected check. `dws aicard lint --self-check --format json` verifies the full package.
+Check exit status, `data.valid` and any `data.preflight.valid`. Repair reported paths and rerun. Use `--emit` for message strings only, never with `--fragment`. Run `dws aicard lint --self-check --format json` for package integrity.
 
 ## Validation scope
 
-Lint checks syntax and Schema. New-card preflight checks initialization, root, IDs, final-snapshot static references, cycles, and ownership. Multiple parents, repeated child slots, shared template sources, and static/template overlap fail even with empty arrays; unreachable nodes warn. Use distinct IDs per placement. Bindings, dynamic expansion, intermediate frames, and rendering remain unverified. Resource preflight rejects literal `data:` resource fields (`resource.inline_data_unsupported`); Markdown/`fallbackMarkdown` markers, even code/comments, only warn (`resource.markdown_data_unverified`) for review. This does not parse Markdown/HTML, evaluate bindings, or fetch resources; a clean report proves neither absence of inline media nor loading. Prefer HTTPS [assets](references/design.md#media-resources). `--fragment` never bypasses initialization. Do not silently remove requested data, components, or interactions.
+Lint checks syntax and Schema. New-card preflight checks initialization, root, IDs, final-snapshot static references, cycles, and ownership. Multiple parents, repeated child slots, shared template sources, and static/template overlap fail even with empty arrays; unreachable nodes warn. Use distinct IDs per placement. Complete-card Chart JSON Pointer bindings and known series shapes are checked; legacy Chart options remain explicitly unverified. Other bindings, dynamic expansion, intermediate frames, and rendering remain unverified. Resource preflight rejects literal `data:` resource fields (`resource.inline_data_unsupported`); Markdown/`fallbackMarkdown` markers, even code/comments, only warn (`resource.markdown_data_unverified`) for review. This does not parse Markdown/HTML, evaluate bindings, or fetch resources; a clean report proves neither absence of inline media nor loading. Prefer HTTPS [assets](references/design.md#media-resources). `--fragment` never bypasses initialization. Do not silently remove requested data, components, or interactions.
 
-Use self-check for package integrity, not named lookup. Review facts, actions, visual completeness, and first-frame values. Verify loading, functions, rendering, interaction, and writeback on the client; report delivery evidence separately.
+Use self-check for package integrity, not named lookup. Review facts, actions, visual completeness, and first-frame values. When visual or interaction acceptance is requested, verify the relevant behavior in the target environment. Report which static checks, previews, client checks, and delivery steps actually ran.
+
+## Natural-language chart requests
+
+Follow the [chart guide](references/chart.md), then lint the full array with `--preflight new-card`. Preview and template save treat Chart issues as warnings.
+
+Use ordinary construction and updates for existing cards, templates, and mixed reports. Preserve their layout, interactions, IDs, and bindings.
 
 ## Delivery boundary
 
-Follow the installed dingtalk-chat A2UI guidance for creation, updates, summaries, annotations, and completion; check leaf help for `--summary`, `--support-forward`, and update flags. A missing capability blocks delivery.
+Follow dingtalk-chat A2UI guidance and check leaf help. Send only on request with available commands. Resolve one `--conversation-id` or `--open-dingtalk-id` under the sending Profile. For `dws chat message send-a2ui-card`, JSON-encode `data.a2uiMessages` as one `--content` argument. Include a readable `--summary` and policy-based `--support-forward=true|false` (default false). Only update authorized data paths.
 
-Send only when requested. Resolve exactly one target under the sending Profile: `--conversation-id` for a conversation or `--open-dingtalk-id` for a person. Names are not target IDs. JSON-encode the emitted `data.a2uiMessages` as one `--content` argument for `dws chat message send-a2ui-card`, with a readable fallback `--summary` and a policy-based `--support-forward=true|false` (default false). For a card instantiated from a business template, update only the data paths its business configuration authorizes.
+For local checks use `dws aicard preview --file a2ui.json --dry-run`. It does not render or send. For a local visual preview request, explain the limitation and return JSON. Never substitute a send.
 
-`dws aicard preview --file a2ui.json` sends a self-preview in PROCESSING; `--dry-run` does not send. Finish a static preview with `dws chat message update-a2ui-card --flow-status FINISH`, the server-issued `data.bizId` (never request-side `bizCardId`), and `--a2ui-annotations` marking its main content component as `artifact`; otherwise the conversation summary becomes the server default. If it is absent, inspect `updateWarning` and the receipt; do not recreate automatically. `openTaskId` cannot be used with `query-send-status`.
+Only with explicit permission to send to the signed-in user, run `dws aicard preview --file a2ui.json`. This sends a real card in PROCESSING. Finish a static preview with `dws chat message update-a2ui-card --flow-status FINISH`, the server-issued `data.bizId` (never request-side `bizCardId`), and `--a2ui-annotations` marking its main content component as `artifact`; otherwise the conversation summary becomes the server default. If it is absent, inspect `updateWarning` and the receipt; do not recreate automatically. `openTaskId` cannot be used with `query-send-status`.
 
-After sending, identify this exact card from returned instance or message identifiers under the same Profile and target; generic card text and a nearby timestamp are not sufficient. Report request acceptance, readback, asynchronous summary, client rendering, and interaction separately; missing evidence stays unverified.
+Verify the exact instance or message ID under the same Profile and target. Text and time alone are insufficient. Report acceptance, readback, summary, rendering and interaction separately. Mark missing evidence unverified.
 
 Report the file, checks actually run, and delivery result when requested. Local validation and request acceptance do not prove client rendering.

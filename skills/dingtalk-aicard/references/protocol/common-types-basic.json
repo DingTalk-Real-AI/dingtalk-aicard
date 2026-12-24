@@ -22,6 +22,48 @@
         }
       }
     },
+    "HoverConfig": {
+      "description": "Optional desktop (macOS/Windows) hover tooltip or overlay panel. Ignored on mobile.",
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "Plain hover tooltip text."
+        },
+        {
+          "type": "object",
+          "description": "Hover tooltip text given as a literal string or DataBinding (FunctionCall expressions are not evaluated on hover.text).",
+          "properties": {
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "./common-types-basic.json#/$defs/DataBinding"
+                }
+              ]
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "Hover overlay panel referencing another component ID in the same surface. Must not reference an already-owned main-layout component or close a cycle.",
+          "properties": {
+            "content": {
+              "$ref": "./common-types-basic.json#/$defs/ComponentId"
+            }
+          },
+          "required": [
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
     "ComponentCommon": {
       "type": "object",
       "properties": {
@@ -39,6 +81,10 @@
           "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Visibility control (boolean expression or literal)."
         },
+        "hover": {
+          "$ref": "./common-types-basic.json#/$defs/HoverConfig",
+          "description": "Optional desktop hover tooltip text or overlay panel reference."
+        },
         "metadata": {}
       },
       "required": [
@@ -47,6 +93,9 @@
       "allOf": [
         {
           "$ref": "./common-types-extended.json#/$defs/HostActionOwner"
+        },
+        {
+          "$ref": "./common-types-extended.json#/$defs/SetDataExtensionOwner"
         }
       ]
     },
@@ -337,6 +386,29 @@
             "properties": {
               "call": {
                 "const": "showModal"
+              }
+            },
+            "required": [
+              "call"
+            ]
+          },
+          "then": {
+            "properties": {
+              "catalogId": {
+                "const": "urn:dingtalk:a2ui:host:v1",
+                "description": "Required. Explicitly specifies the DingTalk host Function catalog. The public catalog HTTP identifier of the containing surface or component cannot replace this value."
+              }
+            },
+            "required": [
+              "catalogId"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "call": {
+                "const": "showToast"
               }
             },
             "required": [

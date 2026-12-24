@@ -121,6 +121,9 @@
                 "$ref": "./catalog-functions-core.json#/functions/openUrl"
               },
               {
+                "$ref": "./catalog-functions-core.json#/functions/setData"
+              },
+              {
                 "$ref": "./catalog-functions-host-actions.json#/functions/copyText"
               },
               {
@@ -140,6 +143,9 @@
               },
               {
                 "$ref": "./catalog-functions-host-actions.json#/functions/showModal"
+              },
+              {
+                "$ref": "./catalog-functions-host-actions.json#/functions/showToast"
               }
             ]
           }
@@ -701,6 +707,123 @@
         "args",
         "properties",
         "title",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-functions-host-actions.json",
+      "path": [
+        "functions",
+        "showToast",
+        "properties",
+        "args",
+        "properties",
+        "content",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "common-types-extended.json",
+      "path": [
+        "$defs",
+        "DynamicColorToken",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-common.json",
+      "path": [
+        "components",
+        "Text",
+        "properties",
+        "variant",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-common.json",
+      "path": [
+        "components",
+        "Tag",
+        "properties",
+        "theme",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-common.json",
+      "path": [
+        "components",
+        "Tag",
+        "properties",
+        "variant",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-common.json",
+      "path": [
+        "components",
+        "Button",
+        "properties",
+        "variant",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-common.json",
+      "path": [
+        "components",
+        "Card",
+        "properties",
+        "backgroundColor",
+        "anyOf",
+        3
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-composition.json",
+      "path": [
+        "components",
+        "CollapsiblePanel",
+        "properties",
+        "variant",
+        "anyOf",
+        2
+      ],
+      "publicRef": "./common-types-basic.json#/$defs/FunctionCall",
+      "validationRef": "./common-types-extended.json#/$defs/ValueFunctionCall"
+    },
+    {
+      "file": "catalog-components-specialized.json",
+      "path": [
+        "components",
+        "ProgressBar",
+        "properties",
+        "variant",
         "anyOf",
         2
       ],

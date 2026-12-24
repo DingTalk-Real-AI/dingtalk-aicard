@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "identity": {
+      "type": "object",
+      "properties": {
+        "businessId": {
+          "type": "string"
+        }
+      }
+    },
+    "briefing": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "sourceNote": {
+          "type": "string"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "agenda": {
+          "type": "string"
+        },
+        "approval": {
+          "type": "string"
+        },
+        "todo": {
+          "type": "string"
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "showFocus": {
+          "type": "boolean"
+        },
+        "showPreparations": {
+          "type": "boolean"
+        },
+        "showFooter": {
+          "type": "boolean"
+        },
+        "attentionHeading": {
+          "type": "string"
+        },
+        "textProfile": {
+          "type": "string"
+        },
+        "selectedSection": {
+          "type": "string"
+        },
+        "layoutMode": {
+          "type": "string"
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "agenda": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "notice": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "canRespond": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "notice": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "canOperate": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "todos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "statusText": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "focus": {
+      "type": "array",
+      "items": {}
+    },
+    "preparations": {
+      "type": "array",
+      "items": {}
+    },
+    "attention": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

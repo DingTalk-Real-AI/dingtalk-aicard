@@ -43,6 +43,13 @@ class DwsSkillBuildTests(unittest.TestCase):
         expected = build.build_skill_md(self.source).rstrip("\n") + common
         self.assertEqual(expected, build.build_skill_md(self.source.rstrip("\n") + common))
 
+    def test_local_preview_does_not_imply_permission_to_send(self):
+        result = build.build_skill_md(self.source)
+        self.assertIn('preview --file a2ui.json --dry-run', result)
+        self.assertIn('Never substitute a send', result)
+        self.assertIn('Only with explicit permission to send to the signed-in user', result)
+        self.assertNotIn('only when a preview is requested', result)
+
     def test_generated_execution_commands_are_native_and_have_no_markers(self):
         result = build.build_skill_md(self.source)
         commands = [

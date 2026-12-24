@@ -94,6 +94,90 @@
       ],
       "additionalProperties": false
     },
+    "DynamicColorToken": {
+      "description": "Registered DingTalk ColorToken literal, DataBinding, or value-returning FunctionCall expression.",
+      "anyOf": [
+        {
+          "$ref": "./common-types-visual.json#/$defs/ColorToken"
+        },
+        {
+          "$ref": "./common-types-basic.json#/$defs/DataBinding"
+        },
+        {
+          "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+        }
+      ]
+    },
+    "SetDataPatch": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "additionalProperties": {
+        "$ref": "./common-types-basic.json#/$defs/DynamicValue"
+      },
+      "description": "Map of 1 to 32 JSON Pointer (or template-relative) paths to literal values or dynamic expressions written to the local data model."
+    },
+    "SetDataExtensionOwner": {
+      "type": "object",
+      "if": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "extensions": {
+                "type": "object",
+                "required": [
+                  "setData"
+                ]
+              }
+            },
+            "required": [
+              "extensions"
+            ]
+          }
+        },
+        "required": [
+          "metadata"
+        ]
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "extensions": {
+                "type": "object",
+                "properties": {
+                  "setData": {
+                    "type": "object",
+                    "description": "Optimistic local data-model updates paired with an action.event slot (recommended for backward compatibility with older clients).",
+                    "minProperties": 1,
+                    "properties": {
+                      "action": {
+                        "$ref": "./common-types-extended.json#/$defs/SetDataPatch"
+                      },
+                      "onComplete": {
+                        "$ref": "./common-types-extended.json#/$defs/SetDataPatch"
+                      },
+                      "onLinkClick": {
+                        "$ref": "./common-types-extended.json#/$defs/SetDataPatch"
+                      },
+                      "onPreview": {
+                        "$ref": "./common-types-extended.json#/$defs/SetDataPatch"
+                      },
+                      "onTap": {
+                        "$ref": "./common-types-extended.json#/$defs/SetDataPatch"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "HostActionOwner": {
       "type": "object",
       "allOf": [
@@ -114,7 +198,8 @@
                           "previewVideo",
                           "promptText",
                           "showConfirm",
-                          "showModal"
+                          "showModal",
+                          "showToast"
                         ]
                       }
                     },
@@ -185,7 +270,8 @@
                           "previewVideo",
                           "promptText",
                           "showConfirm",
-                          "showModal"
+                          "showModal",
+                          "showToast"
                         ]
                       }
                     },
@@ -256,7 +342,8 @@
                           "previewVideo",
                           "promptText",
                           "showConfirm",
-                          "showModal"
+                          "showModal",
+                          "showToast"
                         ]
                       }
                     },
@@ -327,7 +414,8 @@
                           "previewVideo",
                           "promptText",
                           "showConfirm",
-                          "showModal"
+                          "showModal",
+                          "showToast"
                         ]
                       }
                     },
@@ -398,7 +486,8 @@
                           "previewVideo",
                           "promptText",
                           "showConfirm",
-                          "showModal"
+                          "showModal",
+                          "showToast"
                         ]
                       }
                     },

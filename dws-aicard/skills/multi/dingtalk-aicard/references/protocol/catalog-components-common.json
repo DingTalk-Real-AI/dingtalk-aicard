@@ -20,10 +20,20 @@
           "description": "Text content to display. Supports literals, data bindings, and value functions. **Object forms such as `{content, i18n}` are not accepted**; the server must localize multilingual copy before sending it."
         },
         "variant": {
-          "type": "string",
-          "enum": [
-            "caption",
-            "body"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "caption",
+                "body"
+              ]
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+            }
           ],
           "description": "Text style preset; omitted means `body`. Metrics first use the host style tokens. If unavailable, font size/line height fall back to 14/21 on desktop and 17/21 on mobile for `body`, or 12/18 on desktop and 12/16 on mobile for `caption`. A successfully resolved explicit `sizeToken` takes precedence; these fallback metrics are not fixed values for every client."
         },
@@ -32,27 +42,27 @@
           "description": "Native DDesign font-size Token ID. See the common `SizeToken` type for names and individual uses. Specify the full `__font_size` key; it takes priority over `variant`. Line height attempts to use the matching `__line_height` token and falls back to the `variant` preset if the host cannot resolve it. Do not use design labels such as `font-size/body` or style names without a suffix."
         },
         "bold": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether the text is bold."
         },
         "italic": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether the text is italic."
         },
         "strikeThrough": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether to apply strikethrough."
         },
         "colorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name such as `common_level1_base_color`. The renderer calls the host design-token service to resolve it for the **current client platform and theme**, making this the preferred way to keep colors consistent across platforms. This has the highest priority: when resolved, `color`, `customLightColor`, and `customDarkColor` are ignored. If the host cannot resolve the token, evaluation falls back to the subsequent color sources."
         },
         "customLightColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Custom text color for light mode (hex)."
         },
         "customDarkColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Custom text color for dark mode (hex). The renderer selects and sends the light or dark value for the current theme. A theme change takes effect after the card's next refresh."
         },
         "maxLine": {
@@ -116,7 +126,7 @@
         },
         "content": {
           "$ref": "./common-types-basic.json#/$defs/DynamicString",
-          "description": "Markdown body. In addition to standard Markdown, DingTalk supports these @-mention extensions: `<a atId=\"{openDingTalkId}\">nickname</a>` mentions a specific member, and `<a atId=\"all\">everyone</a>` mentions everyone (`all` is a reserved ID). Every `atId` in the body must be listed in the card-creation parameter `atIdList`; the reserved ID `all` does not need to be listed. The server resolves each `openDingTalkId` to a user. Write only the display name inside the tag and do not add `@` yourself; the renderer prepends `@` when rendering an at node, so a self-written one renders as `@@`. If an `atId` is not listed or cannot be resolved, it falls back to plain text without highlighting or click behavior and does not report an error. The `<@openDingTalkId>` and `<@all>` placeholders used by IM Markdown messages **do not work** in the card flow and are displayed literally. Server-side resolution of openDingTalkId is not yet available, so mentions currently do not take effect and degrade to plain text as described above. The body syntax and this field's contract stay unchanged once it ships."
+          "description": "Markdown body. In addition to standard Markdown, DingTalk supports these @-mention extensions: `<a atId=\"{openDingTalkId}\">nickname</a>` mentions a specific member, and `<a atId=\"all\">everyone</a>` mentions everyone (`all` is a reserved ID). Mention declarations, ID resolution, and notifications follow the delivery API contract; use the fields required by that channel. Write only the display name inside the tag and do not add `@` yourself; the renderer prepends `@` when rendering an at node, so a self-written one renders as `@@`. The `<@openDingTalkId>` and `<@all>` placeholders used by IM Markdown messages do not work in the card flow and are displayed literally."
         },
         "weight": {
           "type": "number",
@@ -176,7 +186,7 @@
           "description": "Image size and style hint. Omitted means full-row width and height 200, rather than the official Basic Catalog default `mediumFeature`. Current DingTalk sizes are: `icon` 24×24, `avatar` 40×40, `smallFeature` 96×96, `mediumFeature` 160×120, and `largeFeature` 320×200; `header` uses full-row width and height 200. Available width is subject to parent constraints, and clients must integrate the corresponding Nest implementation."
         },
         "cornerRadius": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Image corner radius in px; omitted means `6`. `ImageList` defaults to `4`, and `ImageCarousel` to `12`. The radius clips the image's outer container. Use a finite non-negative number; `0` gives square corners."
         },
         "previewEnabled": {
@@ -224,15 +234,15 @@
           "description": "Only the 24 case-sensitive names in the `IconName` list below are available. Data bindings and value functions are supported, but their results must also be names from the list. SVG objects, image URLs, and custom semantic aliases are not accepted."
         },
         "colorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name such as `common_level1_base_color`. The renderer calls the host design-token service to resolve it for the **current client platform and theme**, making this the preferred way to keep colors consistent across platforms. This has the highest priority: when resolved, `customLightColor` and `customDarkColor` are ignored. If the host cannot resolve the token, evaluation falls back to the subsequent color sources."
         },
         "customLightColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Custom light mode color (hexadecimal)."
         },
         "customDarkColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Custom dark-theme color in hexadecimal. The renderer selects and sends the light or dark value for the current theme. A theme change takes effect after the card's next refresh."
         },
         "weight": {
@@ -270,15 +280,15 @@
           "description": "Divider direction, default is `horizontal`. `vertical` is used for vertical separation between elements within the same row (such as button dividers in the bottom action bar), rendered with a fixed line width and stretched to the height of the parent container, so **the parent container is required to be `Row` and the elements in that row must have consistent height**; for full-height vertical bars spanning multiple rows, it is also used, placed in the first position of `Row`. Line width and color are controlled by `borderWidth` / `borderColor`."
         },
         "borderWidth": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Line thickness in px; default `0.5`, the hairline value from the design specification. Its name and value semantics match the same field on `Row`, `Column`, `Card`, and `Stack`, and correspond to CSS `border-width`. **It always describes line thickness, regardless of direction**: when `axis` is `horizontal`, it determines line height; when `axis` is `vertical`, it determines line width. The value must be finite and non-negative. Invalid values are silently discarded and fall back to `0.5` without failing the card."
         },
         "borderColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Line color in `#AARRGGBB` form; default `#1F111F2C`, a neutral gray at approximately 12% opacity. Corresponds to CSS `border-color`. **Only a single color value is accepted; a `{light,dark}` pair is not supported**, so the color does not change with the theme. Use `borderColorToken` below when theme-aware color is required."
         },
         "borderColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the line color. It has **higher priority than `borderColor`** and is the only way to make the divider follow light and dark themes. The design-system line-color families are `common_line_light_color` (16% in light mode, 10% in dark mode) and `common_line_hard_color` (24% in light mode, 18% in dark mode). The legacy default `#1F111F2C` differs from both; **specify a token explicitly to align with the design system**. If the host cannot resolve the token, it is treated as omitted and falls back to `borderColor` without reporting an error."
         },
         "weight": {
@@ -311,22 +321,42 @@
           "description": "Label text."
         },
         "theme": {
-          "type": "string",
-          "enum": [
-            "black",
-            "gray",
-            "red",
-            "orange",
-            "green",
-            "blue"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "black",
+                "gray",
+                "red",
+                "orange",
+                "green",
+                "blue"
+              ]
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+            }
           ],
           "description": "**Semantic theme: one value determines the text color, background color, border color, and border width together.** The design system fixes these relationships, so arbitrary hexadecimal colors are not accepted. Defaults to `gray`; unknown values fall back to `gray` without reporting an error. **This differs from the `color` field on `Text` and `Icon`**, which specifies a single foreground color. Here the field defines the entire tag color scheme, so it is named `theme`, consistent with `CardHeader.theme`."
         },
         "variant": {
-          "type": "string",
-          "enum": [
-            "filled",
-            "hollow"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "filled",
+                "hollow"
+              ]
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+            }
           ],
           "description": "Tag style; default `filled`. **The two styles are mutually exclusive**: `filled` has a background from the 12%-opacity level of `theme` and no border; `hollow` has a transparent background and a 1px border from the 48%-opacity level of `theme`. Both use the same text color. **A tag cannot have both a filled background and a border**; compose that appearance with `Row` instead."
         },
@@ -369,7 +399,7 @@
           "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
         },
         "backgroundColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the card surface, such as `common_bg_color`. The host resolves it for the **current client platform, theme, and tenant**, making this the preferred way to keep the surface consistent across platforms and themes. It has **higher priority than `backgroundColor`**. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `backgroundColor`; the default surface color is used only when that field is also omitted. No error is reported."
         },
         "backgroundColor": {
@@ -379,25 +409,45 @@
             },
             {
               "type": "object",
-              "properties": {}
+              "properties": {},
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "call"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "path"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
             }
           ],
           "description": "Card surface color. Two forms are supported: a string in `#AARRGGBB` form is a **single value** that does not change with the light or dark theme; `{\"light\":\"#…\",\"dark\":\"#…\"}` provides **light and dark values** selected by the renderer for the current theme and is recommended. If omitted, the default surface color is used: `#FFFFFFFF` in light mode and `#FF1F1F1F` in dark mode."
         },
         "cornerRadius": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Card-surface corner radius in px; default `8`. Must be a non-negative number."
         },
         "borderWidth": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Border width in px; default `0`, meaning no border. **A visible border requires `borderColor` to be configured as well.**"
         },
         "borderColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Stroke color, hexadecimal. Only visible when `borderWidth` is also set; if a color is set, a solid line style is automatically applied."
         },
         "borderColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the border color. It has **higher priority than `borderColor`** and is resolved by the host for the **current client platform, theme, and tenant**. This is the only way to make the border follow light and dark themes: `borderColor` accepts a single value that remains unchanged in dark mode. The line-color families are `common_line_light_color` and `common_line_hard_color`; the host resolves their actual values and opacity. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `borderColor` without reporting an error."
         },
         "padding": {
@@ -458,23 +508,23 @@
           "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
         },
         "backgroundColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Container background color in hexadecimal `#RRGGBB` or `#AARRGGBB` form, with Alpha first in the 8-digit form. **Only a single color string is accepted; a `{light,dark}` object is not supported**, so the color does not change with the theme. To use a different dark-theme color, send an updated component definition. If omitted, the background is transparent."
         },
         "cornerRadius": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Corner radius in px. If omitted, no explicit radius is set and the host container's default styling remains in effect. Set a non-negative number when a definite appearance is needed. Use a number; fractional values are truncated rather than rounded."
         },
         "borderWidth": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Stroke width, in px, must be a number. After configuration, a solid line type is automatically applied, and other line types cannot be specified. **It must be configured in pairs with `borderColor`** to draw a visible stroke."
         },
         "borderColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Stroke color, the value format is the same as `backgroundColor`. **Must be configured in pairs with `borderWidth`**; if only the color is provided without the width, the line will not be drawn."
         },
         "borderColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the border color. It has **higher priority than `borderColor`** and is resolved by the host for the **current client platform, theme, and tenant**. This is the only way to make the border follow light and dark themes: `borderColor` accepts a single value that remains unchanged in dark mode. The line-color families are `common_line_light_color` and `common_line_hard_color`; the host resolves their actual values and opacity. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `borderColor` without reporting an error."
         },
         "action": {
@@ -492,7 +542,7 @@
           "description": "Gap between children in px; must be a non-negative number. `Column` applies it vertically and `Row` horizontally; the first child is unaffected. **When omitted, hierarchy-specific defaults remain in effect**: 8 between top-level card blocks, 12 in nested columns, and 8 horizontally. Existing card spacing therefore remains unchanged."
         },
         "backgroundColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the container background, such as `common_bg_color`. The host resolves it for the **current client platform, theme, and tenant**, and it has **higher priority than `backgroundColor`**. This is the component's only way to make its background follow dark mode; `backgroundColor` accepts a single color value and does not change with the theme. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `backgroundColor` without reporting an error."
         },
         "fallbackMarkdown": {
@@ -549,23 +599,23 @@
           "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
         },
         "backgroundColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Container background color in hexadecimal `#RRGGBB` or `#AARRGGBB` form, with Alpha first in the 8-digit form. **Only a single color string is accepted; a `{light,dark}` object is not supported**, so the color does not change with the theme. To use a different dark-theme color, send an updated component definition. If omitted, the background is transparent."
         },
         "cornerRadius": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Corner radius in px. If omitted, no explicit radius is set and the host container's default styling remains in effect. Set a non-negative number when a definite appearance is needed. Use a number; fractional values are truncated rather than rounded."
         },
         "borderWidth": {
-          "type": "number",
+          "$ref": "./common-types-basic.json#/$defs/DynamicNumber",
           "description": "Stroke width, in px, must be a number. After configuration, a solid line type is automatically applied, and other line types cannot be specified. **It must be configured in pairs with `borderColor`** to draw a visible stroke."
         },
         "borderColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Stroke color, the value format is the same as `backgroundColor`. **Must be configured in pairs with `borderWidth`**; if only the color is provided without the width, the line will not be drawn."
         },
         "borderColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the border color. It has **higher priority than `borderColor`** and is resolved by the host for the **current client platform, theme, and tenant**. This is the only way to make the border follow light and dark themes: `borderColor` accepts a single value that remains unchanged in dark mode. The line-color families are `common_line_light_color` and `common_line_hard_color`; the host resolves their actual values and opacity. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `borderColor` without reporting an error."
         },
         "action": {
@@ -583,7 +633,7 @@
           "description": "Gap between children in px; must be a non-negative number. `Column` applies it vertically and `Row` horizontally; the first child is unaffected. **When omitted, hierarchy-specific defaults remain in effect**: 8 between top-level card blocks, 12 in nested columns, and 8 horizontally. Existing card spacing therefore remains unchanged."
         },
         "backgroundColorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the container background, such as `common_bg_color`. The host resolves it for the **current client platform, theme, and tenant**, and it has **higher priority than `backgroundColor`**. This is the component's only way to make its background follow dark mode; `backgroundColor` accepts a single color value and does not change with the theme. If the host cannot resolve the token, it is treated as omitted and evaluation continues with `backgroundColor` without reporting an error."
         },
         "fallbackMarkdown": {
@@ -620,11 +670,21 @@
           "description": "The ID of the child component. Use a 'Text' component for a labeled button. Only use an 'Icon' if the requirements explicitly ask for an icon-only button."
         },
         "variant": {
-          "type": "string",
-          "enum": [
-            "default",
-            "primary",
-            "borderless"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "default",
+                "primary",
+                "borderless"
+              ]
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+            }
           ],
           "description": "Button style hint; omitted means `default`. `primary` marks the main action, and `borderless` removes the background and border. When disabled is true, disabled colors take precedence."
         },
@@ -637,8 +697,8 @@
           "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
         },
         "disabled": {
-          "type": "boolean",
-          "description": "Whether the button is disabled; omitted means `false`. The current implementation uses disabled colors and attaches no click action when true; the button and its label remain visible."
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
+          "description": "Whether the button is disabled (literal boolean, DataBinding, or boolean expression); omitted means `false`. Dynamic expressions are re-evaluated against the latest local input at tap time and fail closed (treated as disabled) if evaluation fails or yields a non-boolean."
         },
         "fallbackMarkdown": {
           "type": "string",

@@ -346,6 +346,69 @@
                 "type",
                 "data"
               ]
+            },
+            {
+              "type": "object",
+              "x-aicard-variant": "pure-series",
+              "description": "Series-based chart options. Presentation properties are preserved; full-card validation resolves bindings and checks renderer capabilities, data semantics, and safety. This is not a preset-specific ECharts schema.",
+              "properties": {
+                "series": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 32,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 2000
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "data"
+                    ],
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "required": [
+                "series"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "data"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "config"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "dataset"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "encode"
+                    ]
+                  }
+                ]
+              },
+              "additionalProperties": true
             }
           ],
           "description": "Chart data binding or real chart data object."
@@ -391,10 +454,20 @@
           "description": "Public component type identifier."
         },
         "variant": {
-          "type": "string",
-          "enum": [
-            "bar",
-            "block"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "bar",
+                "block"
+              ]
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "./common-types-basic.json#/$defs/FunctionCall"
+            }
           ],
           "description": "bar is for a continuous progress bar; block is for a compact block-style progress. The renderer displays continuous or block progress according to this mode. Omitted means `bar`."
         },
@@ -416,15 +489,15 @@
           "description": "Only effective in bar mode; the position of the percentage text is relative to the track, default `end` (right side of the track, spacing 12px). `start` places it on the left side, `inside` overlays it within the filled segment without taking additional horizontal space."
         },
         "colorToken": {
-          "$ref": "./common-types-visual.json#/$defs/ColorToken",
+          "$ref": "./common-types-extended.json#/$defs/DynamicColorToken",
           "description": "Only the 57 IDs in the common `ColorToken` enum are allowed. A DDesign token name for the progress-bar fill, with **the highest color-resolution priority**. When resolved, `customLightColor`, `customDarkColor`, and `color` are ignored. The host resolves it for the current client platform and theme through the same mechanism as `Text.colorToken`. If the host cannot resolve the token, evaluation falls back to the subsequent color sources."
         },
         "customLightColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Light-theme color shared by both modes. Supports `#RRGGBB` and `#AARRGGBB`."
         },
         "customDarkColor": {
-          "type": "string",
+          "$ref": "./common-types-basic.json#/$defs/DynamicString",
           "description": "Dark-theme color shared by both modes; `customLightColor` must also be provided. The renderer selects and sends the light or dark value for the current theme. A theme change takes effect after the card's next refresh."
         },
         "rounded": {

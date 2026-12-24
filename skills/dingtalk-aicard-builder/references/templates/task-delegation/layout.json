@@ -1,0 +1,1164 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "body",
+        "component": "Column",
+        "children": [
+          {
+            "key": "title",
+            "component": "Text",
+            "text": {
+              "path": "/delegation/title"
+            },
+            "maxLine": 100,
+            "bold": true,
+            "sizeToken": "common_h1_text_style__font_size",
+            "colorToken": "common_level1_base_color"
+          },
+          {
+            "key": "subtitle",
+            "component": "Text",
+            "text": {
+              "path": "/delegation/subtitle"
+            },
+            "maxLine": 100,
+            "bold": false,
+            "sizeToken": "common_body_text_style__font_size",
+            "colorToken": "common_level1_base_color"
+          },
+          {
+            "key": "coordination-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "coordination-title",
+                "component": "Text",
+                "text": {
+                  "path": "/delegation/coordinationTitle"
+                },
+                "maxLine": 100,
+                "bold": true,
+                "sizeToken": "common_h2_text_style__font_size",
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "coordination-items",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "coordination-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "coordination-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/coordination"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/coordination/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/coordination"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "coordination-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/coordination/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [
+                          0
+                        ],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "coordination-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "coordination-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/coordination/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "communication-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "communication-title",
+                "component": "Text",
+                "text": {
+                  "path": "/delegation/communicationTitle"
+                },
+                "maxLine": 100,
+                "bold": true,
+                "sizeToken": "common_h2_text_style__font_size",
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "communication-items",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "communication1-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "communication1-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/communication1"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/communication1/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/communication1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "communication1-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication1/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "communication1-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "communication1-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication1/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "communication2-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "communication2-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/communication2"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/communication2/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/communication2"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "communication2-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication2/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "communication2-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "communication2-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication2/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "communication3-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "communication3-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/communication3"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/communication3/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/communication3"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "communication3-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication3/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [
+                          0
+                        ],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "communication3-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "communication3-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication3/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "communication4-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "communication4-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/communication4"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/communication4/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/communication4"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "communication4-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication4/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "communication4-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "communication4-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication4/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "communication5-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "communication5-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/communication5"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/communication5/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/communication5"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "communication5-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication5/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "communication5-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "communication5-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/communication5/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "preparation-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "preparation-title",
+                "component": "Text",
+                "text": {
+                  "path": "/delegation/preparationTitle"
+                },
+                "maxLine": 100,
+                "bold": true,
+                "sizeToken": "common_h2_text_style__font_size",
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "preparation-items",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "preparation1-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "preparation1-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/preparation1"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/preparation1/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/preparation1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "preparation1-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/preparation1/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [
+                          0
+                        ],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "preparation1-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "preparation1-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/preparation1/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "preparation2-row",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "preparation2-input",
+                        "component": "CheckboxListMulti",
+                        "value": {
+                          "path": "/form/preparation2"
+                        },
+                        "visible": {
+                          "path": "/ui/canOperate"
+                        },
+                        "action": {
+                          "event": {
+                            "name": "task_delegation_select",
+                            "context": {
+                              "businessId": {
+                                "path": "/identity/businessId"
+                              },
+                              "requestId": {
+                                "path": "/delegation/requestId"
+                              },
+                              "taskId": {
+                                "path": "/delegation/tasks/preparation2/id"
+                              },
+                              "selected": {
+                                "call": "required",
+                                "args": {
+                                  "value": {
+                                    "path": "/form/preparation2"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "componentId": {
+                            "key": "preparation2-option-label",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/preparation2/label"
+                            },
+                            "maxLine": 100,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          },
+                          "path": "/ui/taskRow"
+                        },
+                        "selectedIndexes": [],
+                        "contentCheckable": true,
+                        "size": "middle"
+                      },
+                      {
+                        "key": "preparation2-readonly-row",
+                        "component": "Column",
+                        "gap": 0,
+                        "align": "stretch",
+                        "padding": 12,
+                        "cornerRadius": 12,
+                        "backgroundColorToken": "common_fg_z1_color",
+                        "borderColorToken": "common_line_light_color",
+                        "borderWidth": 1,
+                        "children": [
+                          {
+                            "key": "preparation2-readonly",
+                            "component": "Text",
+                            "text": {
+                              "path": "/delegation/tasks/preparation2/label"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "visible": {
+                              "call": "not",
+                              "args": {
+                                "value": {
+                                  "path": "/ui/canOperate"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "visible": {
+                          "call": "not",
+                          "args": {
+                            "value": {
+                              "path": "/ui/canOperate"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 0,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "footer",
+            "component": "Row",
+            "children": [
+              {
+                "key": "skip",
+                "component": "Button",
+                "child": {
+                  "key": "skip-label",
+                  "component": "Text",
+                  "text": "暂时不用",
+                  "maxLine": 10,
+                  "colorToken": "common_level1_base_color"
+                },
+                "variant": "default",
+                "weight": 1,
+                "visible": {
+                  "path": "/ui/canOperate"
+                },
+                "action": {
+                  "event": {
+                    "name": "task_delegation_skip",
+                    "context": {
+                      "businessId": {
+                        "path": "/identity/businessId"
+                      },
+                      "requestId": {
+                        "path": "/delegation/requestId"
+                      },
+                      "form": {
+                        "coordination": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/coordination"
+                            }
+                          }
+                        },
+                        "communication1": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication1"
+                            }
+                          }
+                        },
+                        "communication2": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication2"
+                            }
+                          }
+                        },
+                        "communication3": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication3"
+                            }
+                          }
+                        },
+                        "communication4": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication4"
+                            }
+                          }
+                        },
+                        "communication5": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication5"
+                            }
+                          }
+                        },
+                        "preparation1": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/preparation1"
+                            }
+                          }
+                        },
+                        "preparation2": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/preparation2"
+                            }
+                          }
+                        }
+                      },
+                      "delegation": {
+                        "path": "/delegation"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "key": "submit",
+                "component": "Button",
+                "child": {
+                  "key": "submit-label",
+                  "component": "Text",
+                  "text": "交给你办",
+                  "maxLine": 10,
+                  "colorToken": "common_link_color"
+                },
+                "variant": "default",
+                "weight": 1,
+                "visible": {
+                  "path": "/ui/canOperate"
+                },
+                "action": {
+                  "event": {
+                    "name": "task_delegation_submit",
+                    "context": {
+                      "businessId": {
+                        "path": "/identity/businessId"
+                      },
+                      "requestId": {
+                        "path": "/delegation/requestId"
+                      },
+                      "form": {
+                        "coordination": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/coordination"
+                            }
+                          }
+                        },
+                        "communication1": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication1"
+                            }
+                          }
+                        },
+                        "communication2": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication2"
+                            }
+                          }
+                        },
+                        "communication3": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication3"
+                            }
+                          }
+                        },
+                        "communication4": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication4"
+                            }
+                          }
+                        },
+                        "communication5": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/communication5"
+                            }
+                          }
+                        },
+                        "preparation1": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/preparation1"
+                            }
+                          }
+                        },
+                        "preparation2": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/form/preparation2"
+                            }
+                          }
+                        }
+                      },
+                      "delegation": {
+                        "path": "/delegation"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "gap": 10,
+            "align": "center",
+            "padding": 0,
+            "visible": {
+              "path": "/ui/canOperate"
+            }
+          },
+          {
+            "key": "status",
+            "component": "Text",
+            "text": {
+              "path": "/delegation/message"
+            },
+            "maxLine": 100,
+            "bold": false,
+            "sizeToken": "common_body_text_style__font_size",
+            "colorToken": "common_level2_base_color",
+            "visible": {
+              "call": "ne",
+              "args": {
+                "a": {
+                  "path": "/delegation/message"
+                },
+                "b": ""
+              }
+            }
+          }
+        ],
+        "gap": 16,
+        "align": "stretch",
+        "padding": 12
+      }
+    ],
+    "gap": 0,
+    "align": "stretch",
+    "padding": 0
+  }
+}

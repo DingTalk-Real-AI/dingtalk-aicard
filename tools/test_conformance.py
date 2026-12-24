@@ -9,6 +9,7 @@ from unittest.mock import patch
 import copy
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import sys
@@ -21,6 +22,12 @@ ERROR = {'code': 'schema.unknown_property', 'severity': 'error', 'pointer': '/bo
 
 
 class ConformanceTests(unittest.TestCase):
+    def test_markdown_fixture_uses_synthetic_mentions(self):
+        fixture = ROOT / 'shared/fixtures/valid/markdown.json'
+        messages = json.loads(fixture.read_bytes())
+        text = messages[1]['updateDataModel']['value']['data']['markdown']['content']
+        self.assertEqual(['example-user-alice', 'all'], re.findall(r'atId="([^"]+)"', text))
+
     def expectation(self):
         return {'valid': False, 'diagnostics': [{k: ERROR[k] for k in ('code', 'severity', 'pointer')}]}
 

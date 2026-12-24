@@ -1,0 +1,34 @@
+{
+  "meeting": {
+    "requestId": "demo-meeting-invitation",
+    "recipient": {
+      "openDingTalkId": "demo-attendee-1",
+      "displayName": "林小夏"
+    },
+    "introduction": "我来帮你约一下和客户沟通试点方案的会议。主题已帮你预填好，请补充参会人并确认会议安排：",
+    "topics": [
+      {
+        "id": "pilot",
+        "label": "示例科技 · 协同办公试点方案沟通"
+      },
+      {
+        "id": "scope",
+        "label": "示例科技 · 试点需求与实施范围确认"
+      }
+    ],
+    "attendeeSummary": "尚未选择参会人",
+    "missingAttendeeHint": "请根据会议需要添加参会人"
+  },
+  "form": {
+    "topic": [
+      "pilot"
+    ],
+    "customTopic": "",
+    "attendees": [],
+    "meetingModes": [
+      "online"
+    ],
+    "location": "",
+    "agenda": "1. 确认首批试点的部门、人数和使用场景\n2. 对齐通讯录同步、权限管理的接入要求\n3. 讨论试点排期，明确双方负责人和下一步安排"
+  }
+}

@@ -40,7 +40,7 @@
           "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether to disable, default is `false`. When set to `true`, **input events are not triggered** (clicking no longer opens the input panel), **and the text is grayed out** (use the disabled color if there is a value; if there is no value, it is already placeholder gray)."
         },
         "fallbackMarkdown": {
@@ -127,7 +127,7 @@
           "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether to disable, default is `false`. When set to `true`, **click events are not triggered** (the selection panel will no longer open / options cannot be switched), **and the text, selected mark, and selected background color all switch to the disabled state**."
         },
         "fallbackMarkdown": {
@@ -204,7 +204,7 @@
           "description": "Whether the switch is selected. Omitted means false, initially off."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether the switch is disabled; default `false`. When `true`, the renderer sends `enabled=0`; the native client switch **cannot be toggled and is dimmed using the system style**."
         },
         "size": {
@@ -331,7 +331,7 @@
           "description": "Placeholder text."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether to disable, default is `false`. When it is `true`, **input events are not triggered** (clicking no longer opens the numeric input panel), **and the text is grayed out**. Implemented with the same form row as `TextField`."
         },
         "action": {
@@ -477,7 +477,7 @@
           "description": "Input variant for each row; default `shortText`. `longText` renders a multiline text area, while other values use `shortText`. ⚠️ The `inline` and `dialog` values documented previously **were never implemented** and silently render as `shortText`."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether the list is disabled; default `false`. When `true`, **no input events are attached, the Add control and per-row delete buttons are not rendered, and the text and label are dimmed**. The row count remains fixed at the number initially sent by the server."
         },
         "action": {
@@ -552,7 +552,7 @@
           "description": "Option-row size; default `middle`."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether the control is disabled; default `false`. When `true`, **do not attach click events** (an attached handler still responds to clicks while the state stays unchanged, which is more confusing than being unclickable); **whether it is greyed out is decided by the renderer's checkbox**."
         },
         "contentCheckable": {
@@ -630,6 +630,12 @@
           "type": "boolean",
           "description": "Whether image clicks can open a preview; omitted means true. Only loadable URLs participate in preview. Setting false disables image preview, not selection."
         },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "Optional fixed column count (literal integer 1-5 only; bindings and expressions are not supported and fall back to adaptive columns)."
+        },
         "weight": {
           "type": "number",
           "description": "Flex layout weight (used to allocate space proportionally)."
@@ -674,7 +680,7 @@
           "description": "The DataBinding of the selected user. DingTalk currently retains the original result form of the host selector: a successful single selection writes back the user object, a successful multiple selection writes back an array of user objects, and clearing multiple selections writes back an empty array."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether to disable, default is `false`. When it is `true`, **do not trigger the click event** (no longer open the selection panel), **and the plus icon on the right is grayed out**."
         },
         "action": {
@@ -728,7 +734,7 @@
           "description": "DataBinding for selected conversations. DingTalk currently preserves the host picker's original result shape: successful single selection may write back a conversation object or a single-element object array; successful multiple selection writes back an array of conversation objects; confirming an empty selection writes back an empty array."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether the picker is disabled; default `false`. When `true`, **no click event is attached**, the conversation picker no longer opens, and **the plus icon on the right is dimmed**."
         },
         "action": {
@@ -770,7 +776,7 @@
           "description": "DataBinding for the upload result, an array of image URLs. The initial value sent by the server renders the uploaded-file rows. After upload or deletion, the latest URL array remains in client-local state and is merged into the DataModel through this path **on submission**, allowing the same card's submit-button `context` to read the images actually uploaded by the user. A literal array is also allowed; in that case there is no write-back target, but file rows still reflect local upload results."
         },
         "disabled": {
-          "type": "boolean",
+          "$ref": "./common-types-basic.json#/$defs/DynamicBoolean",
           "description": "Whether upload is disabled; default `false`. When `true`, the renderer uses the **disabled style**, does not respond to upload actions, and omits delete buttons from uploaded-file rows."
         },
         "requiresAuth": {

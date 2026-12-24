@@ -1,0 +1,778 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "frame",
+        "component": "Column",
+        "children": [
+          {
+            "key": "body",
+            "component": "Column",
+            "children": [
+              {
+                "key": "title",
+                "component": "Text",
+                "text": {
+                  "path": "/company/name"
+                },
+                "maxLine": 30,
+                "sizeToken": "common_h2_text_style__font_size",
+                "bold": true,
+                "colorToken": "common_level1_base_color"
+              },
+              {
+                "key": "summary-card",
+                "component": "Card",
+                "child": {
+                  "key": "summary-card-content",
+                  "component": "Column",
+                  "children": [
+                    {
+                      "key": "summary-heading",
+                      "component": "Row",
+                      "children": [
+                        {
+                          "key": "summary-title",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "summary-title-icon",
+                              "component": "Text",
+                              "text": "📝",
+                              "variant": "body",
+                              "bold": false,
+                              "maxLine": 1,
+                              "sizeToken": "common_h4_text_style__font_size"
+                            },
+                            {
+                              "key": "summary-title-label",
+                              "component": "Text",
+                              "text": "综合结论",
+                              "maxLine": 30,
+                              "bold": false,
+                              "weight": 1,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_h4_text_style__font_size"
+                            }
+                          ],
+                          "gap": 4,
+                          "align": "center",
+                          "weight": 1
+                        },
+                        {
+                          "key": "risk-tag",
+                          "component": "Tag",
+                          "text": {
+                            "path": "/report/risk"
+                          },
+                          "theme": "black",
+                          "variant": "hollow"
+                        }
+                      ],
+                      "gap": 8,
+                      "align": "center"
+                    },
+                    {
+                      "key": "summary",
+                      "component": "Markdown",
+                      "content": {
+                        "path": "/report/summary"
+                      }
+                    }
+                  ],
+                  "gap": 8,
+                  "align": "stretch"
+                },
+                "padding": 10,
+                "cornerRadius": 10,
+                "borderWidth": 1,
+                "backgroundColorToken": "extended_yellow0_color",
+                "borderColorToken": "common_line_light_color",
+                "backgroundColor": "#1FFF9200"
+              },
+              {
+                "key": "company-card",
+                "component": "Card",
+                "child": {
+                  "key": "company-card-content",
+                  "component": "Column",
+                  "children": [
+                    {
+                      "key": "facts-title",
+                      "component": "Row",
+                      "children": [
+                        {
+                          "key": "facts-title-icon",
+                          "component": "Text",
+                          "text": "🪪",
+                          "variant": "body",
+                          "bold": false,
+                          "maxLine": 1,
+                          "sizeToken": "common_h4_text_style__font_size"
+                        },
+                        {
+                          "key": "facts-title-label",
+                          "component": "Text",
+                          "text": "工商信息",
+                          "maxLine": 30,
+                          "bold": true,
+                          "weight": 1,
+                          "colorToken": "common_level1_base_color",
+                          "sizeToken": "common_h4_text_style__font_size"
+                        }
+                      ],
+                      "gap": 4,
+                      "align": "center"
+                    },
+                    {
+                      "key": "company-facts",
+                      "component": "Column",
+                      "children": [
+                        {
+                          "key": "company-facts-0",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-0-label",
+                              "component": "Text",
+                              "text": "社会信用代码",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-0-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/registration"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-1",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-1-label",
+                              "component": "Text",
+                              "text": "法定代表人",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-1-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/representative"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-2",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-2-label",
+                              "component": "Text",
+                              "text": "成立日期",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-2-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/founded"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-3",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-3-label",
+                              "component": "Text",
+                              "text": "经营状态",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-3-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/state"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "theme_primary_press_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-4",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-4-label",
+                              "component": "Text",
+                              "text": "注册资本",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-4-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/capital"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-5",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-5-label",
+                              "component": "Text",
+                              "text": "注册地址",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-5-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/address"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-6",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-6-label",
+                              "component": "Text",
+                              "text": "所属行业",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-6-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/industry"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        },
+                        {
+                          "key": "company-facts-7",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "company-facts-7-label",
+                              "component": "Text",
+                              "text": "参保人数",
+                              "maxLine": 30,
+                              "weight": 7,
+                              "colorToken": "common_level2_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "company-facts-7-value",
+                              "component": "Text",
+                              "text": {
+                                "path": "/company/employees"
+                              },
+                              "maxLine": 30,
+                              "weight": 18,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            }
+                          ],
+                          "gap": 6,
+                          "align": "center"
+                        }
+                      ],
+                      "gap": 6,
+                      "align": "stretch"
+                    }
+                  ],
+                  "gap": 8,
+                  "align": "stretch"
+                },
+                "padding": 12,
+                "cornerRadius": 10,
+                "borderWidth": 1,
+                "backgroundColorToken": "common_fg_z1_color",
+                "borderColorToken": "common_line_light_color"
+              },
+              {
+                "key": "risk-card",
+                "component": "Card",
+                "child": {
+                  "key": "risk-card-content",
+                  "component": "Column",
+                  "children": [
+                    {
+                      "key": "risk-title",
+                      "component": "Row",
+                      "children": [
+                        {
+                          "key": "risk-title-icon",
+                          "component": "Text",
+                          "text": "⚠️",
+                          "variant": "body",
+                          "bold": false,
+                          "maxLine": 1,
+                          "sizeToken": "common_h4_text_style__font_size"
+                        },
+                        {
+                          "key": "risk-title-label",
+                          "component": "Text",
+                          "text": "企业风险",
+                          "maxLine": 30,
+                          "bold": true,
+                          "weight": 1,
+                          "colorToken": "common_level1_base_color",
+                          "sizeToken": "common_h4_text_style__font_size"
+                        }
+                      ],
+                      "gap": 4,
+                      "align": "center"
+                    },
+                    {
+                      "key": "risk-callout",
+                      "component": "Card",
+                      "child": {
+                        "key": "risk-callout-content",
+                        "component": "Column",
+                        "children": [
+                          {
+                            "key": "risk-detail",
+                            "component": "Row",
+                            "children": [
+                              {
+                                "key": "risk-detail-icon",
+                                "component": "Text",
+                                "text": "❗",
+                                "variant": "body",
+                                "bold": false,
+                                "maxLine": 1
+                              },
+                              {
+                                "key": "risk-detail-label",
+                                "component": "Text",
+                                "text": {
+                                  "path": "/report/riskDetail"
+                                },
+                                "maxLine": 30,
+                                "weight": 1,
+                                "colorToken": "common_level1_base_color",
+                                "sizeToken": "common_action_text_style__font_size"
+                              }
+                            ],
+                            "gap": 4,
+                            "align": "start"
+                          }
+                        ],
+                        "gap": 8,
+                        "align": "stretch"
+                      },
+                      "padding": 10,
+                      "cornerRadius": 10,
+                      "borderWidth": 1,
+                      "backgroundColorToken": "extended_yellow0_color",
+                      "borderColorToken": "common_line_light_color",
+                      "backgroundColor": "#1FFF9200"
+                    },
+                    {
+                      "key": "risk-details-group",
+                      "component": "Column",
+                      "children": [
+                        {
+                          "key": "findings-section",
+                          "component": "Column",
+                          "children": [
+                            {
+                              "key": "findings-title",
+                              "component": "Text",
+                              "text": "风险明细",
+                              "maxLine": 30,
+                              "bold": true,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "findings",
+                              "component": "Column",
+                              "children": {
+                                "componentId": {
+                                  "key": "findings-item",
+                                  "component": "Row",
+                                  "children": [
+                                    {
+                                      "key": "findings-bullet",
+                                      "component": "Text",
+                                      "text": "•",
+                                      "sizeToken": "common_action_text_style__font_size",
+                                      "colorToken": "theme_primary_press_color",
+                                      "maxLine": 1
+                                    },
+                                    {
+                                      "key": "findings-text",
+                                      "component": "Text",
+                                      "text": {
+                                        "path": "text"
+                                      },
+                                      "sizeToken": "common_action_text_style__font_size",
+                                      "colorToken": "common_level1_base_color",
+                                      "maxLine": 30,
+                                      "weight": 1
+                                    }
+                                  ],
+                                  "gap": 12,
+                                  "align": "start"
+                                },
+                                "path": "/report/findings"
+                              },
+                              "gap": 8,
+                              "align": "stretch"
+                            }
+                          ],
+                          "gap": 8,
+                          "align": "stretch"
+                        },
+                        {
+                          "key": "background-section",
+                          "component": "Column",
+                          "children": [
+                            {
+                              "key": "background-title",
+                              "component": "Text",
+                              "text": "补充信息",
+                              "maxLine": 30,
+                              "bold": true,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_action_text_style__font_size"
+                            },
+                            {
+                              "key": "background",
+                              "component": "Column",
+                              "children": {
+                                "componentId": {
+                                  "key": "background-item",
+                                  "component": "Row",
+                                  "children": [
+                                    {
+                                      "key": "background-bullet",
+                                      "component": "Text",
+                                      "text": "•",
+                                      "sizeToken": "common_action_text_style__font_size",
+                                      "colorToken": "theme_primary_press_color",
+                                      "maxLine": 1
+                                    },
+                                    {
+                                      "key": "background-text",
+                                      "component": "Text",
+                                      "text": {
+                                        "path": "text"
+                                      },
+                                      "sizeToken": "common_action_text_style__font_size",
+                                      "colorToken": "common_level1_base_color",
+                                      "maxLine": 30,
+                                      "weight": 1
+                                    }
+                                  ],
+                                  "gap": 12,
+                                  "align": "start"
+                                },
+                                "path": "/report/background"
+                              },
+                              "gap": 8,
+                              "align": "stretch"
+                            }
+                          ],
+                          "gap": 8,
+                          "align": "stretch"
+                        }
+                      ],
+                      "gap": 16,
+                      "align": "stretch"
+                    }
+                  ],
+                  "gap": 8,
+                  "align": "stretch"
+                },
+                "padding": 12,
+                "cornerRadius": 10,
+                "borderWidth": 1,
+                "backgroundColorToken": "common_fg_z1_color",
+                "borderColorToken": "common_line_light_color"
+              },
+              {
+                "key": "transactions-card",
+                "component": "Card",
+                "child": {
+                  "key": "transactions-card-content",
+                  "component": "Column",
+                  "children": [
+                    {
+                      "key": "transactions-section",
+                      "component": "Row",
+                      "children": [
+                        {
+                          "key": "transactions-section-icon",
+                          "component": "Text",
+                          "text": "🤝",
+                          "variant": "body",
+                          "bold": false,
+                          "maxLine": 1,
+                          "sizeToken": "common_h4_text_style__font_size"
+                        },
+                        {
+                          "key": "transactions-section-label",
+                          "component": "Text",
+                          "text": "历史成交",
+                          "maxLine": 30,
+                          "bold": false,
+                          "weight": 1,
+                          "colorToken": "common_level1_base_color",
+                          "sizeToken": "common_h4_text_style__font_size"
+                        }
+                      ],
+                      "gap": 4,
+                      "align": "center"
+                    },
+                    {
+                      "key": "transactions-title",
+                      "component": "Text",
+                      "text": {
+                        "path": "/report/transactionsTitle"
+                      },
+                      "maxLine": 30,
+                      "colorToken": "common_level1_base_color",
+                      "sizeToken": "common_action_text_style__font_size"
+                    },
+                    {
+                      "key": "transactions",
+                      "component": "Table",
+                      "data": {
+                        "path": "/report/table"
+                      }
+                    }
+                  ],
+                  "gap": 8,
+                  "align": "stretch"
+                },
+                "padding": 12,
+                "cornerRadius": 10,
+                "borderWidth": 1,
+                "backgroundColorToken": "common_fg_z1_color",
+                "borderColorToken": "common_line_light_color"
+              },
+              {
+                "key": "attachment-card",
+                "component": "Card",
+                "child": {
+                  "key": "attachment",
+                  "component": "Row",
+                  "children": [
+                    {
+                      "key": "attachment-file-icon",
+                      "component": "Image",
+                      "url": "https://g.alicdn.com/dingding/card_a2ui/0.3.1/img/ding-file-icons/markdown_light.BlEB_2F.png",
+                      "darkUrl": "https://g.alicdn.com/dingding/card_a2ui/0.3.1/img/ding-file-icons/markdown_dark.JXjoMuz.png",
+                      "variant": "avatar",
+                      "fit": "contain",
+                      "cornerRadius": 0,
+                      "previewEnabled": false
+                    },
+                    {
+                      "key": "attachment-details",
+                      "component": "Column",
+                      "children": [
+                        {
+                          "key": "attachment-name",
+                          "component": "Text",
+                          "text": {
+                            "path": "/attachment/fileName"
+                          },
+                          "maxLine": 1,
+                          "bold": true,
+                          "colorToken": "common_level1_base_color",
+                          "variant": "body",
+                          "sizeToken": "common_action_text_style__font_size"
+                        },
+                        {
+                          "key": "attachment-description",
+                          "component": "Text",
+                          "text": {
+                            "path": "/attachment/description"
+                          },
+                          "maxLine": 1,
+                          "variant": "caption",
+                          "colorToken": "common_level2_base_color",
+                          "sizeToken": "common_footnote_text_style__font_size"
+                        }
+                      ],
+                      "gap": 2,
+                      "align": "stretch",
+                      "weight": 1
+                    },
+                    {
+                      "key": "attachment-preview",
+                      "component": "Row",
+                      "children": [
+                        {
+                          "key": "attachment-preview-icon",
+                          "component": "Text",
+                          "text": "",
+                          "icon": {
+                            "name": "Visibility_L_outlined"
+                          },
+                          "colorToken": "common_level2_base_color"
+                        }
+                      ],
+                      "gap": 0,
+                      "align": "center",
+                      "action": {
+                        "event": {
+                          "name": "company_investigation_preview_attachment",
+                          "context": {
+                            "fileName": {
+                              "path": "/attachment/fileName"
+                            },
+                            "url": {
+                              "path": "/attachment/url"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "key": "attachment-download",
+                      "component": "Row",
+                      "children": [
+                        {
+                          "key": "attachment-download-icon",
+                          "component": "Icon",
+                          "name": "DownloadAndSave_L_outlined",
+                          "colorToken": "common_level2_base_color"
+                        }
+                      ],
+                      "gap": 0,
+                      "align": "center",
+                      "action": {
+                        "event": {
+                          "name": "company_investigation_download_attachment",
+                          "context": {
+                            "fileName": {
+                              "path": "/attachment/fileName"
+                            },
+                            "url": {
+                              "path": "/attachment/url"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "gap": 12,
+                  "align": "center"
+                },
+                "padding": 12,
+                "cornerRadius": 10,
+                "borderWidth": 1,
+                "borderColorToken": "common_line_light_color",
+                "backgroundColor": "#00000000"
+              },
+              {
+                "key": "source",
+                "component": "Markdown",
+                "content": {
+                  "call": "formatString",
+                  "args": {
+                    "value": "> 📊${/report/source}"
+                  }
+                }
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 12
+          }
+        ],
+        "gap": 0,
+        "align": "stretch",
+        "padding": 0,
+        "cornerRadius": 12
+      }
+    ],
+    "gap": 0,
+    "align": "stretch",
+    "padding": 0
+  }
+}

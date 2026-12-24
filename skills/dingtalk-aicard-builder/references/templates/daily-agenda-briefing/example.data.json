@@ -1,0 +1,160 @@
+{
+  "identity": {
+    "businessId": "demo-daily-agenda-briefing"
+  },
+  "briefing": {
+    "id": "demo-briefing-20261014",
+    "title": "📝 晨间早报（2026-10-14）",
+    "summary": "最重要的一件事：**14:00 前完成 v1.2 发布验收。** 已准备好评审资料，有 1 处时间冲突需要你决定。",
+    "sourceNote": "合成演示数据，不读取真实聊天、日历或审批。"
+  },
+  "counts": {
+    "agenda": "日程 4",
+    "approval": "审批 2",
+    "todo": "待办 3"
+  },
+  "view": {
+    "showFocus": false,
+    "showPreparations": false,
+    "showFooter": false,
+    "attentionHeading": "重点关注",
+    "textProfile": "mobile",
+    "selectedSection": "agenda",
+    "layoutMode": "overview"
+  },
+  "timeline": {
+    "start": "09:00",
+    "end": "21:00",
+    "segments": [
+      {
+        "state": "busy"
+      },
+      {
+        "state": "busy"
+      },
+      {
+        "state": "busy"
+      },
+      {
+        "state": "free"
+      },
+      {
+        "state": "free"
+      },
+      {
+        "state": "conflict"
+      },
+      {
+        "state": "conflict"
+      },
+      {
+        "state": "free"
+      },
+      {
+        "state": "free"
+      },
+      {
+        "state": "free"
+      },
+      {
+        "state": "free"
+      },
+      {
+        "state": "free"
+      }
+    ]
+  },
+  "agenda": [
+    {
+      "id": "event-0900",
+      "notice": "带草稿，先确认方案风险",
+      "tone": "info",
+      "title": "示例项目联合验收",
+      "time": "09:00–10:00",
+      "location": "会议室 B-02",
+      "canRespond": false
+    },
+    {
+      "id": "event-1000",
+      "notice": "重点汇报，会前资料已备好",
+      "tone": "info",
+      "title": "示例项目联合验收",
+      "time": "10:00–12:00",
+      "location": "会议室 B-02",
+      "canRespond": false
+    },
+    {
+      "id": "event-1400",
+      "notice": "未响应，1个日程冲突",
+      "tone": "warning",
+      "title": "示例项目联合验收",
+      "time": "14:00–16:00",
+      "location": "会议室 B-02",
+      "canRespond": true
+    },
+    {
+      "id": "event-1400-secondary",
+      "notice": "未响应，1个日程冲突",
+      "tone": "warning",
+      "title": "示例项目联合验收",
+      "time": "14:00–16:00",
+      "location": "会议室 B-02",
+      "canRespond": true
+    }
+  ],
+  "approvals": [
+    {
+      "id": "approval-travel",
+      "title": "用户甲：出差报销1000元",
+      "notice": "建议批准",
+      "tone": "info",
+      "details": "报销金额、出差行程和票据匹配，费用标准符合公司规定",
+      "canOperate": true
+    },
+    {
+      "id": "approval-discount",
+      "title": "用户乙：申请客户折扣 7折",
+      "notice": "待确认",
+      "tone": "warning",
+      "details": "低于公司8折常规底线，超出自动处理范围",
+      "canOperate": true
+    }
+  ],
+  "todos": [
+    {
+      "id": "demo-todo-review",
+      "title": "核对演示项目验收清单",
+      "details": "今天 11:30 前 · 示例项目",
+      "statusText": "待处理"
+    },
+    {
+      "id": "demo-todo-draft",
+      "title": "整理演示汇报材料",
+      "details": "今天 13:00 前 · 示例工作组",
+      "statusText": "进行中"
+    },
+    {
+      "id": "demo-todo-plan",
+      "title": "确认下周演示安排",
+      "details": "今天 17:00 前 · 示例工作组",
+      "statusText": "待处理"
+    }
+  ],
+  "focus": [],
+  "preparations": [],
+  "attention": [
+    {
+      "id": "attention-agent",
+      "number": "1.",
+      "text": "方案改跑示例助手 —— 用户乙反馈风险偏高，接入边界还没核实"
+    },
+    {
+      "id": "attention-api",
+      "number": "2.",
+      "text": "领用、查询接口已上预发 —— 用户丙同步，验收结果仍待确认"
+    }
+  ],
+  "icons": {
+    "location": "Location_L_outlined"
+  }
+}

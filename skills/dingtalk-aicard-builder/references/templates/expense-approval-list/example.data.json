@@ -1,0 +1,56 @@
+{
+  "identity": {
+    "requestId": "demo-approval-briefing"
+  },
+  "recipient": {
+    "id": "demo-approval-recipient",
+    "name": "林小夏"
+  },
+  "summary": "今天有2条待审批需要你确认。",
+  "approvals": {
+    "items": [
+      {
+        "id": "demo-expense-001",
+        "revision": 1,
+        "showRecommendation": true,
+        "showDivider": false,
+        "status": "pending",
+        "resultLabel": "",
+        "applicant": {
+          "id": "demo-applicant-1",
+          "name": "顾宁"
+        },
+        "expense": {
+          "type": "出差",
+          "amount": 1000,
+          "currency": "CNY"
+        },
+        "ai": {
+          "decision": "approve",
+          "reason": "报销金额、出差行程和票据匹配，费用标准符合公司规定"
+        }
+      },
+      {
+        "id": "demo-expense-002",
+        "revision": 1,
+        "showRecommendation": true,
+        "showDivider": true,
+        "status": "pending",
+        "resultLabel": "",
+        "applicant": {
+          "id": "demo-applicant-2",
+          "name": "周言"
+        },
+        "expense": {
+          "type": "餐饮",
+          "amount": 2400,
+          "currency": "CNY"
+        },
+        "ai": {
+          "decision": "reject",
+          "reason": "餐饮费用超出公司标准，且部分支出缺少有效票据，建议退回补充说明"
+        }
+      }
+    ]
+  }
+}

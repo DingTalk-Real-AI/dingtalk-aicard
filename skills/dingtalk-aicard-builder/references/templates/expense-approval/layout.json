@@ -1,0 +1,442 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "intro",
+        "component": "Markdown",
+        "content": {
+          "call": "formatString",
+          "args": {
+            "value": "<a atId=\"${/recipient/id}\">${/recipient/name}</a> ${/summary}"
+          }
+        }
+      },
+      {
+        "key": "tabs",
+        "component": "Tabs",
+        "tabs": [
+          {
+            "title": {
+              "path": "/view/pendingLabel"
+            },
+            "child": {
+              "key": "pending-panel",
+              "component": "Column",
+              "padding": 12,
+              "cornerRadius": 16,
+              "borderWidth": 0.5,
+              "borderColorToken": "common_line_light_color",
+              "backgroundColorToken": "common_fg_z1_color",
+              "children": [
+                {
+                  "key": "pending-list",
+                  "component": "Column",
+                  "children": {
+                    "componentId": {
+                      "key": "pending-item",
+                      "component": "Column",
+                      "children": [
+                        {
+                          "key": "pending-divider",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "pending-divider-line",
+                              "component": "Divider",
+                              "borderWidth": 1,
+                              "borderColorToken": "common_line_light_color",
+                              "axis": "horizontal",
+                              "borderColor": "#1F111F2C",
+                              "weight": 1
+                            }
+                          ],
+                          "gap": 0,
+                          "align": "center",
+                          "visible": {
+                            "path": "showDivider"
+                          }
+                        },
+                        {
+                          "key": "applicant-value",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "pending-title",
+                              "component": "Text",
+                              "text": {
+                                "call": "formatString",
+                                "args": {
+                                  "value": "${applicant/name} ${expense/type}报销${expense/amount}元"
+                                }
+                              },
+                              "maxLine": 20,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_body_text_style__font_size",
+                              "bold": true,
+                              "weight": 1
+                            },
+                            {
+                              "key": "pending-recommendation",
+                              "component": "Text",
+                              "text": {
+                                "call": "cond",
+                                "args": {
+                                  "if": {
+                                    "call": "eq",
+                                    "args": {
+                                      "a": {
+                                        "path": "ai/decision"
+                                      },
+                                      "b": "approve"
+                                    }
+                                  },
+                                  "then": "建议批准",
+                                  "else": {
+                                    "call": "cond",
+                                    "args": {
+                                      "if": {
+                                        "call": "eq",
+                                        "args": {
+                                          "a": {
+                                            "path": "ai/decision"
+                                          },
+                                          "b": "reject"
+                                        }
+                                      },
+                                      "then": "",
+                                      "else": "待核实"
+                                    }
+                                  }
+                                }
+                              },
+                              "sizeToken": "common_footnote_text_style__font_size",
+                              "colorToken": "theme_primary_press_color",
+                              "visible": {
+                                "call": "cond",
+                                "args": {
+                                  "if": {
+                                    "call": "eq",
+                                    "args": {
+                                      "a": {
+                                        "path": "ai/decision"
+                                      },
+                                      "b": "reject"
+                                    }
+                                  },
+                                  "then": false,
+                                  "else": {
+                                    "path": "showRecommendation"
+                                  }
+                                }
+                              },
+                              "maxLine": 1,
+                              "bold": true
+                            }
+                          ],
+                          "gap": 8,
+                          "align": "center"
+                        },
+                        {
+                          "key": "pending-reason",
+                          "component": "Text",
+                          "text": {
+                            "path": "ai/reason"
+                          },
+                          "sizeToken": "common_body_text_style__font_size",
+                          "colorToken": "common_level2_base_color",
+                          "maxLine": 20
+                        },
+                        {
+                          "key": "pending-actions",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "pending-reject",
+                              "component": "Row",
+                              "weight": 1,
+                              "children": [
+                                {
+                                  "key": "pending-reject-label",
+                                  "component": "Text",
+                                  "text": "拒绝",
+                                  "colorToken": "common_level1_base_color",
+                                  "sizeToken": "common_body_text_style__font_size",
+                                  "maxLine": 20
+                                }
+                              ],
+                              "justify": "center",
+                              "align": "center",
+                              "padding": 8,
+                              "cornerRadius": 24,
+                              "backgroundColorToken": "common_bg_color"
+                            },
+                            {
+                              "key": "pending-approve",
+                              "component": "Row",
+                              "weight": 1,
+                              "children": [
+                                {
+                                  "key": "pending-approve-label",
+                                  "component": "Text",
+                                  "text": "批准",
+                                  "colorToken": "theme_primary_press_color",
+                                  "sizeToken": "common_body_text_style__font_size",
+                                  "maxLine": 1
+                                }
+                              ],
+                              "justify": "center",
+                              "align": "center",
+                              "padding": 8,
+                              "cornerRadius": 24,
+                              "backgroundColorToken": "common_bg_color"
+                            }
+                          ],
+                          "gap": 10,
+                          "align": "center",
+                          "visible": {
+                            "call": "eq",
+                            "args": {
+                              "a": {
+                                "path": "status"
+                              },
+                              "b": "pending"
+                            }
+                          }
+                        },
+                        {
+                          "key": "pending-result-row",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "pending-result",
+                              "component": "Row",
+                              "weight": 1,
+                              "children": [
+                                {
+                                  "key": "pending-status",
+                                  "component": "Text",
+                                  "text": {
+                                    "path": "resultLabel"
+                                  },
+                                  "colorToken": "common_level1_base_color",
+                                  "sizeToken": "common_body_text_style__font_size",
+                                  "maxLine": 1
+                                }
+                              ],
+                              "justify": "center",
+                              "align": "center",
+                              "padding": 8,
+                              "cornerRadius": 24,
+                              "backgroundColorToken": "common_bg_color"
+                            }
+                          ],
+                          "gap": 0,
+                          "align": "center",
+                          "visible": {
+                            "call": "ne",
+                            "args": {
+                              "a": {
+                                "path": "status"
+                              },
+                              "b": "pending"
+                            }
+                          }
+                        }
+                      ],
+                      "gap": 16,
+                      "align": "stretch"
+                    },
+                    "path": "/approvals/pending"
+                  },
+                  "gap": 16,
+                  "align": "stretch"
+                }
+              ],
+              "gap": 0,
+              "align": "stretch"
+            }
+          },
+          {
+            "title": {
+              "path": "/view/handledLabel"
+            },
+            "child": {
+              "key": "handled-panel",
+              "component": "Column",
+              "padding": 12,
+              "cornerRadius": 16,
+              "borderWidth": 0.5,
+              "borderColorToken": "common_line_light_color",
+              "backgroundColorToken": "common_fg_z1_color",
+              "children": [
+                {
+                  "key": "handled-list",
+                  "component": "Column",
+                  "children": {
+                    "componentId": {
+                      "key": "handled-item",
+                      "component": "Column",
+                      "children": [
+                        {
+                          "key": "handled-divider",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "handled-divider-line",
+                              "component": "Divider",
+                              "borderWidth": 1,
+                              "borderColorToken": "common_line_light_color",
+                              "axis": "horizontal",
+                              "borderColor": "#1F111F2C",
+                              "weight": 1
+                            }
+                          ],
+                          "gap": 0,
+                          "align": "center",
+                          "visible": {
+                            "path": "showDivider"
+                          }
+                        },
+                        {
+                          "key": "handled-header",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "handled-title",
+                              "component": "Text",
+                              "text": {
+                                "call": "formatString",
+                                "args": {
+                                  "value": "${applicant/name} ${expense/type}报销${expense/amount}元"
+                                }
+                              },
+                              "maxLine": 20,
+                              "colorToken": "common_level1_base_color",
+                              "sizeToken": "common_body_text_style__font_size",
+                              "bold": true,
+                              "weight": 1
+                            },
+                            {
+                              "key": "handled-recommendation",
+                              "component": "Text",
+                              "text": {
+                                "call": "cond",
+                                "args": {
+                                  "if": {
+                                    "call": "eq",
+                                    "args": {
+                                      "a": {
+                                        "path": "ai/decision"
+                                      },
+                                      "b": "approve"
+                                    }
+                                  },
+                                  "then": "建议批准",
+                                  "else": {
+                                    "call": "cond",
+                                    "args": {
+                                      "if": {
+                                        "call": "eq",
+                                        "args": {
+                                          "a": {
+                                            "path": "ai/decision"
+                                          },
+                                          "b": "reject"
+                                        }
+                                      },
+                                      "then": "",
+                                      "else": "待核实"
+                                    }
+                                  }
+                                }
+                              },
+                              "sizeToken": "common_footnote_text_style__font_size",
+                              "colorToken": "theme_primary_press_color",
+                              "visible": {
+                                "call": "cond",
+                                "args": {
+                                  "if": {
+                                    "call": "eq",
+                                    "args": {
+                                      "a": {
+                                        "path": "ai/decision"
+                                      },
+                                      "b": "reject"
+                                    }
+                                  },
+                                  "then": false,
+                                  "else": {
+                                    "path": "showRecommendation"
+                                  }
+                                }
+                              },
+                              "maxLine": 1,
+                              "bold": true
+                            }
+                          ],
+                          "gap": 8,
+                          "align": "center"
+                        },
+                        {
+                          "key": "handled-reason",
+                          "component": "Text",
+                          "text": {
+                            "path": "ai/reason"
+                          },
+                          "sizeToken": "common_body_text_style__font_size",
+                          "colorToken": "common_level2_base_color",
+                          "maxLine": 20
+                        },
+                        {
+                          "key": "handled-result-row",
+                          "component": "Row",
+                          "children": [
+                            {
+                              "key": "handled-result",
+                              "component": "Row",
+                              "weight": 1,
+                              "children": [
+                                {
+                                  "key": "handled-status",
+                                  "component": "Text",
+                                  "text": {
+                                    "path": "resultLabel"
+                                  },
+                                  "colorToken": "common_level1_base_color",
+                                  "sizeToken": "common_body_text_style__font_size"
+                                }
+                              ],
+                              "justify": "center",
+                              "align": "center",
+                              "padding": 8,
+                              "cornerRadius": 24,
+                              "backgroundColorToken": "common_bg_color"
+                            }
+                          ],
+                          "gap": 0,
+                          "align": "center"
+                        }
+                      ],
+                      "gap": 16,
+                      "align": "stretch"
+                    },
+                    "path": "/approvals/handled"
+                  },
+                  "gap": 16,
+                  "align": "stretch"
+                }
+              ],
+              "gap": 0,
+              "align": "stretch"
+            }
+          }
+        ]
+      }
+    ],
+    "gap": 10,
+    "align": "stretch"
+  }
+}

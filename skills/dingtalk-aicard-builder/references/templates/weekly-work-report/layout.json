@@ -1,0 +1,927 @@
+{
+  "schema": "aicard-keyed-layout/v1",
+  "document": {
+    "key": "root",
+    "component": "Column",
+    "children": [
+      {
+        "key": "body",
+        "component": "Column",
+        "children": [
+          {
+            "key": "title",
+            "component": "Markdown",
+            "content": {
+              "call": "formatString",
+              "args": {
+                "value": "# ${/report/title}"
+              }
+            }
+          },
+          {
+            "key": "period",
+            "component": "Text",
+            "text": {
+              "path": "/report/period"
+            },
+            "maxLine": 100,
+            "bold": false,
+            "sizeToken": "common_h2_text_style__font_size",
+            "colorToken": "common_level1_base_color"
+          },
+          {
+            "key": "summary",
+            "component": "Markdown",
+            "content": {
+              "path": "/report/summary"
+            }
+          },
+          {
+            "key": "completed-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "completed-title",
+                "component": "Markdown",
+                "content": {
+                  "call": "formatString",
+                  "args": {
+                    "value": "### ${/report/completedTitle}"
+                  }
+                }
+              },
+              {
+                "key": "completed-list",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "completed-item__0",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "completed-row__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "completed-marker__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/completed/0/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "completed-content__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/completed/0/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "completed-indented-details__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "completed-indent-space__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "completed-details__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/completed/0/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "completed-item__1",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "completed-row__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "completed-marker__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/completed/1/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "completed-content__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/completed/1/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "completed-indented-details__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "completed-indent-space__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "completed-details__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/completed/1/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "completed-item__2",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "completed-row__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "completed-marker__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/completed/2/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "completed-content__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/completed/2/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "completed-indented-details__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "completed-indent-space__2",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "completed-details__2",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "completed-detail-row__2__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "completed-detail-marker__2__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/completed/2/details/0/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "completed-detail-content__2__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/completed/2/details/0/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "start",
+                                "padding": 0
+                              },
+                              {
+                                "key": "completed-detail-row__2__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "completed-detail-marker__2__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/completed/2/details/1/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "completed-detail-content__2__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/completed/2/details/1/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "start",
+                                "padding": 0
+                              },
+                              {
+                                "key": "completed-detail-row__2__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "completed-detail-marker__2__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/completed/2/details/2/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "completed-detail-content__2__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/completed/2/details/2/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "start",
+                                "padding": 0
+                              }
+                            ],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/completed/2/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "planned-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "planned-title",
+                "component": "Markdown",
+                "content": {
+                  "call": "formatString",
+                  "args": {
+                    "value": "### ${/report/plannedTitle}"
+                  }
+                }
+              },
+              {
+                "key": "planned-list",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "planned-item__0",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "planned-row__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "planned-marker__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/planned/0/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "planned-content__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/planned/0/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "planned-indented-details__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "planned-indent-space__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "planned-details__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/planned/0/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "planned-item__1",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "planned-row__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "planned-marker__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/planned/1/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "planned-content__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/planned/1/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "planned-indented-details__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "planned-indent-space__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "planned-details__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/planned/1/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "planned-item__2",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "planned-row__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "planned-marker__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/planned/2/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "planned-content__2",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/planned/2/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "planned-indented-details__2",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "planned-indent-space__2",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "planned-details__2",
+                            "component": "Column",
+                            "children": [
+                              {
+                                "key": "planned-detail-row__2__0",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "planned-detail-marker__2__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/planned/2/details/0/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "planned-detail-content__2__0",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/planned/2/details/0/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "start",
+                                "padding": 0
+                              },
+                              {
+                                "key": "planned-detail-row__2__1",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "planned-detail-marker__2__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/planned/2/details/1/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "planned-detail-content__2__1",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/planned/2/details/1/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "start",
+                                "padding": 0
+                              },
+                              {
+                                "key": "planned-detail-row__2__2",
+                                "component": "Row",
+                                "children": [
+                                  {
+                                    "key": "planned-detail-marker__2__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/planned/2/details/2/marker"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "theme_primary_press_color"
+                                  },
+                                  {
+                                    "key": "planned-detail-content__2__2",
+                                    "component": "Text",
+                                    "text": {
+                                      "path": "/report/planned/2/details/2/content"
+                                    },
+                                    "maxLine": 100,
+                                    "bold": false,
+                                    "sizeToken": "common_body_text_style__font_size",
+                                    "colorToken": "common_level1_base_color",
+                                    "weight": 1
+                                  }
+                                ],
+                                "gap": 12,
+                                "align": "start",
+                                "padding": 0
+                              }
+                            ],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/planned/2/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0
+          },
+          {
+            "key": "risks-section",
+            "component": "Column",
+            "children": [
+              {
+                "key": "risks-title",
+                "component": "Markdown",
+                "content": {
+                  "call": "formatString",
+                  "args": {
+                    "value": "### ${/report/risksTitle}"
+                  }
+                }
+              },
+              {
+                "key": "risks-list",
+                "component": "Column",
+                "children": [
+                  {
+                    "key": "risks-item__0",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "risks-row__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "risks-marker__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/risks/0/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "risks-content__0",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/risks/0/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "risks-indented-details__0",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "risks-indent-space__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "risks-details__0",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/risks/0/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  },
+                  {
+                    "key": "risks-item__1",
+                    "component": "Column",
+                    "children": [
+                      {
+                        "key": "risks-row__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "risks-marker__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/risks/1/marker"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "theme_primary_press_color"
+                          },
+                          {
+                            "key": "risks-content__1",
+                            "component": "Text",
+                            "text": {
+                              "path": "/report/risks/1/content"
+                            },
+                            "maxLine": 100,
+                            "bold": false,
+                            "sizeToken": "common_body_text_style__font_size",
+                            "colorToken": "common_level1_base_color",
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 12,
+                        "align": "start",
+                        "padding": 0
+                      },
+                      {
+                        "key": "risks-indented-details__1",
+                        "component": "Row",
+                        "children": [
+                          {
+                            "key": "risks-indent-space__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 0,
+                            "align": "stretch",
+                            "padding": 12
+                          },
+                          {
+                            "key": "risks-details__1",
+                            "component": "Column",
+                            "children": [],
+                            "gap": 6,
+                            "align": "stretch",
+                            "padding": 0,
+                            "weight": 1
+                          }
+                        ],
+                        "gap": 0,
+                        "align": "start",
+                        "padding": 0,
+                        "visible": {
+                          "call": "required",
+                          "args": {
+                            "value": {
+                              "path": "/report/risks/1/details"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "gap": 6,
+                    "align": "stretch",
+                    "padding": 0
+                  }
+                ],
+                "gap": 8,
+                "align": "stretch",
+                "padding": 0
+              }
+            ],
+            "gap": 10,
+            "align": "stretch",
+            "padding": 0
+          }
+        ],
+        "gap": 18,
+        "align": "stretch",
+        "padding": 12
+      }
+    ],
+    "gap": 0,
+    "align": "stretch",
+    "padding": 0
+  }
+}

@@ -207,7 +207,8 @@ class SyncTests(unittest.TestCase):
     def test_scenario_and_fixture_sources_are_independent(self):
         groups = sync.source_groups(self.source, self.rules)
         self.assertEqual(5, len(groups['protocol_examples']) - 1)
-        self.assertEqual(54, len(groups['examples']))
+        self.assertEqual({p.name for p in self.fixtures.glob('*.json')}, set(groups['examples']))
+        self.assertIn('modal.json', groups['examples'])
         self.assertIn('form-interaction.json', groups['protocol_examples'])
         self.assertNotIn('form-interaction.json', groups['examples'])
         self.assertIn('text.json', groups['examples'])
@@ -337,12 +338,13 @@ class SyncTests(unittest.TestCase):
         validate = sync.validate_candidate
         def inspect(candidate, official, skip_conformance=False):
             files = conformance.managed_valid_files(candidate)
-            self.assertEqual(54, len(files))
+            self.assertEqual({p.name for p in self.fixtures.glob('*.json')}, {Path(f).name for f in files})
             self.assertEqual(sync.digest(fixture), sync.load_state(candidate)['files']['examples']['text.json'])
             return validate(candidate, official, skip_conformance)
         with patch.object(sync, 'validate_candidate', side_effect=inspect):
             self.assertEqual(0, self.run_sync(skip_conformance=True))
-        self.assertEqual(54, len(conformance.managed_valid_files(self.repo)))
+        self.assertEqual({p.name for p in self.fixtures.glob('*.json')},
+                         {Path(f).name for f in conformance.managed_valid_files(self.repo)})
 
     def test_local_rebuild_needs_no_upstream_and_binds_go_assets(self):
         self.assertEqual(0, self.run_sync(skip_conformance=True))
